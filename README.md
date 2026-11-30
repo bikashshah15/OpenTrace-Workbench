@@ -49,7 +49,7 @@ Open <http://127.0.0.1:8765/>. Select **Scan** to analyze a public GitHub reposi
 | Startup profile | What it enables | Requirements |
 |---|---|---|
 | **`no-llm` (default)** | Starts the Workbench and isolated scanner worker. Supports live Syft SBOM and cdxgen CBOM scans, supported static source observations, and OSV lookups by default for eligible packages found in live lockfiles. It can also display the captured Frigate AI-BOM in the replay. Live Cisco AI-BOM generation and the Lab Assistant are disabled. | No key or `opentrace.yml`. The Workbench needs outbound HTTPS to GitHub for live scans and `api.osv.dev` for OSV; the scanner worker has no network. Set `OPENTRACE_LIVE_ADVISORIES=0` to opt out of OSV. |
-| **`with-llm` (opt in)** | Starts the Workbench and scanner worker plus live Cisco AI-BOM and Lab Assistant services. | Run `python3 tools/start.py --profile with-llm`. Requires an OpenAI key stored in a readable file outside the checkout, `opentrace.yml` configured from [`opentrace.example.yml`](opentrace.example.yml), the Cisco AI-BOM images built offline, a current owner-verified local pricing record, and a supported Docker platform. The launcher requires `llm.assistant_billing_verified: true` even though the example config comments it as optional; without `true`, startup is refused. See [Optional Cisco AI-BOM and Lab Assistant](#optional-cisco-ai-bom-and-lab-assistant) for the required order and linked instructions. |
+| **`with-llm` (opt in)** | Starts the Workbench and scanner worker plus live Cisco AI-BOM and Lab Assistant services. | Run the [setup command](#optional-cisco-ai-bom-and-lab-assistant) once, then `python3 tools/start.py --profile with-llm`. Needs Python 3.10+, an OpenAI API key and one specific Docker Desktop build on Apple silicon macOS. **Unsupported on Windows today.** |
 
 See [Troubleshooting](#troubleshooting) if Docker is unavailable or the launcher reports an existing stack.
 
@@ -64,7 +64,11 @@ To switch that stack to `no-llm`, run the launcher with `--replace`:
 - **macOS/Linux** — `python3 tools/start.py --profile no-llm --replace`
 - **Windows PowerShell** — `py -3 tools/start.py --profile no-llm --replace` (or use `python` as in Quick Start)
 
-Replacement clears any in-memory scans, sessions, or Assistant chats. Reload open OpenTrace browser tabs afterward. Named volumes and ledgers are preserved. A stopped `no-llm` stack can be reused, while restarting a stopped `with-llm` stack can also require replacement. Follow the launcher’s instructions for the profile and project you intend to use.
+Replacement clears any in-memory scans, sessions, or Assistant chats. Reload open OpenTrace browser tabs afterward. Named volumes and ledgers are preserved.
+
+`--replace` itself stops and removes the Workbench and any AI service containers, not the scanner worker. The start that follows rebuilds images, and if the scanner worker image changes, Docker Compose may also recreate a stopped scanner worker, even though the launcher's message lists that container as kept. Its previous container logs go with it.
+
+A stopped `no-llm` stack can be reused, while restarting a stopped `with-llm` stack can also require replacement. Follow the launcher’s instructions for the profile and project you intend to use.
 
 If you want both checkouts to have separate stacks, give each a distinct `--project` name. Use a different free `--port` for each stack if both will run at the same time.
 
@@ -156,33 +160,48 @@ The Frigate replay does not verify that rerunning the scanners reproduces these 
 
 ## Optional Cisco AI-BOM and Lab Assistant
 
-The default profile works without these features. Enabling them requires a deliberate setup; do not put key contents in the config file or checkout.
+The default profile works without these features, and setting them up does not change what `python3 tools/start.py` starts.
 
-1. Create a key file outside the checkout and configure the opt-in profile:
+> **Windows: `with-llm` is unsupported today.** The Windows Docker platform is not admitted by the preflight, and the AI-BOM dependency lock covers `linux/arm64` only. The setup command stops at its platform check without writing configuration. Use the default profile on Windows.
 
-   ```bash
-   cp opentrace.example.yml opentrace.yml   # git-ignored; set llm.api_key_file to the absolute key-file path
-   ```
+**Requirements (macOS on Apple silicon)**
 
-   Set `llm.provider: openai`, use an absolute path to the key file, and set `llm.assistant_billing_verified: true` only after independently verifying how OpenAI bills the token-count endpoint. Although the example comments that setting as optional, `tools/start.py` refuses `with-llm` startup unless it is `true`. OpenAI is the only supported live provider.
+| | |
+|---|---|
+| Docker | Exactly Docker Desktop 4.98.0 (245422), Engine 29.9.2, `linux/arm64`, VM kernel 7.0.14-linuxkit. Every other version or platform is refused; see the [platform and preflight instructions](deploy/docker/README.md#optional-cisco-ai-bom-phase-uip-07c-off-by-default). |
+| Python | 3.10 or newer. |
+| Account | An OpenAI API key. Live requests can incur charges. OpenAI is the only supported live provider. |
+| Network (first setup) | HTTPS to Docker Hub, `pypi.org`, `files.pythonhosted.org` and `github.com` to build the images. The first start also builds the other images and needs their registries and package sources. |
 
-2. Make a local copy of the intentionally expired pricing template, then follow the gateway's [pricing and key custody instructions](deploy/docker/gateway/README.md#what-the-operator-does-for-a-live-validation-l1-not-part-of-this-change) to verify official pricing and update the validity dates and sources in your copy. The gateway refuses dispatch without a current, matching record.
+**macOS result: local startup verified** on 2026-11-30 on the Docker build above (macOS 26.6.2, Python 3.14.7, Compose v5.6.1). Preflight and postflight passed, the `with-llm` services started, and the Workbench answered HTTP 200 and reported AI-BOM available. That start reused an existing configuration and existing AI-BOM images.
 
-   ```bash
-   mkdir -p .opentrace
-   cp -n deploy/docker/gateway/pricing.json .opentrace/aibom-pricing.json
-   ```
+**Not tested:**
 
-3. Build the Cisco AI-BOM images offline using [`tools/uip07c/build_aibom_images.py`](tools/uip07c/build_aibom_images.py) and the [optional Cisco AI-BOM phase instructions](deploy/docker/README.md#optional-cisco-ai-bom-phase-uip-07c-off-by-default). The launcher checks that the required images exist. Its documented Docker support is limited to the tested Docker Desktop 4.98.0 (245422), Engine 29.9.2, `linux/arm64`, VM kernel 7.0.14-linuxkit platform; see the linked [platform and preflight instructions](deploy/docker/README.md#optional-cisco-ai-bom-phase-uip-07c-off-by-default).
+- **Live provider requests.** No live AI-BOM scan, Lab Assistant request or other OpenAI API call was made.
+- **Empty-cache setup.** Setup has not been run on a machine without cached Docker base images and layers.
+- **Windows.** `with-llm` is unsupported there.
 
-4. Run the launcher preflight and then start the profile:
+**Set up, then start**
 
-   ```bash
-   python3 tools/start.py --profile with-llm --check
-   python3 tools/start.py --profile with-llm
-   ```
+```sh
+python3 tools/setup_with_llm.py
+python3 tools/start.py --profile with-llm
+```
 
-`--check` validates the config, key file and billing flag, pricing record, required images, Docker platform, and read-only Cisco isolation preflight. It starts nothing and makes no change. A successful preflight does not build images, test Docker secret access, create the broker token, or prove a provider call or live scan succeeds; the launcher performs remaining startup checks and service verification during the real start.
+[`tools/setup_with_llm.py`](tools/setup_with_llm.py) runs these steps in order and starts nothing:
+
+1. Checks Python, Docker, Compose and the platform.
+2. Asks for the key with hidden input and saves it outside the checkout (`~/.config/opentrace/openai.key`, readable by your user only), or uses a key file you name.
+3. Asks you to confirm two checks only you can make: how OpenAI bills `/v1/responses/input_tokens`, and that the official pricing is covered by the limits the program enforces. It then writes your local pricing record, valid for at most 14 days (see the [gateway instructions](deploy/docker/gateway/README.md#what-the-operator-does-for-a-live-validation-l1-not-part-of-this-change)). Answer `verified` only if you have checked.
+4. Creates or completes the git-ignored `opentrace.yml` (settings: [`opentrace.example.yml`](opentrace.example.yml)).
+5. Builds any missing Cisco AI-BOM image: it downloads the hash-locked wheels and Cisco's knowledge base into `.aibom-context/`, pulls the digest-pinned base image if Docker does not have it, then runs the [offline builder](tools/uip07c/build_aibom_images.py). Existing images are reused, not rebuilt after source changes; one with the wrong architecture or over the builder's 3 GiB size cap is rejected. The images stay on your machine and are not redistributable ([notices](tools/live/cisco-aibom/licences/NOTICES.md)).
+6. Runs `tools/start.py --profile with-llm --check` and prints the command to launch. If you use a custom Compose project or port, pass `--project` and `--port` to setup; it adds them to the check and the printed commands.
+
+Run it again at any time, for example after an interruption or when the pricing record expires. Valid settings, files, downloads and images are reused. If `with-llm` is already running when you renew the pricing record or change a setting, restart it with `python3 tools/start.py --profile with-llm --replace` so the services load the change. A running gateway cannot read a pricing record that setup has replaced until it restarts; setup prints this command in that case and does not run it.
+
+Setup never stops or replaces containers. If starting `with-llm` would require replacing an existing stack, it prints the launch command with `--replace`. Switching profiles this way may also recreate a stopped scanner worker when its image is rebuilt; see [what replacement removes](#opentrace-stack-already-exists).
+
+`--check` validates the config, key file and billing flag, pricing record, required images, Docker platform, and read-only Cisco isolation preflight. It starts nothing. A successful preflight does not test Docker secret access, create the broker token, or prove that a live AI-BOM scan or Lab Assistant request succeeds; the launcher performs the remaining startup checks during the real start.
 
 The launcher passes key-file paths, not secret contents, and mounts the key through Docker secrets. Live provider requests can incur charges subject to the documented gateway and Assistant limits. This README does not present a verified Lab Assistant session, answer, or citation example.
 
