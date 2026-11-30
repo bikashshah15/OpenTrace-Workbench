@@ -1,5 +1,5 @@
-# OpenTrace local configuration for `python3 tools/start.py --profile with-llm`.
-#   cp opentrace.example.yml opentrace.yml        (opentrace.yml is git-ignored; never commit a key)
+# OpenTrace local configuration for the optional with-llm profile.
+# Run `python3 tools/setup_with_llm.py` to create or complete the git-ignored opentrace.yml.
 # The default `python3 tools/start.py` (no-llm profile) needs no file and no key.
 #
 # Point at a FILE that holds your OpenAI API key (the key itself never goes in this file). The same file is
@@ -8,14 +8,13 @@ llm:
   provider: openai
   api_key_file: /absolute/path/to/openai.key
 
-  # Optional. Set to true only after you have verified how OpenAI bills the /v1/responses/input_tokens
-  # endpoint. Until then the Lab Assistant stays disabled and start.py says so.
+  # Required by the with-llm launcher. Set to true only after you have verified how OpenAI
+  # bills the /v1/responses/input_tokens endpoint. Setup asks you to confirm this.
   # assistant_billing_verified: true
 
-  # Your local gateway pricing record (relative paths are relative to this checkout). Create it once from the committed template, which is
-  # expired on purpose, then verify the official pricing and update verified_on / valid_until / sources in YOUR copy (valid for at most 14 days):
-  #   mkdir -p .opentrace && cp -n deploy/docker/gateway/pricing.json .opentrace/aibom-pricing.json
-  # See deploy/docker/gateway/README.md. .opentrace/ is git-ignored.
+  # Your local gateway pricing record. Relative paths are relative to this checkout.
+  # Setup creates or renews the record after you verify pricing. It is valid for at most 14 days.
+  # See deploy/docker/gateway/README.md. The committed template is deliberately expired, and .opentrace/ is git-ignored.
   gateway_pricing_file: .opentrace/aibom-pricing.json
 
   # Optional. How many provider dispatches the Lab Assistant may make in total (default 400; one question normally uses two, so about 200 questions).

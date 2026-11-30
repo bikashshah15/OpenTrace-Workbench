@@ -48,7 +48,8 @@ The replay verifies the bundled files against `MANIFEST.json` and checks the thr
 
 ## 5. Scanning another repository (live)
 
-The default profile can scan other public GitHub repositories. This needs outbound HTTPS from the Workbench container to GitHub and `api.osv.dev`, and is a fresh scan, not a replay. Details and the optional AI-BOM profile are in the [README](../README.md#optional-live-features) and [deploy/docker/README.md](../deploy/docker/README.md).
+The [default live-scan walkthrough](../README.md#live-scan-walkthrough) shows how to scan other public GitHub repositories for software and cryptographic BOMs. It needs outbound HTTPS from the Workbench container to GitHub and, when checking advisories, `api.osv.dev`.
+For live Cisco AI-BOM generation and the Lab Assistant, follow the [optional with-llm setup](../README.md#optional-cisco-ai-bom-and-lab-assistant).
 
 ## 6. Full-suite instructions and historical unit-test results (secondary)
 
