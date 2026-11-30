@@ -83,17 +83,34 @@ nothing here is a deployment. cdxgen is installed from the committed lockfile an
 
 ## Optional Cisco AI-BOM phase (UIP-07C; off by default)
 
-`OPENTRACE_LIVE_AIBOM=cisco` plus `docker compose --profile aibom up` adds two services: `aibom-worker` (the pinned `cisco-aibom 1.10.1` over the exported tree,
-read-only source at `/scan/repo`, internal network only) and `gateway` (the only holder of the provider key and the only outbound route; per-job authorization,
-request normalisation for `gpt-6-luna`, spend reservation, append-only ledger). The scanner worker is unchanged. Images are built **offline** from a prepared,
-hash-verified context: `python tools/uip07c/build_aibom_images.py context --prep <wheelhouse+kb dir> --out .aibom-context` then `... build --out .aibom-context
---ledger <file>` (`--network none --pull=false`). No key or live run is part of this change: see `deploy/docker/gateway/README.md`.
+For operator setup on Apple silicon macOS, follow the [with-llm requirements and setup guide](../../README.md#optional-cisco-ai-bom-and-lab-assistant).
+Run these commands from the repository root:
 
-**Start the AI phase through the wrapper, not plain `docker compose`.** The AI network is created with `gateway_mode_ipv4=isolated`, which gives its bridge no address
+```sh
+python3 tools/setup_with_llm.py
+python3 tools/start.py --profile with-llm
+```
+
+Setup guides key and pricing configuration, prepares missing AI-BOM images, and runs a read-only preflight. If it prints a launch command with additional options, use that command.
+
+The Cisco phase adds two services. The `aibom-worker` runs the pinned `cisco-aibom 1.10.1` against read-only source at `/scan/repo` on an internal network.
+Its provider traffic goes through the `gateway`, which handles per-job authorization, request normalisation for `gpt-6-luna`, and spend reservation in an append-only ledger.
+See the [gateway operator guide](gateway/README.md) for pricing and key custody.
+
+For maintainers building the images manually from a prepared, hash-verified input directory:
+
+```sh
+python3 tools/uip07c/build_aibom_images.py context --prep /path/to/prepared-inputs --out .aibom-context
+python3 tools/uip07c/build_aibom_images.py build --out .aibom-context --ledger .aibom-context/build-ledger.jsonl
+```
+
+The builder uses `--network none --pull=false`.
+
+**Start the AI phase through the launcher so it runs the isolation checks.** The AI network is created with `gateway_mode_ipv4=isolated`, which gives its bridge no address
 (TOPO1-F01: on an ordinary internal network the worker could reach the Docker VM host at the bridge address). The option needs **Docker Engine >= 28.0.0**.
-`python3 tools/uip07c/aibom_preflight.py up` checks the Engine and platform, the resolved Compose model, the network and its members and any subnet conflict; starts only
-`gateway` and `aibom-worker`; inspects what it created; and starts the Workbench **only after** that passes (build the Workbench and scanner images beforehand; the
-wrapper uses `--no-build --pull never`). On a mismatch it stops only the containers it created and never starts the Workbench. It never deletes or changes an existing
+`tools/start.py --profile with-llm` uses the Cisco isolation wrapper to check the Engine and platform, the resolved Compose model, the network and its members, and any subnet conflict.
+The wrapper starts `gateway` and `aibom-worker`, inspects what it created, and starts the Workbench **only after** those checks pass. The launcher builds the Workbench and scanner images before the wrapper runs with `--no-build --pull never`.
+On a mismatch the wrapper stops only the containers it created and never starts the Workbench. It never deletes or changes an existing
 network: a reused or conflicting network stops the start with a message and is left for you to resolve. Platforms are unavailable until an independent test has verified
 them: `VERIFIED_ENGINES` holds exactly one entry, the platform the independent TOPO-2 tested (Docker Desktop 4.98.0 (245422), Engine 29.9.2, linux/arm64, VM kernel
 7.0.14-linuxkit, as `docker version --format '{{json .Server}}'` reports `Platform.Name`, `Version`, `Os`, `Arch` and `KernelVersion`). It is matched on all five fields: an ordinary Linux

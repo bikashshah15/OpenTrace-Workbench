@@ -1,7 +1,7 @@
 # AI-BOM gateway: pricing record and key custody (UIP-07C)
 
-The optional Cisco AI-BOM phase (`OPENTRACE_LIVE_AIBOM=cisco`, compose profile `aibom`) reaches the model provider **only** through the gateway
-(`src/workers/gateway/gateway.py`). Nothing in this repository contains or creates a credential; the files here are placeholders.
+The optional Cisco AI-BOM phase reaches the model provider through the gateway
+(`src/workers/gateway/gateway.py`). The files in this directory are placeholders. The operator supplies the OpenAI API key.
 
 | File | What it is |
 |---|---|
@@ -10,11 +10,20 @@ The optional Cisco AI-BOM phase (`OPENTRACE_LIVE_AIBOM=cisco`, compose profile `
 
 ## What the operator does for a live validation (L1, not part of this change)
 
-L1 needs its own owner authorization naming key custody, model, ceilings and runs. When authorized, the **operator** (never an implementer):
+L1 needs its own owner authorization naming key custody, model, ceilings and runs. For the supported operator workflow, see the
+[with-llm requirements](../../../README.md#optional-cisco-ai-bom-and-lab-assistant) and run these commands from the repository root:
 
-1. re-reads the three official pricing/documentation pages and writes a fresh `pricing.json` (`verified_on`, `valid_until` in `YYYY-MM-DDTHH:MM:SSZ`);
-2. puts the provider key in a file readable only by the operator and points `OPENTRACE_PROVIDER_KEY_FILE` at it (compose mounts it as a secret **in the gateway container only**);
-3. starts `docker compose --profile aibom up`, sets `OPENTRACE_LIVE_AIBOM=cisco` for the Workbench, and attests the provider project has no data-residency/regional or default Fast processing.
+```sh
+python3 tools/setup_with_llm.py
+python3 tools/start.py --profile with-llm
+```
+
+Setup uses a user-readable key file outside the checkout or saves the supplied key there with user-only access. It asks the operator to confirm the official
+pricing, token-count billing, and that the provider project uses neither regional or data-residency processing nor default Fast processing.
+It writes a local pricing record with UTC verification and expiry timestamps. The launcher mounts the key file as a Docker secret for the gateway and Lab Assistant provider.
+
+To renew pricing, rerun setup. If the gateway is running when setup replaces the mounted pricing file, restart using the command setup prints.
+The gateway needs the restart to read the replacement file. Carry forward any custom project and port.
 
 The shared US$5.00 validation ceiling lives in the append-only spend ledger (`gateway-ledger` volume). **There is no reset path in the program**: a new
 ceiling is a new owner decision and a new (empty) ledger volume, made deliberately by the operator.
