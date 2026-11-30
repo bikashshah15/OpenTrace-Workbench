@@ -162,7 +162,7 @@ The Frigate replay does not verify that rerunning the scanners reproduces these 
 
 The default profile works without these features, and setting them up does not change what `python3 tools/start.py` starts.
 
-> **Windows: `with-llm` is unsupported today.** The Windows Docker platform is not admitted by the preflight, and the AI-BOM dependency lock covers `linux/arm64` only. The setup command stops at its platform check without writing configuration. Use the default profile on Windows.
+> **Platform support.** OpenTrace supports Windows and macOS with the default profile. The optional `with-llm` profile has been verified on Apple silicon Macs.
 
 **Requirements (macOS on Apple silicon)**
 
