@@ -34,7 +34,7 @@ from . import replay as demo_replay
 from . import scan_jobs
 from .demo import DEFAULT_URL, SCAN, DemoSource, utc_now
 from .views import ViewError, Views
-from .assistant.resolver import resolve_active_analysis
+from .assistant.resolver import CROSS_BOM_SUBJECT, EvidenceResolutionError, resolve_active_analysis, resolve_cross_bom_context
 from .assistant.service import (CLARIFY_TEXT, FALLBACK_CODES, ConversationError, ConversationManager, fallback_answer, make_generation_request, needs_item,
                                validate_generated_answer)
 from .assistant.providers import AssistantBrokerClient, ProviderError
@@ -900,21 +900,27 @@ class Handler(BaseHTTPRequestHandler):
                 manager.fail(ticket)
                 return self._json(200, {"clarify": CLARIFY_TEXT, "context_id": None, "subject": None})
             request = make_generation_request(ticket, history)
-            if self.app.assistant_broker is None:
-                manager.fail(ticket)
-                return self._error(503, "assistant_provider_unavailable", "the assistant provider is not configured")
-            result = self.app.assistant_broker.generate(request)
-            if result.status != "complete" or result.content is None:
-                manager.fail(ticket)
-                return self._error(502, "assistant_" + result.status, "the assistant provider did not return a complete answer")
+            follow_up = bool(history) and not ticket.context_was_new
             fallback_used = False
-            try:
-                answer = validate_generated_answer(result.content, ticket)
-            except ConversationError as exc:
-                answer = fallback_answer(ticket, follow_up=bool(history) and not ticket.context_was_new) if exc.code in FALLBACK_CODES else None
+            if self.app.assistant_broker is None:
+                subject = ticket.context.subject
+                answer = fallback_answer(ticket, follow_up=follow_up) if subject and subject["kind"] == CROSS_BOM_SUBJECT else None
                 if answer is None:
-                    raise
+                    manager.fail(ticket)
+                    return self._error(503, "assistant_provider_unavailable", "the assistant provider is not configured")
                 fallback_used = True
+            else:
+                result = self.app.assistant_broker.generate(request)
+                if result.status != "complete" or result.content is None:
+                    manager.fail(ticket)
+                    return self._error(502, "assistant_" + result.status, "the assistant provider did not return a complete answer")
+                try:
+                    answer = validate_generated_answer(result.content, ticket)
+                except ConversationError as exc:
+                    answer = fallback_answer(ticket, follow_up=follow_up) if exc.code in FALLBACK_CODES else None
+                    if answer is None:
+                        raise
+                    fallback_used = True
             with self.app.assistant_lifecycle_lock:
                 turn = self.app.finish_assistant_turn(sid, token, analysis, ticket, answer)
                 citations = [{"evidence_id": item.evidence_id, "source": item.source, "kind": item.kind,
@@ -947,10 +953,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def _assistant_resolve_context(self, analysis, requested_subject):
         from .assistant.resolver import _binding_digest
+        from .view_contracts import ContractError
         from .workbench_binding import build_binding
         if not isinstance(requested_subject, dict) or set(requested_subject) != {"kind", "id"}:
             raise ConversationError("subject_required")
         kind, subject_id = requested_subject["kind"], requested_subject["id"]
+        if kind == CROSS_BOM_SUBJECT:
+            context_id = __import__("uuid").uuid4().hex
+            try:
+                context = resolve_cross_bom_context(analysis, context_id=context_id, subject_id=subject_id)
+            except (EvidenceResolutionError, ViewError, ContractError) as exc:
+                if getattr(exc, "code", "") in {"binding_mismatch", "stale_generation"}:
+                    raise ConversationError("stale_generation") from exc
+                raise ConversationError("subject_not_in_resolved_evidence") from exc
+            return context, context.sources
         if kind == "analysis":
             if subject_id is not None:
                 raise ConversationError("subject_invalid")

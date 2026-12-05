@@ -12,6 +12,7 @@ import { syncDense, fitAll, fitSelection, resetView, zoomBy, pathSet, children, 
 import { renderEvidence } from './components/evidence.js';
 import { evidenceHtml } from './components/lookup.js';
 import { renderAssistant } from './components/assistant.js';
+import { connAssistantSelection } from './components/gaps.js';
 import { isTerminal, POLL_RETRY_DELAYS, SCAN_SCHEMA, scanGate } from './lib/scan_model.js';
 import { refusalText, renderScanDialogBody, scanDialogModel, focusRestoreNeeded } from './components/scan_status.js';
 import { attachContextMap, applyContextMapView, evidenceHtml as contextEvidenceHtml, pageSizeFor, groupSummary } from './components/context_map.js';
@@ -737,7 +738,7 @@ function assistantSelection() {
     return item ? { kind: 'model', id: item.asset_id, label: item.display_name } : null;
   }
   if (tab === 'bom') {
-    if (s.bom8.view === 'connections') return null;
+    if (s.bom8.view === 'connections') return connAssistantSelection(s.bom8);
     const relations = s.bom8.graph?.edges || [];
     const chosenRelation = relations.find((edge) => edge.edge_id === s.assistant.subjectChoice);
     if (chosenRelation) return { kind: 'relationship', id: chosenRelation.edge_id,

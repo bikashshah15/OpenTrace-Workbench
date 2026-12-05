@@ -455,19 +455,34 @@ function connQuestions(sel, node, endpoint, edge) {
   ];
 }
 
+function connGraphItem(sel, focus) {
+  if (focus?.kind === 'node') return sel.graph.nodes.find((node) => node.node_ref === focus.id);
+  if (focus?.kind === 'edge') return sel.graph.edges.find((edge) => edge.edge_id === focus.id && edge.type !== sel.kind);
+  return null;
+}
+
+export function connAssistantSelection(bom) {
+  const sel = bomSelectedConnection(bom);
+  if (!sel) return null;
+  const item = connGraphItem(sel, bom.connFocus);
+  const id = item ? [sel.connection_id, bom.connFocus.kind, bom.connFocus.id].join('|') : sel.connection_id;
+  const label = item?.label || CONN_KIND_LABEL[sel.kind];
+  return { kind: 'cross_bom_connection', id, label };
+}
+
 function connInspector(sel, focus) {
   if (!sel) return '<p class="ot-prompt">Select a connection to inspect its evidence.</p>';
   const { nodes, edges } = sel.graph;
   const endpoints = [sel.endpoint_a, sel.endpoint_b];
-  const node = focus?.kind === 'node' ? nodes.find((n) => n.node_ref === focus.id) : null;
-  const edge = focus?.kind === 'edge' ? edges.find((e) => e.edge_id === focus.id) : null;
+  const item = connGraphItem(sel, focus);
+  const node = focus?.kind === 'node' ? item : null;
+  const edge = focus?.kind === 'edge' ? item : null;
   const endpoint = node && endpoints.find((ep) => ep?.node_ref === node.node_ref);
   const nodeLabel = (id) => nodes.find((n) => n.node_ref === id)?.label || id;
   const name = CONN_KIND_LABEL[sel.kind];
-  const contextEdge = edge && edge.type !== sel.kind;
-  const overview = !node && !contextEdge;
+  const overview = !item;
   const isEvidenceLink = (link) => link.type === 'observes' || link.type === 'backed_by';
-  const links = contextEdge ? [edge].filter(isEvidenceLink) : edges.filter((link) => isEvidenceLink(link)
+  const links = edge ? [edge].filter(isEvidenceLink) : edges.filter((link) => isEvidenceLink(link)
     && (link.type === 'observes' ? link.to === node?.node_ref : link.from === node?.node_ref));
   const evidenceRefs = new Set(links.map((link) => link.type === 'observes' ? link.from : link.to));
   if (node?.kind === 'evidence') evidenceRefs.add(node.node_ref);
@@ -480,9 +495,15 @@ function connInspector(sel, focus) {
     state: e.origin === 'captured' ? 'captured' : 'not_assessed',
     text: connEvidenceLocation(e) || e.document_inventory || e.evidence_id,
   }));
-  const type = node ? endpoint?.describe || CONN_NODE_KIND[node.kind] : contextEdge ? 'Graph relationship' : 'Cross-BOM connection';
-  const title = node?.label || (contextEdge ? edge.label : name);
+  const type = node ? endpoint?.describe || CONN_NODE_KIND[node.kind] : edge ? 'Graph relationship' : 'Cross-BOM connection';
+  const title = item?.label || name;
   const status = node ? CONN_NODE_KIND[node.kind] : bomWords(edge?.status || sel.status);
+  const overviewNextStep = {
+    shared_scan_scope: sel.next_step || 'Review the recorded scan paths and revision for each inventory before comparing their contents.',
+    shared_source_evidence: 'Open the shared evidence and check what it records about each item.',
+    candidate_association: sel.next_step,
+    unresolved: 'Review the recorded reason and examples, then inspect the relevant source and inventory records.',
+  };
   const inspector = {
     origin: 'local_presentation_model',
     id: node?.node_ref || edge?.edge_id || sel.connection_id,
@@ -490,17 +511,20 @@ function connInspector(sel, focus) {
     title,
     badge: { kind: sel.status === 'unresolved' && overview ? 'unknown' : 'context', label: status },
     question_set: 'bom_connection',
-    answers: connQuestions(sel, node, endpoint, contextEdge ? edge : null),
+    answers: connQuestions(sel, node, endpoint, edge),
     evidence_rows: evidenceRows,
     sources: (sel.limitations || []).slice(),
-    actions: [],
-    next_step: overview ? sel.next_step : null,
+    actions: [{ id: 'ask', label: 'Explain this', attrs: { 'data-action': 'ask' } }],
+    next_step: overview
+      ? overviewNextStep[sel.kind]
+      : records.length ? 'Expand Show all evidence to see what the linked record says about this item.'
+        : 'Open Connection overview to review the evidence for the whole connection.',
   };
   if (sel.revision) inspector.sources.push('Revision ' + sel.revision);
   const facts = node ? [
     ['Source location', connLocation(endpoint?.location)], ['Inventory', inventoryId],
     ['BOM record', endpoint?.record_id], ['Origin', endpoint?.origin], ['Graph reference', node.node_ref],
-  ] : contextEdge ? [
+  ] : edge ? [
     ['From', nodeLabel(edge.from)], ['To', nodeLabel(edge.to)], ['Status', bomWords(edge.status)],
   ] : [
     ['Basis', bomWords(sel.basis)], ['Level', sel.kind === 'unresolved' ? sel.level : connLevel(sel.level)],
