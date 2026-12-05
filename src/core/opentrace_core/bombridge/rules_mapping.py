@@ -92,12 +92,27 @@ def assess(f, assertion, entities, evidence, inventories):
         return seal("unverifiable", "no_distribution_declares_module",
                     f"Unverifiable: no distribution declaration was observed that provides the module {top}. A resemblance between the module name and a package name is not used.",
                     "observe the declaring distribution's source or installed metadata")
-    p = providers[0]
+    # every compatible provider is evaluated; the verdict must not depend on which evidence id sorts first
+    identities = sorted({(normalize_name(e["observation"]["distribution"]["name"]), e["observation"]["distribution"]["version"]) for e in providers},
+                        key=lambda x: (x[0], str(x[1])))
+    if len(identities) > 1:
+        for e in providers:
+            dd = e["observation"]["distribution"]
+            f["used_evidence"].append({"evidence_id": e["evidence_id"], "role": "distribution", "relation": "inconclusive", "reason_code": "ambiguous_module_provider",
+                                       "reason": f"{dd['name']} {dd['version']} also declares top-level package {top}"})
+        f["provider_candidates"] = [{"name": n, "version": v} for n, v in identities]
+        return seal("unverifiable", "ambiguous_module_provider",
+                    f"Unverifiable: {len(identities)} different distributions declare that they provide the module {top} ("
+                    + ", ".join(f"{n} {v}" for n, v in identities) + "); which one the import resolves to is not established.",
+                    "observe installed-package metadata (top_level.txt / RECORD) in the selected environment to decide which distribution provides the module")
+    p = providers[0]  # all providers share one (name, version) identity; any of them names it
     d = p["observation"]["distribution"]
     f["layers"]["distribution_declares_module"] = True
-    f["used_evidence"].append({"evidence_id": p["evidence_id"], "role": "distribution", "relation": "context", "reason_code": "distribution_declares_module",
-                               "reason": f"setup name={d['name']!r} (line {d['name_line']}), version={d['version']!r} (line {d['version_line']}), packages={p['observation']['packages_expression']} "
-                                         f"(line {p['observation']['packages_line']}); the listing at the tag has {top}/__init__.py"})
+    for e in providers:
+        o, dd = e["observation"], e["observation"]["distribution"]
+        f["used_evidence"].append({"evidence_id": e["evidence_id"], "role": "distribution", "relation": "context", "reason_code": "distribution_declares_module",
+                                   "reason": f"setup name={dd['name']!r} (line {dd['name_line']}), version={dd['version']!r} (line {dd['version_line']}), packages={o['packages_expression']} "
+                                             f"(line {o['packages_line']}); the listing at the tag has {top}/__init__.py"})
     want = normalize_name(d["name"])
     looks = [e for e in ok if e["observation"]["kind"] == "inventory_name_lookup" and e["observation"]["query"]["normalized_name"] == want]
     if not looks:

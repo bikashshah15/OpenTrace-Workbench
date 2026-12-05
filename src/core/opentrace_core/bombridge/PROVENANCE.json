@@ -1,4 +1,25 @@
 {
+  "connection_layer": {
+    "files": [
+      {
+        "adaptation": "none",
+        "path": "src/core/opentrace_core/bombridge/associations.py",
+        "sha256": "c1531377e3e899a5a3f1b214d38478f33747193a5ad2e0e9a35fb2b3606148c2",
+        "standalone_path": "src/bombridge/associations.py",
+        "standalone_sha256": "c1531377e3e899a5a3f1b214d38478f33747193a5ad2e0e9a35fb2b3606148c2",
+        "task": "MB-2"
+      }
+    ],
+    "not_ported": [
+      "rules_cbom.py edit (canonical_alg aliasing): OpenTrace's own rule versions /3 and /4 cover algorithm aliases; /2 and its goldens stay unchanged",
+      "rules_dependencies.py, adapters_dependencies.py, adapters_external.py, capture.py, dependency_graph.py: dependency-rule and external-adapter migration is outside the scoped association mechanism",
+      "preview_model.py, cli.py, prototype HTML: the Workbench has its own UI and API"
+    ],
+    "note": "Multi-BOM integration Stage 1/2 (shared scan scope and evidence-backed candidate associations). The association module is the single authoritative implementation of the updated standalone BOMBridge core and is copied byte-identical; it imports only the standard library. Assembled standalone tree: original base 7195f6eb + gap-discovery overlay (Peiran Shi) + this change.",
+    "standalone_base": "7195f6eb1743e9fc31368c8234471a268ba51ce4",
+    "standalone_overlay": "BOMBridge-gap-discovery-files.zip (sha256 c8fcfacc64a9e90e5000c7ad0d06e6b066616e2c24b76bf9816441369bb47eee)",
+    "tests": "tests/core/bombridge/test_connections.py runs the standalone's hand-written controlled cases (fixtures copied byte-identical) against this vendored core"
+  },
   "dependency": {
     "networkx": "3.4.2"
   },
@@ -28,6 +49,16 @@
       "prototype HTML"
     ],
     "overlay": "BOMBridge_gap_discovery_files (changed-file overlay; HOW_TO_APPLY.md, docs/DISCOVERY.md)",
+    "ported_later": {
+      "items": [
+        "graph.py edit",
+        "links.py edit",
+        "contract.py edit",
+        "rules_mapping.py edit"
+      ],
+      "note": "listed under not_ported at I8; ported for the multi-BOM connection layer (see local_changes)",
+      "task": "MB-1"
+    },
     "used": {
       "exports/frigate/frigate-v0.18.2-cpu-pilot.discovery.result.json": "4659e0778d5b92e1caf461ba1e4d3b0ee806c412972b48f20c8e6392a976bc71",
       "inputs/frigate/source-declarations.json": "aada73d87aebbba9f0f65a61d09549b921f5bf8b7c3fbe0e5b510168bc24185c",
@@ -83,12 +114,12 @@
       "sha256": "9f34b605286460c973d9ef1fff644aaa3490921e0b63d8dd1bf97f2cf5cd117d"
     },
     {
-      "adaptation": "none",
+      "adaptation": "local_change",
       "donor_path": "src/bombridge/contract.py",
       "donor_sha256": "1ad36406747f41f34f9bf42124f1271e760085fd574feb73aeb6cbef723eec45",
       "kind": "source",
       "path": "src/core/opentrace_core/bombridge/contract.py",
-      "sha256": "1ad36406747f41f34f9bf42124f1271e760085fd574feb73aeb6cbef723eec45"
+      "sha256": "a910d8794001ef68ec1d7cc8ebcd7e5bcec32d5c236a5a25bfe3649440b8820c"
     },
     {
       "adaptation": "local_change",
@@ -123,28 +154,28 @@
       "sha256": "7c4518ad3d8dfa81eade2afa58d880649122863c9a0997910cd2c4c793a60de0"
     },
     {
-      "adaptation": "none",
+      "adaptation": "local_change",
       "donor_path": "src/bombridge/rules_mapping.py",
       "donor_sha256": "14004808bfbc87b70ce8d91ead7ceefb6b2f1e042c15dcbc672662b6534220a1",
       "kind": "source",
       "path": "src/core/opentrace_core/bombridge/rules_mapping.py",
-      "sha256": "14004808bfbc87b70ce8d91ead7ceefb6b2f1e042c15dcbc672662b6534220a1"
+      "sha256": "acbc21fddbadee0ac3528b2362620ee3d7b78a0f5cb0dcafbe2725ad2af16632"
     },
     {
-      "adaptation": "none",
+      "adaptation": "local_change",
       "donor_path": "src/bombridge/graph.py",
       "donor_sha256": "cb91ef57d320d82da2dadaeac91a70a154db7c59197ce56a4975511888850c5a",
       "kind": "source",
       "path": "src/core/opentrace_core/bombridge/graph.py",
-      "sha256": "cb91ef57d320d82da2dadaeac91a70a154db7c59197ce56a4975511888850c5a"
+      "sha256": "b4116dbe5e1500c4213df3ee0d71fb07a59f5ee7844e6d9556f448bc5774de46"
     },
     {
-      "adaptation": "none",
+      "adaptation": "local_change",
       "donor_path": "src/bombridge/links.py",
       "donor_sha256": "694421c79130154e11ca1feff8382829def73561ce75ea81ae627bdb58584b35",
       "kind": "source",
       "path": "src/core/opentrace_core/bombridge/links.py",
-      "sha256": "694421c79130154e11ca1feff8382829def73561ce75ea81ae627bdb58584b35"
+      "sha256": "91c125e14e17560f52bda0ef918c0182df2e05e42402f316242a9329b4bd34de"
     },
     {
       "adaptation": "local_change",
@@ -152,7 +183,7 @@
       "donor_sha256": "1279bf99d12038afd9409df56119f9d2348ebe93b3689343e24c59e030940c67",
       "kind": "source",
       "path": "src/core/opentrace_core/bombridge/pipeline.py",
-      "sha256": "a811d09a53df839fa5570f0cf60cb9e62bd700c6a444ebd9fb3bc90f20086a95"
+      "sha256": "5d857c45b52351099ad756bc15fd0cc8b1a06c773b21b1a441f78a268daf269b"
     },
     {
       "adaptation": "local_change",
@@ -388,11 +419,38 @@
       "task": "I8"
     },
     {
-      "change": "pipeline.py: list crypto_attribution.operation_declared_in_cbom/3 in result.rules only when a finding uses it, so earlier exports stay byte-identical. I8: attach_findings() and a result['discovery'] section only when the bundle carries a discovery section (from the gap-discovery overlay, unchanged), so every earlier export stays byte-identical. UIP-12: list crypto_attribution.operation_declared_in_cbom/4 in result.rules only when a finding uses it.",
+      "change": "Overlay (Peiran Shi) reference validation ported byte-identical to the overlay file: a 'confirmed' identity match must state its basis and an identity match must name a known entity (a supplied status stays a declaration, never a rule result). Legacy goldens unchanged.",
+      "donor_sha256": "1ad36406747f41f34f9bf42124f1271e760085fd574feb73aeb6cbef723eec45",
+      "overlay_sha256": "a910d8794001ef68ec1d7cc8ebcd7e5bcec32d5c236a5a25bfe3649440b8820c",
+      "path": "src/core/opentrace_core/bombridge/contract.py",
+      "sha256": "a910d8794001ef68ec1d7cc8ebcd7e5bcec32d5c236a5a25bfe3649440b8820c",
+      "standalone_sha256": "a910d8794001ef68ec1d7cc8ebcd7e5bcec32d5c236a5a25bfe3649440b8820c",
+      "task": "MB-1"
+    },
+    {
+      "change": "Overlay (Peiran Shi) collision-safe multigraph ported byte-identical to the overlay file: a parallel edge that would reuse (from, to, key) gets a qualified key instead of overwriting the first edge's attributes; assertion titles are kept on assertion nodes; repeated 'observes' references are de-duplicated. Exports without collisions are byte-identical (legacy goldens and the 469-node/999-edge Frigate replay graph unchanged).",
+      "donor_sha256": "cb91ef57d320d82da2dadaeac91a70a154db7c59197ce56a4975511888850c5a",
+      "overlay_sha256": "b4116dbe5e1500c4213df3ee0d71fb07a59f5ee7844e6d9556f448bc5774de46",
+      "path": "src/core/opentrace_core/bombridge/graph.py",
+      "sha256": "b4116dbe5e1500c4213df3ee0d71fb07a59f5ee7844e6d9556f448bc5774de46",
+      "standalone_sha256": "b4116dbe5e1500c4213df3ee0d71fb07a59f5ee7844e6d9556f448bc5774de46",
+      "task": "MB-1"
+    },
+    {
+      "change": "Overlay all-pairs inventory enumeration (every SBOM x CBOM x AI-BOM pair, multiple inventories per kind, short historical ids kept for one pair) plus multi-BOM Stage 1 changes from the updated BOMBridge core: an unavailable inventory on either side is reported, and the SBOM-CBOM record link becomes a candidate when a CBOM record and an SBOM lookup record carry the same package identity; historical wording otherwise kept verbatim (recorded replay byte-identical). Byte-identical to the updated standalone src/bombridge/links.py.",
+      "donor_sha256": "694421c79130154e11ca1feff8382829def73561ce75ea81ae627bdb58584b35",
+      "overlay_sha256": "6cd98669f8202c3f0a1d66b4f2481f4039e182539ab8a77412dbfd14c6864b51",
+      "path": "src/core/opentrace_core/bombridge/links.py",
+      "sha256": "91c125e14e17560f52bda0ef918c0182df2e05e42402f316242a9329b4bd34de",
+      "standalone_sha256": "91c125e14e17560f52bda0ef918c0182df2e05e42402f316242a9329b4bd34de",
+      "task": "MB-1"
+    },
+    {
+      "change": "pipeline.py: list crypto_attribution.operation_declared_in_cbom/3 in result.rules only when a finding uses it, so earlier exports stay byte-identical. I8: attach_findings() and a result['discovery'] section only when the bundle carries a discovery section (from the gap-discovery overlay, unchanged), so every earlier export stays byte-identical. UIP-12: list crypto_attribution.operation_declared_in_cbom/4 in result.rules only when a finding uses it. MB-2: run_doc(doc, connections=False): with connections=True the versioned cross-BOM connection layer (associations.derive, bombridge.connections/1) is added after the findings; the default export is byte-identical.",
       "donor_sha256": "1279bf99d12038afd9409df56119f9d2348ebe93b3689343e24c59e030940c67",
       "path": "src/core/opentrace_core/bombridge/pipeline.py",
-      "sha256": "a811d09a53df839fa5570f0cf60cb9e62bd700c6a444ebd9fb3bc90f20086a95",
-      "task": "I5C, I8, UIP-12"
+      "sha256": "5d857c45b52351099ad756bc15fd0cc8b1a06c773b21b1a441f78a268daf269b",
+      "task": "I5C, I8, UIP-12, MB-2"
     },
     {
       "change": "rules.py: dispatch to rules_cbom3 before rules_cbom for assertions that request rule_version 3. pipeline.py: list crypto_attribution.operation_declared_in_cbom/3 in result.rules only when a finding uses it (as for the mapping rule), so earlier exports stay byte-identical. UIP-12: dispatch to rules_cbom4 (rule_version 4) BEFORE the version-agnostic rules_cbom branch.",
@@ -408,6 +466,15 @@
       "path": "src/core/opentrace_core/bombridge/rules_inventory.py",
       "sha256": "88748535839bd2d9a337a74c747ac7ab705cae333af047802d3db252d35f867e",
       "task": "I8"
+    },
+    {
+      "change": "Overlay (Peiran Shi) ambiguity fix ported byte-identical to the overlay file: every compatible distribution provider is evaluated; two different providers of one module make the mapping unverifiable (ambiguous_module_provider) instead of depending on which evidence id sorts first. Legacy goldens unchanged.",
+      "donor_sha256": "14004808bfbc87b70ce8d91ead7ceefb6b2f1e042c15dcbc672662b6534220a1",
+      "overlay_sha256": "acbc21fddbadee0ac3528b2362620ee3d7b78a0f5cb0dcafbe2725ad2af16632",
+      "path": "src/core/opentrace_core/bombridge/rules_mapping.py",
+      "sha256": "acbc21fddbadee0ac3528b2362620ee3d7b78a0f5cb0dcafbe2725ad2af16632",
+      "standalone_sha256": "acbc21fddbadee0ac3528b2362620ee3d7b78a0f5cb0dcafbe2725ad2af16632",
+      "task": "MB-1"
     }
   ],
   "opentrace_authored_files": [

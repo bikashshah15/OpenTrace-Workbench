@@ -3,7 +3,7 @@
 import hashlib
 import json
 
-from . import links, rules, rules_aibom, rules_cbom, rules_cbom3, rules_cbom4, rules_inventory, rules_mapping
+from . import associations, links, rules, rules_aibom, rules_cbom, rules_cbom3, rules_cbom4, rules_inventory, rules_mapping
 from .contract import load_json, validate_bundle
 from .graph import build_graph, export_graph
 
@@ -15,7 +15,13 @@ def run(path):
     return run_doc(load_json(path))
 
 
-def run_doc(doc):
+def run_doc(doc, connections=False):
+    """Validate, assess, build the graph and export.
+
+    ``connections=True`` (multi-BOM Stage 1/2) adds the versioned cross-BOM connection layer ``result["connections"]``
+    (bombridge.connections/1, computed by associations.derive after the findings; it changes none of them). Without it the export is
+    byte-identical to earlier versions, so the recorded replay and the legacy goldens are unchanged.
+    """
     errors = validate_bundle(doc)
     if errors:
         raise ValueError("invalid bundle:\n  - " + "\n  - ".join(errors))
@@ -56,6 +62,8 @@ def run_doc(doc):
         result["inventory_links"] = derived
     if doc.get("discovery"):  # I8: only a bundle that carries a discovery section gets one, so every earlier export stays byte-identical
         result["discovery"] = attach_findings(doc["discovery"], findings)
+    if connections:  # multi-BOM Stage 1/2: shared scan scope + evidence-backed candidate associations (associations.py, from the updated BOMBridge core)
+        result["connections"] = associations.derive(doc, findings, derived)
     return result
 
 

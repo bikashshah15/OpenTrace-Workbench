@@ -44,5 +44,7 @@ evaluation_data/*
 !evaluation_data/INPUTS.sha256
 !evaluation_data/frozen/
 !evaluation_data/e3c_captures_01/
+# multi-BOM Stage 1/2: small synthetic controlled cases and replay fixture (tracked)
+!evaluation_data/connections/
 evaluation_data/e3c_captures_01/*/src/
 evaluation_results/

@@ -28,7 +28,7 @@ import { payloadFilter, requestKey, keyFilter, DEFAULT_FILTER, CHOOSER_PAGE, PAG
 const store_ = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } } };
 const store = createStore(initial({ advanced: store_.get('oecl.ui.advanced') === 'true', theme: store_.get('oecl.ui.theme') === 'dark' ? 'dark' : 'light', narrow: isNarrow() }));
 window.__otStore = store; // read-only inspection aid for browser checks
-const { bomRequest, loadBomQueue, loadBomGraph, selectBomCandidate, chooseBomRelated, switchBomView } = createBomFlow({ store, api, qs });   // lib/bom_flow.js (UIP-10-F1 sequencing)
+const { bomRequest, loadBomQueue, loadBomGraph, selectBomCandidate, chooseBomRelated, switchBomView, loadBomConnections, openBomConnectionsFor, openBomCheck } = createBomFlow({ store, api, qs });   // lib/bom_flow.js (UIP-10-F1 sequencing)
 
 // ------------------------------------------------------------------ rendering
 function paint(el, html) {
@@ -359,7 +359,7 @@ function aiSelect(id, restoreFocus) {
   if (restoreFocus) document.querySelector(`#otai-svg [data-otai-select="${CSS.escape(id)}"]`)?.focus();
 }
 function aiCollapse() { aiPatch({ expanded: false }); $('otai-expand')?.focus(); }
-const openTab = (tab) => { if (tab === 'dependencies') { ensureDepPage(); loadDeps(); } else if (tab === 'crypto' && !store.get().advanced) ensureCryptoPage(); else if (tab === 'ai' && !store.get().advanced) ensureAiPage(); else if (tab === 'bom') loadBomQueue(); else if (tab !== 'contexts') loadSimple(tab); };
+const openTab = (tab) => { if (tab === 'dependencies') { ensureDepPage(); loadDeps(); } else if (tab === 'crypto' && !store.get().advanced) ensureCryptoPage(); else if (tab === 'ai' && !store.get().advanced) ensureAiPage(); else if (tab === 'bom') { if (store.get().bom8.view === 'connections') loadBomConnections(); else loadBomQueue(); } else if (tab !== 'contexts') loadSimple(tab); };
 function cryptoSelect(id, restoreFocus) {
   const c = store.get().workbench.perTab.crypto; if (c.sel !== id || !c.selUser || c.checkId) cryptoPatch({ sel: id, selUser: true, checkId: null });
   revealSelection(store.get);
@@ -804,6 +804,12 @@ document.addEventListener('click', (ev) => {
   const act = t.dataset.action;
   switch (act) {
     case 'bom-view': switchBomView(t.dataset.view); break;
+    case 'bom-conn-kind': bomPatch({ connKind: t.dataset.kind || null, connOffset: 0, connSel: null }); loadBomConnections(); break;
+    case 'bom-conn-select': bomPatch({ connSel: t.dataset.id }); loadBomConnections(); break;
+    case 'bom-conn-page': bomPatch({ connOffset: Math.max(0, s.bom8.connOffset + 25 * Number(t.dataset.dir)), connSel: null }); loadBomConnections(); break;
+    case 'bom-conn-check': openBomCheck(t.dataset.id); break;
+    case 'bom-conn-for-candidate': openBomConnectionsFor(t.dataset.id); break;
+    case 'bom-conn-clear-cand': bomPatch({ connCand: null, connOffset: 0, connSel: null }); loadBomConnections(); break;
     case 'bom-filter': bomPatch(bomContextPatch({ filter: t.dataset.filter, offset: 0 })); loadBomQueue(); break;
     case 'bom-select': selectBomCandidate(t.dataset.id); break;
     case 'bom-page': bomPatch({ offset: Math.max(0, s.bom8.offset + 25 * Number(t.dataset.dir)), queue: null }); loadBomQueue(); break;
@@ -939,6 +945,7 @@ document.addEventListener('input', (ev) => {
   else if (t.id === 'ot-list-search') { dispatch({ type: 'TAB_STATE', tab: 'dependencies', patch: { listQuery: t.value, listOffset: 0 } }); clearTimeout(searchTimer); searchTimer = setTimeout(loadDeps, 200); }
   else if (t.id === 'ot-gap-q') { dispatch({ type: 'GAPS_STATE', patch: { q: t.value, offset: 0 } }); clearTimeout(searchTimer); searchTimer = setTimeout(loadGaps, 200); }
   else if (t.id === 'ot-bom8-q') { bomPatch(bomContextPatch({ q: t.value, offset: 0 })); clearTimeout(bomTimer); bomTimer = setTimeout(loadBomQueue, 200); }
+  else if (t.id === 'ot-bom8-conn-q') { bomPatch({ connQ: t.value.trim(), connOffset: 0, connSel: null }); clearTimeout(bomTimer); bomTimer = setTimeout(loadBomConnections, 200); }
   else if (t.id === 'ot-bom8-full-q') { bomPatch({ fullQ: t.value, fullOffset: 0, graph: null }); clearTimeout(bomTimer); bomTimer = setTimeout(loadBomGraph, 200); }
   else if (t.id === 'ot-bom8-chooser-q') { bomPatch({ chooserQ: t.value, chooserOffset: 0, related: null }); clearTimeout(bomTimer); bomTimer = setTimeout(() => bomSelectRecord(store.get().bom8.selectedRecord), 200); }
   else if (t.id === 'ot-lookup-q') { dispatch({ type: 'LOOKUP_STATE', patch: { q: t.value, page: 0 } }); clearTimeout(searchTimer); searchTimer = setTimeout(loadLookup, 200); }
@@ -946,6 +953,7 @@ document.addEventListener('input', (ev) => {
   else if (t.id === 'ot-prev-q') { /* handled by the preview dialog */ }
 });
 document.addEventListener('change', (ev) => {
+  if (ev.target.id === 'ot-bom8-conn-pair') { bomPatch({ connPair: ev.target.value || null, connOffset: 0, connSel: null }); loadBomConnections(); return; }
   if (ev.target.matches('.ot-assistant-adopt input')) { dispatch({ type: 'ASSISTANT', patch: { adoptNext: ev.target.checked } }); return; }
   if (ev.target.id === 'ot-assistant-relationship') { dispatch({ type: 'ASSISTANT', patch: { subjectChoice: ev.target.value || null } }); return; }
   if (ev.target.id === 'otai-group') { aiPatch({ group: ev.target.value || null, offset: 0 }); loadAiPage(); return; }

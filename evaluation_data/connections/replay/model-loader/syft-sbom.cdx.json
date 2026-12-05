@@ -1,0 +1,86 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/onnxruntime@1.17.1?package-id=8eeceae1fd9f7aad",
+      "name": "onnxruntime",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/onnxruntime@1.17.1",
+      "type": "library",
+      "version": "1.17.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/cryptography@42.0.5?package-id=e06554818e902b4b",
+      "name": "cryptography",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/cryptography@42.0.5",
+      "type": "library",
+      "version": "42.0.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/requests@2.32.3?package-id=ec72420df5dfbdce",
+      "name": "requests",
+      "properties": [
+        {
+          "name": "syft:package:type",
+          "value": "python"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "/requirements.txt"
+        }
+      ],
+      "purl": "pkg:pypi/requests@2.32.3",
+      "type": "library",
+      "version": "2.32.3"
+    },
+    {
+      "bom-ref": "file:4d7c51b1efe9043e",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098"
+        }
+      ],
+      "name": "/requirements.txt",
+      "type": "file"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "name": "model-loader",
+      "type": "application",
+      "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "timestamp": "2026-12-01T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "name": "syft",
+          "version": "1.51.1"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-00000000a001",
+  "specVersion": "1.6",
+  "version": 1
+}

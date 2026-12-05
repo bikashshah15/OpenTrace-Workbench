@@ -1,0 +1,55 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "crypto/algorithm/md5@1.2.840.113549.2.5",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "primitive": "hash"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.2.5"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 18,
+            "location": "app/model_loader.py"
+          }
+        ]
+      },
+      "name": "MD5",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "pkg:pypi/cryptography@42.0.5",
+      "name": "cryptography",
+      "purl": "pkg:pypi/cryptography@42.0.5",
+      "type": "library"
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "name": "model-loader",
+      "type": "application",
+      "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "timestamp": "2026-12-01T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "name": "cdxgen",
+          "version": "12.9.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-00000000c001",
+  "specVersion": "1.6",
+  "version": 1
+}

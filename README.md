@@ -101,6 +101,16 @@ Expected result: `Ran 12 tests ... OK`. These replay tests check saved artifacts
 
 All coverage here is partial. An empty or short list does not show that nothing is missing, and none of these records is a vulnerability finding.
 
+### Cross-BOM connections (shared scope and candidate associations)
+
+In **BOM connections → Cross-BOM connections** the Workbench lists, from the bound and validated assessment, which inventories share a
+scan scope at the same revision and which records or source observations of *different* BOMs share an exact identifier, a package name
+(weak) or a source file, each with its evidence, reasons and limits; unresolved attempts are listed with their reason. In the Frigate
+replay: three shared scopes, no record-to-record candidate, and three record-to-observation candidates (the declared `cryptography`
+requirement and the CBOM's `cryptography` library record; two `hashlib.sha256` call sites and an AI-BOM record in
+`frigate/util/runtime_deps.py`). The MD5 call sites get none: the CBOM has no cryptographic record. A candidate is a hypothesis, never a
+verdict, and no finding changes. Details, API and the controlled positive fixture: [docs/CROSS_BOM_CONNECTIONS.md](docs/CROSS_BOM_CONNECTIONS.md).
+
 ## Live scan walkthrough
 
 The default `no-llm` profile supports live scans, distinct from the recorded replay above. In the home page's **Review a repository** card, enter a public repository root URL (for example, the form's documented shape `https://github.com/owner/repository`) in **GitHub repository URL**, then select **Scan ↗**. The service resolves and verifies one full commit SHA; during the scan, the status view identifies the repository and pinned commit. When complete, the **Repository workbench** header shows the repository and abbreviated commit, with live scan evidence. Review the available **Repository contexts**, **Dependencies**, **Cryptography**, **AI models**, and **BOM connections** views.

@@ -2,7 +2,7 @@
 // Every request is bound to the current epoch, generation and exact UI key (bomKey); the reducer rejects stale responses.
 // UIP-10-F1: the Full evidence graph is requested only after the ACCEPTED queue says a comparison is bound. The view switch clears the queue
 // (bomContextPatch), so the decision cannot be made at click time; it is made when the queue answer for the exact current view is accepted.
-import { bomKey, bomContextPatch, bomAccepted, bomRelatedPatch } from './store.js';
+import { bomKey, bomContextPatch, bomAccepted, bomRelatedPatch, bomClear } from './store.js';
 
 export function createBomFlow({ store, api, qs }) {
   const bomPatch = (patch) => store.dispatch({ type: 'BOM_PATCH', patch });
@@ -13,7 +13,7 @@ export function createBomFlow({ store, api, qs }) {
     const seq = s.bom8.seq[kind] + 1, key = bomKey(s.bom8, kind);
     const stamp = { kind, epoch: e, generation, seq, key };
     store.dispatch({ type: 'BOM_REQUEST', ...stamp });
-    const path = { queue: 'bom-candidates', graph: 'bom-graph', related: 'bom-related-checks' }[kind];
+    const path = { queue: 'bom-candidates', graph: 'bom-graph', related: 'bom-related-checks', conn: 'bom-connections' }[kind];
     try {
       // UIP-12-IR-04: the evidence detail reuses the existing candidate-detail route (same payload the legacy inspector renders)
       const data = await api(kind === 'detail' ? `/api/view/gap?${qs({ id: params.id, generation })}` : `/api/workbench/v1/${path}?${qs({ generation, ...params })}`);
@@ -60,9 +60,36 @@ export function createBomFlow({ store, api, qs }) {
     loadBomQueue(); loadBomGraph();
     return loadBomDetail();
   }
+  // Multi-BOM Stage 1/2: one validated page of the bound connection layer (scope links, candidate associations, shared source evidence,
+  // unresolved attempts), optionally only the connections of one candidate's records, with the selected connection's detail.
+  function loadBomConnections() {
+    const b = store.get().bom8;
+    const params = { offset: b.connOffset, size: 25 };
+    if (b.connKind) params.kind = b.connKind;
+    if (b.connPair) params.family_pair = b.connPair;
+    if (b.connQ) params.query = b.connQ;
+    if (b.connCand) params.candidate_id = b.connCand;
+    if (b.connSel) params.connection_id = b.connSel;
+    return bomRequest('conn', params);
+  }
   function switchBomView(view) {
+    if (view === 'connections') { bomPatch({ view, connSel: null }); return loadBomConnections(); }
     bomPatch(bomContextPatch({ view, offset: 0 }));
     return loadBomQueue();     // the Full graph (if any) is requested by the queue's accepted answer, not here
   }
-  return { bomRequest, loadBomQueue, loadBomGraph, loadBomDetail, selectBomCandidate, chooseBomRelated, switchBomView };
+  // From a candidate's details: its own records' cross-BOM connections (a targeted query; the candidate selection is kept for the way back).
+  function openBomConnectionsFor(candidateId) {
+    bomPatch({ view: 'connections', connCand: candidateId, connOffset: 0, connSel: null, connKind: null, connPair: null, connQ: '' });
+    return loadBomConnections();
+  }
+  // From a connection's details: open one related domain check in the Focused gaps view (exactly that candidate id; nothing is rewritten).
+  function openBomCheck(id) {
+    const r = (store.get().bom8.conn?.selected?.related_checks || []).find((x) => x.item_id === id);
+    if (!r) return;    // only a check the bound connection detail listed; its recorded title, family and state are carried, never invented
+    bomPatch({ ...bomClear(), view: 'gaps', offset: 0, filter: 'all', q: '', queue: null, selected: id, drawer: true,
+      pin: { item_id: id, assertion_id: null, display_name: r.title, family: r.family, state: r.state, location: null } });
+    loadBomQueue(); loadBomGraph();
+    return loadBomDetail();
+  }
+  return { bomRequest, loadBomQueue, loadBomGraph, loadBomDetail, selectBomCandidate, chooseBomRelated, switchBomView, loadBomConnections, openBomConnectionsFor, openBomCheck };
 }

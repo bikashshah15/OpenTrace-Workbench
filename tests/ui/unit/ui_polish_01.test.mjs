@@ -109,15 +109,16 @@ function bomHtml({ selected = null, view = 'gaps' } = {}) {
 }
 const rowOf = (html, id) => { const m = html.match(new RegExp(`<button type="button" class="ot-bom8-row[^"]*" data-action="bom-select" data-id="${id}"[\\s\\S]*?</button>`)); assert.ok(m, id); return m[0]; };
 
-test('the five inner view labels each carry a decorative icon and keep their visible text and aria-current', () => {
+// Multi-BOM Stage 1/2 adds a sixth inner view (Cross-BOM connections); the five existing labels, icons and order are unchanged.
+test('the six inner view labels each carry a decorative icon and keep their visible text and aria-current', () => {
   const html = bomHtml({ view: 'crypto' }); const nav = html.match(/<nav class="ot-bom8-tabs"[\s\S]*?<\/nav>/)[0];
   const tabs = [...nav.matchAll(/<button\b[^>]*data-view="(\w+)"[^>]*aria-current="(\w+)"[^>]*>([\s\S]*?)<\/button>/g)];
-  assert.deepEqual(tabs.map((t) => t[1]), ['software', 'crypto', 'ai', 'full', 'gaps']);
-  assert.deepEqual(tabs.map((t) => t[2]), ['false', 'page', 'false', 'false', 'false']);
-  assert.deepEqual(tabs.map((t) => t[3].replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<\/?span>/g, '')), ['Software · SBOM', 'Cryptography · CBOM', 'AI models · AI-BOM', 'Full evidence graph', 'Focused gaps']);
+  assert.deepEqual(tabs.map((t) => t[1]), ['software', 'crypto', 'ai', 'full', 'gaps', 'connections']);
+  assert.deepEqual(tabs.map((t) => t[2]), ['false', 'page', 'false', 'false', 'false', 'false']);
+  assert.deepEqual(tabs.map((t) => t[3].replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<\/?span>/g, '')), ['Software · SBOM', 'Cryptography · CBOM', 'AI models · AI-BOM', 'Full evidence graph', 'Focused gaps', 'Cross-BOM connections']);
   const paths = tabs.map((t) => t[3].match(/<svg[\s\S]*?<\/svg>/g) || []);
   for (const p of paths) { assert.equal(p.length, 1); assert.match(p[0], /aria-hidden="true"/); assert.match(p[0], /focusable="false"/); assert.doesNotMatch(p[0], /<title|aria-label|role=/); }
-  assert.equal(new Set(paths.map((p) => p[0])).size, 5, 'five different icons');
+  assert.equal(new Set(paths.map((p) => p[0])).size, 6, 'six different icons');
 });
 
 test('rows show a family icon, a status chip with the existing label and tone, and no icon claims verification for crypto', () => {

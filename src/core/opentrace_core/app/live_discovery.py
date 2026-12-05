@@ -364,7 +364,8 @@ def _attempt(analysis, ticket, donor_bundle, sd, texts, raw_inventories, records
         if err.detail == "candidates_over_limit":
             return "fail", "discovery_candidates_over_limit", text, _retryable(err.code, err.detail)
         return "fail", "discovery_payload_invalid", text, _retryable(err.code, err.detail)
-    outcome = assess(analysis.context, assembled, artifacts=records, read_artifact=analysis.read, cancel=ticket.cancel_event)
+    # multi-BOM Stage 1/2: the bound discovery assessment carries the cross-BOM connection layer (validated and sealed with it)
+    outcome = assess(analysis.context, assembled, artifacts=records, read_artifact=analysis.read, cancel=ticket.cancel_event, connections=True)
     _cancelled(ticket)
     if outcome.status == "cancelled":
         raise SessionError("stale_generation", "cancelled")

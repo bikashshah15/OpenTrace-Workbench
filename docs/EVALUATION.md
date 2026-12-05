@@ -68,6 +68,13 @@ Step-by-step instructions and evidence links are in the [README](../README.md#fr
 - **Live acquisition** (2026-11-23) ran the scanners, the OSV lookup and, for the AI-BOM, a model-assisted scan through the provider gateway. Syft and cdxgen ran in a network-disabled worker; Cisco AI-BOM ran separately and reached its model provider through the gateway. The scan needed network access, the pinned tools and, for the AI-BOM, an API key. Its raw capture directory is private and **not** in this repository.
 - **Replay verification** is what a reader can run from this repository. It checks the saved files against their recorded SHA-256 hashes, rebuilds the Workbench views from those saved inputs, and runs the replay tests. It makes no scanner, OSV, GitHub or model call. It does **not** show that rerunning the scanners would give the same bytes, and the comparison with the original live session needs the private capture. See [reproducibility](REPRODUCIBILITY.md).
 
+## Cross-BOM connection evaluation (separate from E1–E5)
+
+The connection layer added for multi-BOM Stages 1 and 2 is evaluated separately and offline on controlled synthetic cases with
+hand-written expected outcomes (`evaluation_data/connections`, `tools/evaluation/connections/evaluate_connections.py`) and on the replay
+(`tests/core/app/test_bom_connections.py`). Its counts are not source-to-BOM results and are not part of the paper's reference run;
+E1–E5 above are unchanged and are rerun to check that no finding moved. See [CROSS_BOM_CONNECTIONS.md](CROSS_BOM_CONNECTIONS.md).
+
 ## Limitations
 
 - E1 covers one repository at one commit. E2/E3 cover the frozen cases; E4 uses controlled composites; E3-C covers only the recorded inputs. None supports generalization to arbitrary projects.

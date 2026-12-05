@@ -1,0 +1,1559 @@
+{
+ "assertions": [
+  {
+   "assertion_id": "req-requests-sbom-2",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-2",
+    "inventory_id": "inv:sbom:2",
+    "inventory_sha256": "57d43b0aa6d21e0508897a9bda2e2160ee06e0a1cd293e4b8af76ac8b308bdab"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:requests"
+  },
+  {
+   "assertion_id": "req-requests-sbom-1",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-1",
+    "inventory_id": "inv:sbom:1",
+    "inventory_sha256": "0ba90ca4e055de595b003be9bd6166d43e565c82f71be6639f476000c400a51b"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:requests"
+  },
+  {
+   "assertion_id": "req-onnxruntime-sbom-2",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-2",
+    "inventory_id": "inv:sbom:2",
+    "inventory_sha256": "57d43b0aa6d21e0508897a9bda2e2160ee06e0a1cd293e4b8af76ac8b308bdab"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:onnxruntime"
+  },
+  {
+   "assertion_id": "req-onnxruntime-sbom-1",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-1",
+    "inventory_id": "inv:sbom:1",
+    "inventory_sha256": "0ba90ca4e055de595b003be9bd6166d43e565c82f71be6639f476000c400a51b"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:onnxruntime"
+  },
+  {
+   "assertion_id": "req-cryptography-sbom-2",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-2",
+    "inventory_id": "inv:sbom:2",
+    "inventory_sha256": "57d43b0aa6d21e0508897a9bda2e2160ee06e0a1cd293e4b8af76ac8b308bdab"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:cryptography"
+  },
+  {
+   "assertion_id": "req-cryptography-sbom-1",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-1",
+    "inventory_id": "inv:sbom:1",
+    "inventory_sha256": "0ba90ca4e055de595b003be9bd6166d43e565c82f71be6639f476000c400a51b"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:cryptography"
+  },
+  {
+   "assertion_id": "model-4a82823e-aibom-2",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "app/model_loader.py:7 (synthetic)"
+   },
+   "family": "model_identity",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-aibom-2",
+    "inventory_id": "inv:aibom:2",
+    "inventory_sha256": "767170c5fa89e84922061cab8b4217902d8bbf22b000e2b96570196eb87ea144"
+   },
+   "origin": "illustrative",
+   "predicate": "declared_in_aibom",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::model:bad170875687e130",
+   "title": "detector.onnx"
+  },
+  {
+   "assertion_id": "model-4a82823e-aibom-1",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "app/model_loader.py:7 (synthetic)"
+   },
+   "family": "model_identity",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-aibom-1",
+    "inventory_id": "inv:aibom:1",
+    "inventory_sha256": "75c7c4ee254dae85381f762fe08a4f6230d6f53804af4baa24aa61f923df3fe2"
+   },
+   "origin": "illustrative",
+   "predicate": "declared_in_aibom",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::model:bad170875687e130",
+   "title": "detector.onnx"
+  },
+  {
+   "assertion_id": "crypto-md5-b192df6e-cbom-2",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "app/model_loader.py:18 (synthetic)"
+   },
+   "family": "crypto_attribution",
+   "object": {
+    "algorithm": "md5",
+    "file": "app/model_loader.py",
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-cbom-2",
+    "inventory_id": "inv:cbom:2",
+    "inventory_sha256": "089f0e39bda1941cc5af3c375ec720789705d6676ae85f0a4875dfe16f352d8f"
+   },
+   "origin": "illustrative",
+   "predicate": "operation_declared_in_cbom",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::code:app/model_loader.py:18:md5"
+  },
+  {
+   "assertion_id": "crypto-md5-b192df6e-cbom-1",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "app/model_loader.py:18 (synthetic)"
+   },
+   "family": "crypto_attribution",
+   "object": {
+    "algorithm": "md5",
+    "file": "app/model_loader.py",
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-cbom-1",
+    "inventory_id": "inv:cbom:1",
+    "inventory_sha256": "87c9bb0d49e65ec17bc489314727ae90cc1c584159d926e235cad7b4a71d28b3"
+   },
+   "origin": "illustrative",
+   "predicate": "operation_declared_in_cbom",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::code:app/model_loader.py:18:md5"
+  }
+ ],
+ "capture": {
+  "inventories": [
+   {
+    "generator": "tools/build_connection_fixtures.py",
+    "intended_coverage": [],
+    "inventory_id": "inv:fixture-source",
+    "kind": "discovery",
+    "label": "not a BOM: synthetic source observations of the controlled fixture",
+    "origin": "illustrative"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "cisco-aibom 1.10.1",
+    "intended_coverage": [],
+    "inventory_id": "inv:aibom:2",
+    "kind": "aibom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "."
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "aibom-2.cdx.json",
+    "source_sha256": "767170c5fa89e84922061cab8b4217902d8bbf22b000e2b96570196eb87ea144"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "cisco-aibom 1.10.1",
+    "intended_coverage": [],
+    "inventory_id": "inv:aibom:1",
+    "kind": "aibom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "."
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "aibom-1.cdx.json",
+    "source_sha256": "75c7c4ee254dae85381f762fe08a4f6230d6f53804af4baa24aa61f923df3fe2"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "cdxgen 12.9.0",
+    "intended_coverage": [],
+    "inventory_id": "inv:cbom:2",
+    "kind": "cbom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "app"
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "cbom-2.cdx.json",
+    "source_sha256": "089f0e39bda1941cc5af3c375ec720789705d6676ae85f0a4875dfe16f352d8f"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "cdxgen 12.9.0",
+    "intended_coverage": [],
+    "inventory_id": "inv:cbom:1",
+    "kind": "cbom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "app"
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "cbom-1.cdx.json",
+    "source_sha256": "87c9bb0d49e65ec17bc489314727ae90cc1c584159d926e235cad7b4a71d28b3"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "syft 1.51.1",
+    "intended_coverage": [],
+    "inventory_id": "inv:sbom:2",
+    "kind": "sbom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "."
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "sbom-2.cdx.json",
+    "source_sha256": "57d43b0aa6d21e0508897a9bda2e2160ee06e0a1cd293e4b8af76ac8b308bdab"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "syft 1.51.1",
+    "intended_coverage": [],
+    "inventory_id": "inv:sbom:1",
+    "kind": "sbom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "."
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "sbom-1.cdx.json",
+    "source_sha256": "0ba90ca4e055de595b003be9bd6166d43e565c82f71be6639f476000c400a51b"
+   }
+  ],
+  "origin": "illustrative",
+  "repository": {
+   "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+   "url": "https://example.invalid/fixture/model-loader"
+  },
+  "scope_id": "scope:fixture-model-loader",
+  "unavailable": [],
+  "unknown": [
+   "build",
+   "configuration",
+   "model",
+   "execution"
+  ]
+ },
+ "entities": [
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt",
+   "identity_matches": [],
+   "kind": "source_file",
+   "name": "requirements.txt",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "source-file:requirements.txt"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:requests",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "requests (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:requests"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:onnxruntime",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "onnxruntime (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:onnxruntime"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:cryptography",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "cryptography (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:cryptography"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::model:bad170875687e130",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "model reference detector.onnx",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "model:bad170875687e130"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-2",
+   "identity_matches": [],
+   "inventory_id": "inv:sbom:2",
+   "kind": "inventory",
+   "name": "syft 1.51.1 document (inv:sbom:2)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-sbom-2"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-1",
+   "identity_matches": [],
+   "inventory_id": "inv:sbom:1",
+   "kind": "inventory",
+   "name": "syft 1.51.1 document (inv:sbom:1)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-sbom-1"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-cbom-2",
+   "identity_matches": [],
+   "inventory_id": "inv:cbom:2",
+   "kind": "inventory",
+   "name": "cdxgen 12.9.0 document (inv:cbom:2)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-cbom-2"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-cbom-1",
+   "identity_matches": [],
+   "inventory_id": "inv:cbom:1",
+   "kind": "inventory",
+   "name": "cdxgen 12.9.0 document (inv:cbom:1)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-cbom-1"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-aibom-2",
+   "identity_matches": [],
+   "inventory_id": "inv:aibom:2",
+   "kind": "inventory",
+   "name": "cisco-aibom 1.10.1 document (inv:aibom:2)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-aibom-2"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-aibom-1",
+   "identity_matches": [],
+   "inventory_id": "inv:aibom:1",
+   "kind": "inventory",
+   "name": "cisco-aibom 1.10.1 document (inv:aibom:1)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-aibom-1"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::import:app/model_loader.py:5",
+   "identity_matches": [],
+   "kind": "code_location",
+   "name": "import onnxruntime (app/model_loader.py:5)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "import:app/model_loader.py:5"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::code:app/model_loader.py:18:md5",
+   "identity_matches": [],
+   "kind": "code_location",
+   "name": "hashlib.md5 at app/model_loader.py:18",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "code:app/model_loader.py:18:md5"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom:2::model/detector.onnx",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "detector.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/detector.onnx",
+    "inventory_id": "inv:aibom:2",
+    "raw_pointer": "/components/0"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom:1::model/detector.onnx",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "detector.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/detector.onnx",
+    "inventory_id": "inv:aibom:1",
+    "raw_pointer": "/components/0"
+   },
+   "version": null
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-model-4a82823e",
+   "limitations": [
+    "a model reference in source; not acquisition, loading or use"
+   ],
+   "method": "string-constant-url",
+   "observation": {
+    "artifact": {
+     "locator": "app/model_loader.py"
+    },
+    "excerpt": "MODEL_URL = \"https://models.example.org/detector/v1/detector.onnx\"",
+    "excerpt_truncated": false,
+    "file_sha256": "a9852d1a42ce9c8f76201109cbafbf3adc350410f0107ecfbfcc01616642e3ad",
+    "file_sha256_algorithm": "sha256",
+    "kind": "source_excerpt",
+    "lines": [
+     7,
+     7
+    ],
+    "resolution": {
+     "kind": "model_reference",
+     "locator": "https://models.example.org/detector/v1/detector.onnx",
+     "method": "string_constant"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::model:bad170875687e130"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "app/model_loader.py",
+   "tool": "tools/build_connection_fixtures.py",
+   "underlying_source": "source-file:app/model_loader.py@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-look-sbom-2-requests",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "cryptography",
+     "onnxruntime",
+     "requests"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "57d43b0aa6d21e0508897a9bda2e2160ee06e0a1cd293e4b8af76ac8b308bdab"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/requests@2.32.3?package-id=ec72420df5dfbdce",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "requests",
+      "purl": "pkg:pypi/requests@2.32.3",
+      "version": "2.32.3"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 4,
+     "library_components": 3,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "requests"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:requests",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-2"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom-2.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-57d43b0aa6d2"
+  },
+  {
+   "evidence_id": "ev-look-sbom-2-onnxruntime",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "cryptography",
+     "onnxruntime",
+     "requests"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "57d43b0aa6d21e0508897a9bda2e2160ee06e0a1cd293e4b8af76ac8b308bdab"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/onnxruntime@1.17.1?package-id=8eeceae1fd9f7aad",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "onnxruntime",
+      "purl": "pkg:pypi/onnxruntime@1.17.1",
+      "version": "1.17.1"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 4,
+     "library_components": 3,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "onnxruntime"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:onnxruntime",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-2"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom-2.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-57d43b0aa6d2"
+  },
+  {
+   "evidence_id": "ev-look-sbom-2-cryptography",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "cryptography",
+     "onnxruntime",
+     "requests"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "57d43b0aa6d21e0508897a9bda2e2160ee06e0a1cd293e4b8af76ac8b308bdab"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/cryptography@42.0.5?package-id=e06554818e902b4b",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "cryptography",
+      "purl": "pkg:pypi/cryptography@42.0.5",
+      "version": "42.0.5"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 4,
+     "library_components": 3,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "cryptography"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:cryptography",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-2"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom-2.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-57d43b0aa6d2"
+  },
+  {
+   "evidence_id": "ev-look-sbom-1-requests",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "cryptography",
+     "onnxruntime",
+     "requests"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "0ba90ca4e055de595b003be9bd6166d43e565c82f71be6639f476000c400a51b"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/requests@2.32.3?package-id=ec72420df5dfbdce",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "requests",
+      "purl": "pkg:pypi/requests@2.32.3",
+      "version": "2.32.3"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 4,
+     "library_components": 3,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "requests"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:requests",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-1"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom-1.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-0ba90ca4e055"
+  },
+  {
+   "evidence_id": "ev-look-sbom-1-onnxruntime",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "cryptography",
+     "onnxruntime",
+     "requests"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "0ba90ca4e055de595b003be9bd6166d43e565c82f71be6639f476000c400a51b"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/onnxruntime@1.17.1?package-id=8eeceae1fd9f7aad",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "onnxruntime",
+      "purl": "pkg:pypi/onnxruntime@1.17.1",
+      "version": "1.17.1"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 4,
+     "library_components": 3,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "onnxruntime"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:onnxruntime",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-1"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom-1.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-0ba90ca4e055"
+  },
+  {
+   "evidence_id": "ev-look-sbom-1-cryptography",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "cryptography",
+     "onnxruntime",
+     "requests"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "0ba90ca4e055de595b003be9bd6166d43e565c82f71be6639f476000c400a51b"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/cryptography@42.0.5?package-id=e06554818e902b4b",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "cryptography",
+      "purl": "pkg:pypi/cryptography@42.0.5",
+      "version": "42.0.5"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 4,
+     "library_components": 3,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "cryptography"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:cryptography",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom-1"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom-1.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-0ba90ca4e055"
+  },
+  {
+   "evidence_id": "ev-import-d1c41813",
+   "limitations": [
+    "an import statement; not installation or runtime use"
+   ],
+   "method": "python-ast-import",
+   "observation": {
+    "artifact": {
+     "locator": "app/model_loader.py"
+    },
+    "file_sha256": "a9852d1a42ce9c8f76201109cbafbf3adc350410f0107ecfbfcc01616642e3ad",
+    "file_sha256_algorithm": "sha256",
+    "imported_names": [],
+    "kind": "python_import",
+    "lines": [
+     5,
+     5
+    ],
+    "modules": [
+     "onnxruntime"
+    ],
+    "statement": "import onnxruntime",
+    "top_level": [
+     "onnxruntime"
+    ]
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::import:app/model_loader.py:5"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "app/model_loader.py",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:app/model_loader.py@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-requests",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 3,
+      "name": "requests",
+      "normalized_name": "requests",
+      "original_text": "requests==2.32.3",
+      "specifier": "==2.32.3"
+     }
+    ],
+    "file_sha256": "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 3
+     },
+     "requirement_lines": 3,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "requests"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:requests",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-onnxruntime",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 1,
+      "name": "onnxruntime",
+      "normalized_name": "onnxruntime",
+      "original_text": "onnxruntime==1.17.1",
+      "specifier": "==1.17.1"
+     }
+    ],
+    "file_sha256": "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 3
+     },
+     "requirement_lines": 3,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "onnxruntime"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:onnxruntime",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-cryptography",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 2,
+      "name": "cryptography",
+      "normalized_name": "cryptography",
+      "original_text": "cryptography==42.0.5",
+      "specifier": "==42.0.5"
+     }
+    ],
+    "file_sha256": "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 3
+     },
+     "requirement_lines": 3,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "cryptography"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:cryptography",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-cbom-2-doc",
+   "limitations": [
+    "what the document says, not whether it is right"
+   ],
+   "method": "cyclonedx-1.6-intake",
+   "observation": {
+    "assets": [
+     {
+      "algorithm": "md5",
+      "asset_type": "algorithm",
+      "bom_ref": "crypto/algorithm/md5@1.2.840.113549.2.5",
+      "name": "MD5",
+      "occurrences": [
+       {
+        "context": null,
+        "file": "app/model_loader.py",
+        "line": 18,
+        "offset": null
+       }
+      ],
+      "oid": "1.2.840.113549.2.5",
+      "primitive": "hash",
+      "raw_pointer": "/components/0"
+     }
+    ],
+    "counts": {
+     "assets": 1,
+     "by_type": {
+      "cryptographic-asset": 1,
+      "library": 1
+     },
+     "components_total": 2,
+     "library_mentions": 1,
+     "services": 0
+    },
+    "coverage": {
+     "compositions": [
+      {
+       "aggregate": "incomplete",
+       "assemblies": []
+      }
+     ],
+     "stated": true
+    },
+    "document": {
+     "document_version": 1,
+     "format": "CycloneDX",
+     "raw_sha256": "089f0e39bda1941cc5af3c375ec720789705d6676ae85f0a4875dfe16f352d8f",
+     "serial_number": "urn:uuid:00000000-0000-4000-8000-00000000c7de",
+     "spec_version": "1.6",
+     "timestamp": "2026-12-01T00:00:00Z"
+    },
+    "extractor_notes": {},
+    "kind": "cbom_document",
+    "library_mentions": [
+     {
+      "name": "cryptography",
+      "purl": "pkg:pypi/cryptography@42.0.5",
+      "raw_pointer": "/components/1"
+     }
+    ],
+    "limitations": [
+     "the document itself states that its coverage is incomplete or unknown"
+    ],
+    "producer": [
+     {
+      "name": "cdxgen",
+      "vendor": null,
+      "version": "12.9.0"
+     }
+    ],
+    "services": {
+     "count": 0,
+     "names": [],
+     "note": null
+    },
+    "status": "ok",
+    "subject": {
+     "bom_ref": null,
+     "declared_revision": {
+      "basis": "metadata.component.version is a 40-hex string",
+      "value": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+     },
+     "name": "model-loader",
+     "type": "application",
+     "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    }
+   },
+   "observes": [],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "cbom-2.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:cbom-089f0e39bda1"
+  },
+  {
+   "evidence_id": "ev-cbom-1-doc",
+   "limitations": [
+    "what the document says, not whether it is right"
+   ],
+   "method": "cyclonedx-1.6-intake",
+   "observation": {
+    "assets": [
+     {
+      "algorithm": "md5",
+      "asset_type": "algorithm",
+      "bom_ref": "crypto/algorithm/md5@1.2.840.113549.2.5",
+      "name": "MD5",
+      "occurrences": [
+       {
+        "context": null,
+        "file": "app/model_loader.py",
+        "line": 18,
+        "offset": null
+       }
+      ],
+      "oid": "1.2.840.113549.2.5",
+      "primitive": "hash",
+      "raw_pointer": "/components/0"
+     }
+    ],
+    "counts": {
+     "assets": 1,
+     "by_type": {
+      "cryptographic-asset": 1,
+      "library": 1
+     },
+     "components_total": 2,
+     "library_mentions": 1,
+     "services": 0
+    },
+    "coverage": {
+     "compositions": [
+      {
+       "aggregate": "incomplete",
+       "assemblies": []
+      }
+     ],
+     "stated": true
+    },
+    "document": {
+     "document_version": 1,
+     "format": "CycloneDX",
+     "raw_sha256": "87c9bb0d49e65ec17bc489314727ae90cc1c584159d926e235cad7b4a71d28b3",
+     "serial_number": "urn:uuid:00000000-0000-4000-8000-00000000c740",
+     "spec_version": "1.6",
+     "timestamp": "2026-12-01T00:00:00Z"
+    },
+    "extractor_notes": {},
+    "kind": "cbom_document",
+    "library_mentions": [
+     {
+      "name": "cryptography",
+      "purl": "pkg:pypi/cryptography@42.0.5",
+      "raw_pointer": "/components/1"
+     }
+    ],
+    "limitations": [
+     "the document itself states that its coverage is incomplete or unknown"
+    ],
+    "producer": [
+     {
+      "name": "cdxgen",
+      "vendor": null,
+      "version": "12.9.0"
+     }
+    ],
+    "services": {
+     "count": 0,
+     "names": [],
+     "note": null
+    },
+    "status": "ok",
+    "subject": {
+     "bom_ref": null,
+     "declared_revision": {
+      "basis": "metadata.component.version is a 40-hex string",
+      "value": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+     },
+     "name": "model-loader",
+     "type": "application",
+     "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    }
+   },
+   "observes": [],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "cbom-1.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:cbom-87c9bb0d49e6"
+  },
+  {
+   "evidence_id": "ev-call-md5-b192df6e",
+   "limitations": [
+    "a call site in source; not execution, data flow or what is hashed"
+   ],
+   "method": "python-ast-call-site",
+   "observation": {
+    "artifact": {
+     "locator": "app/model_loader.py"
+    },
+    "excerpt": "return hashlib.md5(handle.read()).hexdigest()",
+    "excerpt_truncated": false,
+    "file_sha256": "a9852d1a42ce9c8f76201109cbafbf3adc350410f0107ecfbfcc01616642e3ad",
+    "file_sha256_algorithm": "sha256",
+    "kind": "source_excerpt",
+    "lines": [
+     18,
+     18
+    ],
+    "operation": "hash",
+    "resolution": {
+     "algorithm_source": "function_name",
+     "call": "python:hashlib.md5"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::code:app/model_loader.py:18:md5"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "app/model_loader.py",
+   "tool": "src/bombridge/cryptoscan.py",
+   "underlying_source": "source-file:app/model_loader.py@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-aibom-2-doc",
+   "limitations": [
+    "what the document says, not whether it is right"
+   ],
+   "method": "cyclonedx-1.6-intake",
+   "observation": {
+    "counts": {
+     "by_type": {
+      "machine-learning-model": 1
+     },
+     "components_total": 1,
+     "models": 1
+    },
+    "coverage": {
+     "compositions": [
+      {
+       "aggregate": "incomplete",
+       "assemblies": [],
+       "dependencies": []
+      }
+     ],
+     "stated": true
+    },
+    "document": {
+     "document_version": 1,
+     "format": "CycloneDX",
+     "raw_sha256": "767170c5fa89e84922061cab8b4217902d8bbf22b000e2b96570196eb87ea144",
+     "serial_number": "urn:uuid:00000000-0000-4000-8000-00000000b092",
+     "spec_version": "1.6",
+     "timestamp": "2026-12-01T00:00:00Z"
+    },
+    "kind": "aibom_document",
+    "limitations": [
+     "components[0]: model declares no hash (representable, but its digest cannot be verified)"
+    ],
+    "models": [
+     {
+      "bom_ref": "model/detector.onnx",
+      "external_references": [
+       {
+        "type": "distribution",
+        "url": "https://models.example.org/detector/v1/detector.onnx"
+       }
+      ],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "app/model_loader.py",
+        "line": 7
+       }
+      ],
+      "name": "detector.onnx",
+      "purl": null,
+      "raw_pointer": "/components/0",
+      "version": null
+     }
+    ],
+    "producer": [
+     {
+      "name": "cisco-aibom",
+      "vendor": null,
+      "version": "1.10.1"
+     }
+    ],
+    "status": "ok",
+    "subject": {
+     "bom_ref": null,
+     "declared_revision": {
+      "basis": "metadata.component.version is a 40-hex string",
+      "value": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+     },
+     "name": "model-loader",
+     "type": "application",
+     "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:aibom:2::model/detector.onnx"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "aibom-2.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:aibom-767170c5fa89"
+  },
+  {
+   "evidence_id": "ev-aibom-1-doc",
+   "limitations": [
+    "what the document says, not whether it is right"
+   ],
+   "method": "cyclonedx-1.6-intake",
+   "observation": {
+    "counts": {
+     "by_type": {
+      "machine-learning-model": 1
+     },
+     "components_total": 1,
+     "models": 1
+    },
+    "coverage": {
+     "compositions": [
+      {
+       "aggregate": "incomplete",
+       "assemblies": [],
+       "dependencies": []
+      }
+     ],
+     "stated": true
+    },
+    "document": {
+     "document_version": 1,
+     "format": "CycloneDX",
+     "raw_sha256": "75c7c4ee254dae85381f762fe08a4f6230d6f53804af4baa24aa61f923df3fe2",
+     "serial_number": "urn:uuid:00000000-0000-4000-8000-00000000ba41",
+     "spec_version": "1.6",
+     "timestamp": "2026-12-01T00:00:00Z"
+    },
+    "kind": "aibom_document",
+    "limitations": [
+     "components[0]: model declares no hash (representable, but its digest cannot be verified)"
+    ],
+    "models": [
+     {
+      "bom_ref": "model/detector.onnx",
+      "external_references": [
+       {
+        "type": "distribution",
+        "url": "https://models.example.org/detector/v1/detector.onnx"
+       }
+      ],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "app/model_loader.py",
+        "line": 7
+       }
+      ],
+      "name": "detector.onnx",
+      "purl": null,
+      "raw_pointer": "/components/0",
+      "version": null
+     }
+    ],
+    "producer": [
+     {
+      "name": "cisco-aibom",
+      "vendor": null,
+      "version": "1.10.1"
+     }
+    ],
+    "status": "ok",
+    "subject": {
+     "bom_ref": null,
+     "declared_revision": {
+      "basis": "metadata.component.version is a 40-hex string",
+      "value": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+     },
+     "name": "model-loader",
+     "type": "application",
+     "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:aibom:1::model/detector.onnx"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "aibom-1.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:aibom-75c7c4ee254d"
+  }
+ ],
+ "input_checks": [],
+ "notice": "CONTROLLED SYNTHETIC FIXTURE. A small invented repository and invented SBOM/CBOM/AI-BOM documents built offline to test the connection layer; not a real project or scan.",
+ "origin": "illustrative",
+ "schema": "bombridge.bundle/2"
+}

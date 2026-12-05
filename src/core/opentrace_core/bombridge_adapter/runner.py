@@ -19,6 +19,11 @@ def _engine_worker(payload):
     return pipeline.run_doc(payload)
 
 
+def _engine_worker_connections(payload):
+    """Multi-BOM Stage 1/2: the same unchanged engine plus the versioned cross-BOM connection layer (result["connections"])."""
+    return pipeline.run_doc(payload, connections=True)
+
+
 def _worker_entry(conn, payload_bytes, target, writer=None):
     try:
         if writer is not None:
@@ -59,8 +64,11 @@ def _cancelled(cancel):
 
 def assess(context, bundle, *, artifacts=(), read_artifact=lambda _id: b"", cancel=None,
            deadline=DEFAULT_DEADLINE, bundle_limit=DEFAULT_BUNDLE_LIMIT,
-           result_limit=DEFAULT_RESULT_LIMIT, _worker_target=None, _worker_writer=None):
-    """Validate and assess in a spawn child. Expected input/runtime failures are typed."""
+           result_limit=DEFAULT_RESULT_LIMIT, _worker_target=None, _worker_writer=None, connections=False):
+    """Validate and assess in a spawn child. Expected input/runtime failures are typed.
+
+    ``connections=True`` also computes the cross-BOM connection layer in the same isolated worker; it is validated (references,
+    binding, vocabulary) together with the result and sealed into the same validation digest. The default output is unchanged."""
     errors = check_context(context)
     if errors:
         return AdapterResult("failed", errors=errors)
@@ -86,7 +94,7 @@ def assess(context, bundle, *, artifacts=(), read_artifact=lambda _id: b"", canc
         return AdapterResult("cancelled", errors=[TypedError("session_mismatch", "current_session", "stale_before_spawn")])
     mp = multiprocessing.get_context("spawn")
     recv_conn, send_conn = mp.Pipe(duplex=False)
-    process = mp.Process(target=_worker_entry, args=(send_conn, payload, _worker_target or _engine_worker, _worker_writer))
+    process = mp.Process(target=_worker_entry, args=(send_conn, payload, _worker_target or (_engine_worker_connections if connections else _engine_worker), _worker_writer))
     result = None
     err = None
     started = time.monotonic()
@@ -144,7 +152,7 @@ def assess(context, bundle, *, artifacts=(), read_artifact=lambda _id: b"", canc
             process.terminate(); process.join(timeout=1)
         if process.exitcode not in (0, None):
             return AdapterResult("failed", errors=[TypedError("invalid_result", "worker", "worker_failed:exit_{}".format(process.exitcode))])
-        errors = validate_result(result, context=context, bundle=bundle, artifacts=artifacts, read_artifact=read_artifact)
+        errors = validate_result(result, context=context, bundle=bundle, artifacts=artifacts, read_artifact=read_artifact, connections=connections)
         if errors:
             return AdapterResult("failed", errors=errors)
         if _cancelled(cancel) or check_context(context):

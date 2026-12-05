@@ -1,0 +1,6507 @@
+{
+ "assertions": [
+  {
+   "assertion_id": "crypto-md5-b192df6e-cbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "app/model_loader.py:18 (synthetic)"
+   },
+   "family": "crypto_attribution",
+   "object": {
+    "algorithm": "md5",
+    "file": "app/model_loader.py",
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-cbom",
+    "inventory_id": "inv:cbom",
+    "inventory_sha256": "9b0e7226f24f80f6da8ffb3c216663b9355fd7560908045d38c8fc80949ee2ff"
+   },
+   "origin": "illustrative",
+   "predicate": "operation_declared_in_cbom",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::code:app/model_loader.py:18:md5"
+  },
+  {
+   "assertion_id": "model-4a82823e-aibom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "app/model_loader.py:7 (synthetic)"
+   },
+   "family": "model_identity",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-aibom",
+    "inventory_id": "inv:aibom",
+    "inventory_sha256": "cd0f4cce4365be65255754450badbdb222e2cebed955df520b7261aedb79e288"
+   },
+   "origin": "illustrative",
+   "predicate": "declared_in_aibom",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::model:bad170875687e130",
+   "title": "detector.onnx"
+  },
+  {
+   "assertion_id": "req-pkg00-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg00"
+  },
+  {
+   "assertion_id": "req-pkg01-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg01"
+  },
+  {
+   "assertion_id": "req-pkg02-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg02"
+  },
+  {
+   "assertion_id": "req-pkg03-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg03"
+  },
+  {
+   "assertion_id": "req-pkg04-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg04"
+  },
+  {
+   "assertion_id": "req-pkg05-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg05"
+  },
+  {
+   "assertion_id": "req-pkg06-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg06"
+  },
+  {
+   "assertion_id": "req-pkg07-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg07"
+  },
+  {
+   "assertion_id": "req-pkg08-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg08"
+  },
+  {
+   "assertion_id": "req-pkg09-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg09"
+  },
+  {
+   "assertion_id": "req-pkg10-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg10"
+  },
+  {
+   "assertion_id": "req-pkg11-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg11"
+  },
+  {
+   "assertion_id": "req-pkg12-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg12"
+  },
+  {
+   "assertion_id": "req-pkg13-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg13"
+  },
+  {
+   "assertion_id": "req-pkg14-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg14"
+  },
+  {
+   "assertion_id": "req-pkg15-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg15"
+  },
+  {
+   "assertion_id": "req-pkg16-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg16"
+  },
+  {
+   "assertion_id": "req-pkg17-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg17"
+  },
+  {
+   "assertion_id": "req-pkg18-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg18"
+  },
+  {
+   "assertion_id": "req-pkg19-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg19"
+  },
+  {
+   "assertion_id": "req-pkg20-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg20"
+  },
+  {
+   "assertion_id": "req-pkg21-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg21"
+  },
+  {
+   "assertion_id": "req-pkg22-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg22"
+  },
+  {
+   "assertion_id": "req-pkg23-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg23"
+  },
+  {
+   "assertion_id": "req-pkg24-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg24"
+  },
+  {
+   "assertion_id": "req-pkg25-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg25"
+  },
+  {
+   "assertion_id": "req-pkg26-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg26"
+  },
+  {
+   "assertion_id": "req-pkg27-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg27"
+  },
+  {
+   "assertion_id": "req-pkg28-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg28"
+  },
+  {
+   "assertion_id": "req-pkg29-sbom",
+   "declared_in": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "requirements.txt (synthetic)"
+   },
+   "family": "inventory_coverage",
+   "object": {
+    "inventory_entity": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+    "inventory_id": "inv:sbom",
+    "inventory_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   "origin": "illustrative",
+   "predicate": "represents_requirement",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "subject": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg29"
+  }
+ ],
+ "capture": {
+  "inventories": [
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "syft 1.51.1",
+    "intended_coverage": [],
+    "inventory_id": "inv:sbom",
+    "kind": "sbom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "."
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "sbom.cdx.json",
+    "source_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "cdxgen 12.9.0",
+    "intended_coverage": [],
+    "inventory_id": "inv:cbom",
+    "kind": "cbom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "app"
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "cbom.cdx.json",
+    "source_sha256": "9b0e7226f24f80f6da8ffb3c216663b9355fd7560908045d38c8fc80949ee2ff"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "cisco-aibom 1.10.1",
+    "intended_coverage": [],
+    "inventory_id": "inv:aibom",
+    "kind": "aibom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "."
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "aibom.cdx.json",
+    "source_sha256": "cd0f4cce4365be65255754450badbdb222e2cebed955df520b7261aedb79e288"
+   },
+   {
+    "generator": "tools/build_connection_fixtures.py",
+    "intended_coverage": [],
+    "inventory_id": "inv:fixture-source",
+    "kind": "discovery",
+    "label": "not a BOM: synthetic source observations of the controlled fixture",
+    "origin": "illustrative"
+   }
+  ],
+  "origin": "illustrative",
+  "repository": {
+   "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+   "url": "https://example.invalid/fixture/model-loader"
+  },
+  "scope_id": "scope:fixture-model-loader",
+  "unavailable": [],
+  "unknown": [
+   "build",
+   "configuration",
+   "model",
+   "execution"
+  ]
+ },
+ "entities": [
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m00",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m00.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m00",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/0"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m01",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m01.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m01",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/1"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m02",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m02.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m02",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/2"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m03",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m03.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m03",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/3"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m04",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m04.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m04",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/4"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m05",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m05.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m05",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/5"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m06",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m06.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m06",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/6"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m07",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m07.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m07",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/7"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m08",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m08.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m08",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/8"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m09",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m09.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m09",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/9"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m10",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m10.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m10",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/10"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m11",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m11.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m11",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/11"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m12",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m12.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m12",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/12"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m13",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m13.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m13",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/13"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m14",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m14.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m14",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/14"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m15",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m15.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m15",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/15"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m16",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m16.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m16",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/16"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m17",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m17.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m17",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/17"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m18",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m18.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m18",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/18"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m19",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m19.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m19",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/19"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m20",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m20.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m20",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/20"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m21",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m21.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m21",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/21"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m22",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m22.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m22",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/22"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m23",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m23.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m23",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/23"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m24",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m24.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m24",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/24"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m25",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m25.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m25",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/25"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m26",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m26.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m26",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/26"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m27",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m27.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m27",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/27"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m28",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m28.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m28",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/28"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:aibom::model/m29",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "m29.onnx",
+   "origin": "illustrative",
+   "source": {
+    "bom_ref": "model/m29",
+    "inventory_id": "inv:aibom",
+    "raw_pointer": "/components/29"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::code:app/model_loader.py:18:md5",
+   "identity_matches": [],
+   "kind": "code_location",
+   "name": "hashlib.md5 at app/model_loader.py:18",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "code:app/model_loader.py:18:md5"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::import:app/model_loader.py:5",
+   "identity_matches": [],
+   "kind": "code_location",
+   "name": "import onnxruntime (app/model_loader.py:5)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "import:app/model_loader.py:5"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-aibom",
+   "identity_matches": [],
+   "inventory_id": "inv:aibom",
+   "kind": "inventory",
+   "name": "cisco-aibom 1.10.1 document (inv:aibom)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-aibom"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-cbom",
+   "identity_matches": [],
+   "inventory_id": "inv:cbom",
+   "kind": "inventory",
+   "name": "cdxgen 12.9.0 document (inv:cbom)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-cbom"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+   "identity_matches": [],
+   "inventory_id": "inv:sbom",
+   "kind": "inventory",
+   "name": "syft 1.51.1 document (inv:sbom)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-sbom"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::model:bad170875687e130",
+   "identity_matches": [],
+   "kind": "model",
+   "name": "model reference detector.onnx",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "model:bad170875687e130"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg00",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg00 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg00"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg01",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg01 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg01"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg02",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg02 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg02"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg03",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg03 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg03"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg04",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg04 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg04"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg05",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg05 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg05"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg06",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg06 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg06"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg07",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg07 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg07"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg08",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg08 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg08"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg09",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg09 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg09"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg10",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg10 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg10"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg11",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg11 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg11"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg12",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg12 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg12"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg13",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg13 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg13"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg14",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg14 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg14"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg15",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg15 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg15"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg16",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg16 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg16"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg17",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg17 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg17"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg18",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg18 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg18"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg19",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg19 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg19"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg20",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg20 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg20"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg21",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg21 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg21"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg22",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg22 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg22"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg23",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg23 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg23"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg24",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg24 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg24"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg25",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg25 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg25"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg26",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg26 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg26"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg27",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg27 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg27"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg28",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg28 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg28"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg29",
+   "identity_matches": [],
+   "kind": "requirement",
+   "name": "pkg29 (declared in requirements.txt)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "req:requirements.txt:pkg29"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt",
+   "identity_matches": [],
+   "kind": "source_file",
+   "name": "requirements.txt",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "source-file:requirements.txt"
+   },
+   "version": null
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-aibom-doc",
+   "limitations": [
+    "what the document says, not whether it is right"
+   ],
+   "method": "cyclonedx-1.6-intake",
+   "observation": {
+    "counts": {
+     "by_type": {
+      "machine-learning-model": 30
+     },
+     "components_total": 30,
+     "models": 30
+    },
+    "coverage": {
+     "compositions": [
+      {
+       "aggregate": "incomplete",
+       "assemblies": [],
+       "dependencies": []
+      }
+     ],
+     "stated": true
+    },
+    "document": {
+     "document_version": 1,
+     "format": "CycloneDX",
+     "raw_sha256": "cd0f4cce4365be65255754450badbdb222e2cebed955df520b7261aedb79e288",
+     "serial_number": "urn:uuid:00000000-0000-4000-8000-00000000b001",
+     "spec_version": "1.6",
+     "timestamp": "2026-12-01T00:00:00Z"
+    },
+    "kind": "aibom_document",
+    "limitations": [
+     "components[0]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[1]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[2]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[3]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[4]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[5]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[6]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[7]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[8]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[9]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[10]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[11]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[12]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[13]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[14]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[15]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[16]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[17]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[18]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[19]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[20]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[21]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[22]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[23]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[24]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[25]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[26]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[27]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[28]: model declares no hash (representable, but its digest cannot be verified)",
+     "components[29]: model declares no hash (representable, but its digest cannot be verified)"
+    ],
+    "models": [
+     {
+      "bom_ref": "model/m00",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 1
+       }
+      ],
+      "name": "m00.onnx",
+      "purl": null,
+      "raw_pointer": "/components/0",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m01",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 2
+       }
+      ],
+      "name": "m01.onnx",
+      "purl": null,
+      "raw_pointer": "/components/1",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m02",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 3
+       }
+      ],
+      "name": "m02.onnx",
+      "purl": null,
+      "raw_pointer": "/components/2",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m03",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 4
+       }
+      ],
+      "name": "m03.onnx",
+      "purl": null,
+      "raw_pointer": "/components/3",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m04",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 5
+       }
+      ],
+      "name": "m04.onnx",
+      "purl": null,
+      "raw_pointer": "/components/4",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m05",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 6
+       }
+      ],
+      "name": "m05.onnx",
+      "purl": null,
+      "raw_pointer": "/components/5",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m06",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 7
+       }
+      ],
+      "name": "m06.onnx",
+      "purl": null,
+      "raw_pointer": "/components/6",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m07",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 8
+       }
+      ],
+      "name": "m07.onnx",
+      "purl": null,
+      "raw_pointer": "/components/7",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m08",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 9
+       }
+      ],
+      "name": "m08.onnx",
+      "purl": null,
+      "raw_pointer": "/components/8",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m09",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 10
+       }
+      ],
+      "name": "m09.onnx",
+      "purl": null,
+      "raw_pointer": "/components/9",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m10",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 11
+       }
+      ],
+      "name": "m10.onnx",
+      "purl": null,
+      "raw_pointer": "/components/10",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m11",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 12
+       }
+      ],
+      "name": "m11.onnx",
+      "purl": null,
+      "raw_pointer": "/components/11",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m12",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 13
+       }
+      ],
+      "name": "m12.onnx",
+      "purl": null,
+      "raw_pointer": "/components/12",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m13",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 14
+       }
+      ],
+      "name": "m13.onnx",
+      "purl": null,
+      "raw_pointer": "/components/13",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m14",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 15
+       }
+      ],
+      "name": "m14.onnx",
+      "purl": null,
+      "raw_pointer": "/components/14",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m15",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 16
+       }
+      ],
+      "name": "m15.onnx",
+      "purl": null,
+      "raw_pointer": "/components/15",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m16",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 17
+       }
+      ],
+      "name": "m16.onnx",
+      "purl": null,
+      "raw_pointer": "/components/16",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m17",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 18
+       }
+      ],
+      "name": "m17.onnx",
+      "purl": null,
+      "raw_pointer": "/components/17",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m18",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 19
+       }
+      ],
+      "name": "m18.onnx",
+      "purl": null,
+      "raw_pointer": "/components/18",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m19",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 20
+       }
+      ],
+      "name": "m19.onnx",
+      "purl": null,
+      "raw_pointer": "/components/19",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m20",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 21
+       }
+      ],
+      "name": "m20.onnx",
+      "purl": null,
+      "raw_pointer": "/components/20",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m21",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 22
+       }
+      ],
+      "name": "m21.onnx",
+      "purl": null,
+      "raw_pointer": "/components/21",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m22",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 23
+       }
+      ],
+      "name": "m22.onnx",
+      "purl": null,
+      "raw_pointer": "/components/22",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m23",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 24
+       }
+      ],
+      "name": "m23.onnx",
+      "purl": null,
+      "raw_pointer": "/components/23",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m24",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 25
+       }
+      ],
+      "name": "m24.onnx",
+      "purl": null,
+      "raw_pointer": "/components/24",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m25",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 26
+       }
+      ],
+      "name": "m25.onnx",
+      "purl": null,
+      "raw_pointer": "/components/25",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m26",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 27
+       }
+      ],
+      "name": "m26.onnx",
+      "purl": null,
+      "raw_pointer": "/components/26",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m27",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 28
+       }
+      ],
+      "name": "m27.onnx",
+      "purl": null,
+      "raw_pointer": "/components/27",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m28",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 29
+       }
+      ],
+      "name": "m28.onnx",
+      "purl": null,
+      "raw_pointer": "/components/28",
+      "version": null
+     },
+     {
+      "bom_ref": "model/m29",
+      "external_references": [],
+      "generator_properties": {},
+      "group": null,
+      "hashes": [],
+      "locations": [
+       {
+        "file": "requirements.txt",
+        "line": 30
+       }
+      ],
+      "name": "m29.onnx",
+      "purl": null,
+      "raw_pointer": "/components/29",
+      "version": null
+     }
+    ],
+    "producer": [
+     {
+      "name": "cisco-aibom",
+      "vendor": null,
+      "version": "1.10.1"
+     }
+    ],
+    "status": "ok",
+    "subject": {
+     "bom_ref": null,
+     "declared_revision": {
+      "basis": "metadata.component.version is a 40-hex string",
+      "value": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+     },
+     "name": "model-loader",
+     "type": "application",
+     "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:aibom::model/m00",
+    "scope:fixture-model-loader::inv:aibom::model/m01",
+    "scope:fixture-model-loader::inv:aibom::model/m02",
+    "scope:fixture-model-loader::inv:aibom::model/m03",
+    "scope:fixture-model-loader::inv:aibom::model/m04",
+    "scope:fixture-model-loader::inv:aibom::model/m05",
+    "scope:fixture-model-loader::inv:aibom::model/m06",
+    "scope:fixture-model-loader::inv:aibom::model/m07",
+    "scope:fixture-model-loader::inv:aibom::model/m08",
+    "scope:fixture-model-loader::inv:aibom::model/m09",
+    "scope:fixture-model-loader::inv:aibom::model/m10",
+    "scope:fixture-model-loader::inv:aibom::model/m11",
+    "scope:fixture-model-loader::inv:aibom::model/m12",
+    "scope:fixture-model-loader::inv:aibom::model/m13",
+    "scope:fixture-model-loader::inv:aibom::model/m14",
+    "scope:fixture-model-loader::inv:aibom::model/m15",
+    "scope:fixture-model-loader::inv:aibom::model/m16",
+    "scope:fixture-model-loader::inv:aibom::model/m17",
+    "scope:fixture-model-loader::inv:aibom::model/m18",
+    "scope:fixture-model-loader::inv:aibom::model/m19",
+    "scope:fixture-model-loader::inv:aibom::model/m20",
+    "scope:fixture-model-loader::inv:aibom::model/m21",
+    "scope:fixture-model-loader::inv:aibom::model/m22",
+    "scope:fixture-model-loader::inv:aibom::model/m23",
+    "scope:fixture-model-loader::inv:aibom::model/m24",
+    "scope:fixture-model-loader::inv:aibom::model/m25",
+    "scope:fixture-model-loader::inv:aibom::model/m26",
+    "scope:fixture-model-loader::inv:aibom::model/m27",
+    "scope:fixture-model-loader::inv:aibom::model/m28",
+    "scope:fixture-model-loader::inv:aibom::model/m29"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "aibom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:aibom-cd0f4cce4365"
+  },
+  {
+   "evidence_id": "ev-call-md5-b192df6e",
+   "limitations": [
+    "a call site in source; not execution, data flow or what is hashed"
+   ],
+   "method": "python-ast-call-site",
+   "observation": {
+    "artifact": {
+     "locator": "app/model_loader.py"
+    },
+    "excerpt": "return hashlib.md5(handle.read()).hexdigest()",
+    "excerpt_truncated": false,
+    "file_sha256": "a9852d1a42ce9c8f76201109cbafbf3adc350410f0107ecfbfcc01616642e3ad",
+    "file_sha256_algorithm": "sha256",
+    "kind": "source_excerpt",
+    "lines": [
+     18,
+     18
+    ],
+    "operation": "hash",
+    "resolution": {
+     "algorithm_source": "function_name",
+     "call": "python:hashlib.md5"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::code:app/model_loader.py:18:md5"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "app/model_loader.py",
+   "tool": "src/bombridge/cryptoscan.py",
+   "underlying_source": "source-file:app/model_loader.py@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-cbom-doc",
+   "limitations": [
+    "what the document says, not whether it is right"
+   ],
+   "method": "cyclonedx-1.6-intake",
+   "observation": {
+    "assets": [
+     {
+      "algorithm": "md5",
+      "asset_type": "algorithm",
+      "bom_ref": "crypto/algorithm/md5@1.2.840.113549.2.5",
+      "name": "MD5",
+      "occurrences": [
+       {
+        "context": null,
+        "file": "../../etc/passwd",
+        "line": 1,
+        "offset": null
+       },
+       {
+        "context": null,
+        "file": "/abs/app/model_loader.py",
+        "line": 18,
+        "offset": null
+       }
+      ],
+      "oid": "1.2.840.113549.2.5",
+      "primitive": "hash",
+      "raw_pointer": "/components/0"
+     }
+    ],
+    "counts": {
+     "assets": 1,
+     "by_type": {
+      "cryptographic-asset": 1
+     },
+     "components_total": 1,
+     "library_mentions": 0,
+     "services": 0
+    },
+    "coverage": {
+     "compositions": [
+      {
+       "aggregate": "incomplete",
+       "assemblies": []
+      }
+     ],
+     "stated": true
+    },
+    "document": {
+     "document_version": 1,
+     "format": "CycloneDX",
+     "raw_sha256": "9b0e7226f24f80f6da8ffb3c216663b9355fd7560908045d38c8fc80949ee2ff",
+     "serial_number": "urn:uuid:00000000-0000-4000-8000-00000000c001",
+     "spec_version": "1.6",
+     "timestamp": "2026-12-01T00:00:00Z"
+    },
+    "extractor_notes": {},
+    "kind": "cbom_document",
+    "library_mentions": [],
+    "limitations": [
+     "the document itself states that its coverage is incomplete or unknown"
+    ],
+    "producer": [
+     {
+      "name": "cdxgen",
+      "vendor": null,
+      "version": "12.9.0"
+     }
+    ],
+    "services": {
+     "count": 0,
+     "names": [],
+     "note": null
+    },
+    "status": "ok",
+    "subject": {
+     "bom_ref": null,
+     "declared_revision": {
+      "basis": "metadata.component.version is a 40-hex string",
+      "value": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+     },
+     "name": "model-loader",
+     "type": "application",
+     "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    }
+   },
+   "observes": [],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "cbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:cbom-9b0e7226f24f"
+  },
+  {
+   "evidence_id": "ev-decl-pkg00",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 1,
+      "name": "pkg00",
+      "normalized_name": "pkg00",
+      "original_text": "pkg00==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg00"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg00",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg01",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 2,
+      "name": "pkg01",
+      "normalized_name": "pkg01",
+      "original_text": "pkg01==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg01"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg01",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg02",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 3,
+      "name": "pkg02",
+      "normalized_name": "pkg02",
+      "original_text": "pkg02==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg02"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg02",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg03",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 4,
+      "name": "pkg03",
+      "normalized_name": "pkg03",
+      "original_text": "pkg03==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg03"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg03",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg04",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 5,
+      "name": "pkg04",
+      "normalized_name": "pkg04",
+      "original_text": "pkg04==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg04"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg04",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg05",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 6,
+      "name": "pkg05",
+      "normalized_name": "pkg05",
+      "original_text": "pkg05==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg05"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg05",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg06",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 7,
+      "name": "pkg06",
+      "normalized_name": "pkg06",
+      "original_text": "pkg06==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg06"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg06",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg07",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 8,
+      "name": "pkg07",
+      "normalized_name": "pkg07",
+      "original_text": "pkg07==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg07"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg07",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg08",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 9,
+      "name": "pkg08",
+      "normalized_name": "pkg08",
+      "original_text": "pkg08==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg08"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg08",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg09",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 10,
+      "name": "pkg09",
+      "normalized_name": "pkg09",
+      "original_text": "pkg09==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg09"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg09",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg10",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 11,
+      "name": "pkg10",
+      "normalized_name": "pkg10",
+      "original_text": "pkg10==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg10"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg10",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg11",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 12,
+      "name": "pkg11",
+      "normalized_name": "pkg11",
+      "original_text": "pkg11==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg11"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg11",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg12",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 13,
+      "name": "pkg12",
+      "normalized_name": "pkg12",
+      "original_text": "pkg12==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg12"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg12",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg13",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 14,
+      "name": "pkg13",
+      "normalized_name": "pkg13",
+      "original_text": "pkg13==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg13"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg13",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg14",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 15,
+      "name": "pkg14",
+      "normalized_name": "pkg14",
+      "original_text": "pkg14==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg14"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg14",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg15",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 16,
+      "name": "pkg15",
+      "normalized_name": "pkg15",
+      "original_text": "pkg15==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg15"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg15",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg16",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 17,
+      "name": "pkg16",
+      "normalized_name": "pkg16",
+      "original_text": "pkg16==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg16"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg16",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg17",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 18,
+      "name": "pkg17",
+      "normalized_name": "pkg17",
+      "original_text": "pkg17==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg17"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg17",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg18",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 19,
+      "name": "pkg18",
+      "normalized_name": "pkg18",
+      "original_text": "pkg18==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg18"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg18",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg19",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 20,
+      "name": "pkg19",
+      "normalized_name": "pkg19",
+      "original_text": "pkg19==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg19"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg19",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg20",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 21,
+      "name": "pkg20",
+      "normalized_name": "pkg20",
+      "original_text": "pkg20==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg20"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg20",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg21",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 22,
+      "name": "pkg21",
+      "normalized_name": "pkg21",
+      "original_text": "pkg21==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg21"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg21",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg22",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 23,
+      "name": "pkg22",
+      "normalized_name": "pkg22",
+      "original_text": "pkg22==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg22"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg22",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg23",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 24,
+      "name": "pkg23",
+      "normalized_name": "pkg23",
+      "original_text": "pkg23==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg23"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg23",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg24",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 25,
+      "name": "pkg24",
+      "normalized_name": "pkg24",
+      "original_text": "pkg24==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg24"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg24",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg25",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 26,
+      "name": "pkg25",
+      "normalized_name": "pkg25",
+      "original_text": "pkg25==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg25"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg25",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg26",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 27,
+      "name": "pkg26",
+      "normalized_name": "pkg26",
+      "original_text": "pkg26==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg26"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg26",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg27",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 28,
+      "name": "pkg27",
+      "normalized_name": "pkg27",
+      "original_text": "pkg27==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg27"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg27",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg28",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 29,
+      "name": "pkg28",
+      "normalized_name": "pkg28",
+      "original_text": "pkg28==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg28"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg28",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-decl-pkg29",
+   "limitations": [
+    "declaration only: a declared requirement is not an installed or used package"
+   ],
+   "method": "requirements-line-parse",
+   "observation": {
+    "artifact": {
+     "locator": "requirements.txt"
+    },
+    "declarations": [
+     {
+      "form": "exact_pin",
+      "line": 30,
+      "name": "pkg29",
+      "normalized_name": "pkg29",
+      "original_text": "pkg29==1.0",
+      "specifier": "==1.0"
+     }
+    ],
+    "file_sha256": "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f",
+    "file_sha256_algorithm": "sha256",
+    "file_summary": {
+     "forms": {
+      "exact_pin": 30
+     },
+     "requirement_lines": 30,
+     "unsupported_lines": []
+    },
+    "kind": "requirement_declaration",
+    "markers_note": "markers are preserved as text; none was evaluated",
+    "target": {
+     "normalized_name": "pkg29"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg29",
+    "scope:fixture-model-loader::inv:fixture-source::source-file:requirements.txt"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "requirements.txt",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:requirements.txt@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-import-d1c41813",
+   "limitations": [
+    "an import statement; not installation or runtime use"
+   ],
+   "method": "python-ast-import",
+   "observation": {
+    "artifact": {
+     "locator": "app/model_loader.py"
+    },
+    "file_sha256": "a9852d1a42ce9c8f76201109cbafbf3adc350410f0107ecfbfcc01616642e3ad",
+    "file_sha256_algorithm": "sha256",
+    "imported_names": [],
+    "kind": "python_import",
+    "lines": [
+     5,
+     5
+    ],
+    "modules": [
+     "onnxruntime"
+    ],
+    "statement": "import onnxruntime",
+    "top_level": [
+     "onnxruntime"
+    ]
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::import:app/model_loader.py:5"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "app/model_loader.py",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "source-file:app/model_loader.py@4b6e2f0c9d8a"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg00",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg00@1.0?package-id=e46482debf6c0811",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg00",
+      "purl": "pkg:pypi/pkg00@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg00"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg00",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg01",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg01@1.0?package-id=8402fcb31e712b4c",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg01",
+      "purl": "pkg:pypi/pkg01@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg01"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg01",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg02",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg02@1.0?package-id=705978554a5be943",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg02",
+      "purl": "pkg:pypi/pkg02@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg02"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg02",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg03",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg03@1.0?package-id=1892d374c406e41e",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg03",
+      "purl": "pkg:pypi/pkg03@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg03"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg03",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg04",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg04@1.0?package-id=3e3300f84d59a84b",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg04",
+      "purl": "pkg:pypi/pkg04@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg04"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg04",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg05",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg05@1.0?package-id=95d48a2b326efacd",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg05",
+      "purl": "pkg:pypi/pkg05@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg05"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg05",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg06",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg06@1.0?package-id=fb17e3568cff1f51",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg06",
+      "purl": "pkg:pypi/pkg06@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg06"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg06",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg07",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg07@1.0?package-id=8558125dc04e974a",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg07",
+      "purl": "pkg:pypi/pkg07@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg07"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg07",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg08",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg08@1.0?package-id=40d0f494bb97c7a3",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg08",
+      "purl": "pkg:pypi/pkg08@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg08"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg08",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg09",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg09@1.0?package-id=21c729a2bd07e591",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg09",
+      "purl": "pkg:pypi/pkg09@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg09"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg09",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg10",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg10@1.0?package-id=889956148d425de2",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg10",
+      "purl": "pkg:pypi/pkg10@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg10"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg10",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg11",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg11@1.0?package-id=6299d2699d8aba0f",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg11",
+      "purl": "pkg:pypi/pkg11@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg11"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg11",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg12",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg12@1.0?package-id=1fd525d978c75dcd",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg12",
+      "purl": "pkg:pypi/pkg12@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg12"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg12",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg13",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg13@1.0?package-id=fedafdec9879683c",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg13",
+      "purl": "pkg:pypi/pkg13@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg13"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg13",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg14",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg14@1.0?package-id=0825a3bf5e6ed688",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg14",
+      "purl": "pkg:pypi/pkg14@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg14"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg14",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg15",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg15@1.0?package-id=fe7fc1595d297939",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg15",
+      "purl": "pkg:pypi/pkg15@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg15"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg15",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg16",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg16@1.0?package-id=b1afec2141078194",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg16",
+      "purl": "pkg:pypi/pkg16@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg16"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg16",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg17",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg17@1.0?package-id=6aad7d30587d4825",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg17",
+      "purl": "pkg:pypi/pkg17@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg17"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg17",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg18",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg18@1.0?package-id=b45c13acb5d7b596",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg18",
+      "purl": "pkg:pypi/pkg18@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg18"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg18",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg19",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg19@1.0?package-id=fe5b764457d427f1",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg19",
+      "purl": "pkg:pypi/pkg19@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg19"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg19",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg20",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg20@1.0?package-id=11d14e12d7b16834",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg20",
+      "purl": "pkg:pypi/pkg20@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg20"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg20",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg21",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg21@1.0?package-id=2aef2cb246a1fe0f",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg21",
+      "purl": "pkg:pypi/pkg21@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg21"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg21",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg22",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg22@1.0?package-id=961fa70407f3be31",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg22",
+      "purl": "pkg:pypi/pkg22@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg22"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg22",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg23",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg23@1.0?package-id=bfe5d3cae56125f5",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg23",
+      "purl": "pkg:pypi/pkg23@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg23"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg23",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg24",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg24@1.0?package-id=41fd2135c8780f21",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg24",
+      "purl": "pkg:pypi/pkg24@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg24"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg24",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg25",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg25@1.0?package-id=46b7f1abce35e0e2",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg25",
+      "purl": "pkg:pypi/pkg25@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg25"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg25",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg26",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg26@1.0?package-id=3ea62db5dedcc116",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg26",
+      "purl": "pkg:pypi/pkg26@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg26"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg26",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg27",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg27@1.0?package-id=9cb7255a5bdb98eb",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg27",
+      "purl": "pkg:pypi/pkg27@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg27"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg27",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg28",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg28@1.0?package-id=8274cfe4f30d0424",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg28",
+      "purl": "pkg:pypi/pkg28@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg28"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg28",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-look-sbom-pkg29",
+   "limitations": [
+    "lookup result for one normalized package name (exact, no substring matching)"
+   ],
+   "method": "cyclonedx-exact-name-lookup",
+   "observation": {
+    "components_attributed_to_selected_file": [
+     "pkg00",
+     "pkg01",
+     "pkg02",
+     "pkg03",
+     "pkg04",
+     "pkg05",
+     "pkg06",
+     "pkg07",
+     "pkg08",
+     "pkg09",
+     "pkg10",
+     "pkg11",
+     "pkg12",
+     "pkg13",
+     "pkg14",
+     "pkg15",
+     "pkg16",
+     "pkg17",
+     "pkg18",
+     "pkg19",
+     "pkg20",
+     "pkg21",
+     "pkg22",
+     "pkg23",
+     "pkg24",
+     "pkg25",
+     "pkg26",
+     "pkg27",
+     "pkg28",
+     "pkg29"
+    ],
+    "inventory": {
+     "format": "CycloneDX 1.6",
+     "generator": "syft 1.51.1",
+     "raw_sha256": "15efb7e03ac39dc13748cee63717b33d23739453efbac42c9a07554d2296d49a"
+    },
+    "kind": "inventory_name_lookup",
+    "matches": [
+     {
+      "bom_ref": "pkg:pypi/pkg29@1.0?package-id=34c64e69d4d54ebe",
+      "locations": [
+       "/requirements.txt"
+      ],
+      "name": "pkg29",
+      "purl": "pkg:pypi/pkg29@1.0",
+      "version": "1.0"
+     }
+    ],
+    "parse": {
+     "complete": true,
+     "components_total": 31,
+     "library_components": 30,
+     "unclassified_components": 0
+    },
+    "query": {
+     "ecosystem": "pypi",
+     "match": "exact normalized name; no substring matching",
+     "normalized_name": "pkg29"
+    },
+    "scanned_file": {
+     "file_components_matching_path_suffix": 1,
+     "path": "requirements.txt",
+     "recorded_sha256": [
+      "af4dc2d616bf0e8d0db2aad487f1cdf2936b18534e303d13cc7fd4f85fc69d7f"
+     ]
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::req:requirements.txt:pkg29",
+    "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "sbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:sbom-15efb7e03ac3"
+  },
+  {
+   "evidence_id": "ev-model-4a82823e",
+   "limitations": [
+    "a model reference in source; not acquisition, loading or use"
+   ],
+   "method": "string-constant-url",
+   "observation": {
+    "artifact": {
+     "locator": "app/model_loader.py"
+    },
+    "excerpt": "MODEL_URL = \"https://models.example.org/detector/v1/detector.onnx\"",
+    "excerpt_truncated": false,
+    "file_sha256": "a9852d1a42ce9c8f76201109cbafbf3adc350410f0107ecfbfcc01616642e3ad",
+    "file_sha256_algorithm": "sha256",
+    "kind": "source_excerpt",
+    "lines": [
+     7,
+     7
+    ],
+    "resolution": {
+     "kind": "model_reference",
+     "locator": "https://models.example.org/detector/v1/detector.onnx",
+     "method": "string_constant"
+    }
+   },
+   "observes": [
+    "scope:fixture-model-loader::inv:fixture-source::model:bad170875687e130"
+   ],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "app/model_loader.py",
+   "tool": "tools/build_connection_fixtures.py",
+   "underlying_source": "source-file:app/model_loader.py@4b6e2f0c9d8a"
+  }
+ ],
+ "input_checks": [],
+ "notice": "CONTROLLED SYNTHETIC FIXTURE. A small invented repository and invented SBOM/CBOM/AI-BOM documents built offline to test the connection layer; not a real project or scan.",
+ "origin": "illustrative",
+ "schema": "bombridge.bundle/2"
+}
