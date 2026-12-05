@@ -59,7 +59,12 @@ test('a selected connection shows endpoints, evidence, related checks and limita
   assert.match(html, /record model\/detector\.onnx/);
   assert.match(html, /app\/x\.py:18/);
   assert.match(html, /data-evidence="ev-call"/);
-  assert.match(html, /data-action="bom-conn-check" data-id="cand:unknown_coverage:1"/);
+  assert.deepEqual([...html.matchAll(/data-question="([^"]+)"/g)].map((m) => m[1]),
+    ['what_is_this', 'why_here', 'comparison_established', 'what_unknown']);
+  assert.match(html, /A verified relationship requires further evidence/);
+  const disclosure = html.match(/<details class="ot-insp-allev ot-conn-related"><summary>Related domain checks \(1\)<\/summary>([\s\S]*?)<\/details>/);
+  assert.ok(disclosure);
+  assert.match(disclosure[1], /data-action="bom-conn-check" data-id="cand:unknown_coverage:1"/);
   assert.match(html, /unverifiable \(existing check, unchanged\)/);
   assert.match(html, /no functional relationship/);
   const svg = connGraphSvg(SELECTED);
@@ -69,6 +74,10 @@ test('a selected connection shows endpoints, evidence, related checks and limita
 
 test('an unresolved attempt draws no edge and the empty and unavailable states are stated', () => {
   assert.match(connGraphSvg({ ...SELECTED, kind: 'unresolved', graph: { nodes: [], edges: [] } }), /No edge is drawn for an unresolved attempt/);
+  const unresolved = { ...UNRES, graph: { nodes: [], edges: [] }, evidence: [], related_checks: [] };
+  const html = renderBomWorkspace(state({ conn: { ...PAYLOAD, selected: unresolved }, connSel: UNRES.connection_id }));
+  assert.match(html, /The comparison could not establish the requested connection/);
+  assert.doesNotMatch(html, /Related domain checks/);
   assert.match(renderBomWorkspace(state({ conn: { ...PAYLOAD, items: [], counts: { ...PAYLOAD.counts, filtered_total: 0 } } })), /not evidence that no relationship exists/);
   assert.match(renderBomWorkspace(state({ conn: { ...PAYLOAD, mode: 'not_available', status_detail: { code: 'connections_not_computed', message: 'This assessment carries no cross-BOM connection layer.' }, items: [] } })), /carries no cross-BOM connection layer/);
   assert.match(renderBomWorkspace(state({ conn: PAYLOAD, connCand: 'cand:x' })), /data-conn-candidate="cand:x"[\s\S]*bom-conn-clear-cand/);
@@ -96,6 +105,7 @@ test('the graph inspector uses direct evidence links and keeps other evidence in
   assert.match(overall, /Evidence for this connection/);
   assert.match(overall, /Show all evidence \(2\)/);
   assert.match(node, /Evidence for this graph item/);
+  assert.match(node, /It is an endpoint of the selected connection/);
   assert.match(node, /data-evidence="ev-call"/);
   assert.doesNotMatch(node, /data-evidence="ev-aibom"/);
   assert.match(node, /data-id="entity:md5" data-fk="conn-node-0"[^>]*aria-pressed="true"/);
@@ -103,6 +113,7 @@ test('the graph inspector uses direct evidence links and keeps other evidence in
   assert.match(render({ kind: 'node', id: 'inventory:inv:aibom' }), /data-evidence="ev-aibom"/);
   const edge = render({ kind: 'edge', id: 'conn:2' });
   assert.match(edge, /Recorded in \(context\)/);
+  assert.match(edge, /The graph records which inventory contains the item/);
   assert.doesNotMatch(edge, /data-evidence=/);
   assert.match(edge, /Connection overview for the connection’s evidence/);
 });

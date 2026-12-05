@@ -403,6 +403,58 @@ function connEvidenceDetail(records) {
   }).join('')}</ul>`;
 }
 
+const CONN_QUESTION_TEXT = {
+  shared_scan_scope: {
+    what: 'A comparison of the repository revision and scan paths recorded for two inventories.',
+    result: 'The recorded scan scopes overlap at the same revision.',
+    unknown: 'The recorded scope describes what the generators were meant to scan. Complete coverage is still unverified.',
+  },
+  candidate_association: {
+    what: 'A possible relationship between two items from different BOM domains.',
+    result: 'The recorded evidence supports reviewing this candidate. A verified relationship requires further evidence.',
+    unknown: 'Whether the two items interact at runtime or have a functional relationship is unknown.',
+  },
+  shared_source_evidence: {
+    what: 'A link between two items observed by the same evidence record.',
+    result: 'The evidence record provides shared context for both items.',
+    unknown: 'Independent corroboration and a functional relationship between the items are still unverified.',
+  },
+  unresolved: {
+    what: 'An attempt to establish a cross-BOM connection.',
+  },
+};
+
+function connQuestions(sel, node, endpoint, edge) {
+  const { what, result, unknown } = CONN_QUESTION_TEXT[sel.kind];
+  if (node || edge) {
+    const itemType = node ? CONN_NODE_KIND[node.kind].toLowerCase() : 'graph relationship';
+    const role = endpoint ? 'It is an endpoint of the selected connection.'
+      : 'It provides context for the selected connection.';
+    const relationship = {
+      recorded_in: 'The graph records which inventory contains the item.',
+      backed_by: 'The graph links the item to its supporting record.',
+      observes: 'The graph records which item the evidence describes.',
+    };
+    return [
+      { question_id: 'what_is_this', state: 'captured', body: `A recorded ${itemType}.` },
+      { question_id: 'why_here', state: 'captured', body: role },
+      { question_id: 'comparison_established', state: 'not_applicable', body: edge
+        ? relationship[edge.type] : 'This item contributes context or evidence to the connection.' },
+      { question_id: 'what_unknown', state: 'unknown', body: 'Runtime behavior and a verified relationship between the connection endpoints require separate evidence.' },
+    ];
+  }
+  const unresolved = sel.status === 'unresolved';
+  const resultState = unresolved ? 'cannot_establish' : sel.status === 'candidate' ? 'needs_review' : 'captured';
+  return [
+    { question_id: 'what_is_this', state: 'captured', body: what },
+    { question_id: 'why_here', state: 'captured', body: sel.rationale },
+    { question_id: 'comparison_established', state: resultState, body: unresolved
+      ? 'The comparison could not establish the requested connection.' : result },
+    { question_id: 'what_unknown', state: 'unknown', body: unresolved
+      ? 'Whether this connection can be established remains open. See the recorded reason and next step.' : unknown },
+  ];
+}
+
 function connInspector(sel, focus) {
   if (!sel) return '<p class="ot-prompt">Select a connection to inspect its evidence.</p>';
   const { nodes, edges } = sel.graph;
@@ -438,7 +490,7 @@ function connInspector(sel, focus) {
     title,
     badge: { kind: sel.status === 'unresolved' && overview ? 'unknown' : 'context', label: status },
     question_set: 'bom_connection',
-    answers: [],
+    answers: connQuestions(sel, node, endpoint, contextEdge ? edge : null),
     evidence_rows: evidenceRows,
     sources: (sel.limitations || []).slice(),
     actions: [],
@@ -465,7 +517,8 @@ function connInspector(sel, focus) {
       <small>${esc(FAMILY_NAME[check.family] || check.family)} · ${esc(bomWords(check.state))} (existing check, unchanged)</small>
     </button>`).join('');
   const extra = `${evidenceNote ? `<p class="ot-help">${esc(evidenceNote)}</p>` : ''}${details}
-    ${related ? `<h4>Related domain checks</h4>${related}` : ''}`;
+    ${related ? `<details class="ot-insp-allev ot-conn-related"><summary>Related domain checks (${fmt(sel.related_checks.length)})</summary>
+      ${related}</details>` : ''}`;
   return renderInspector(inspector, {
     evidenceTitle: overview ? 'Evidence for this connection' : 'Evidence for this graph item',
     evidenceDetail: connEvidenceDetail(records), extra,

@@ -797,9 +797,7 @@ button.ot-conn-ep:hover,button.ot-conn-ep[aria-pressed="true"]{
 .ot-conn-list code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}
 .ot-conn-excerpt{display:block;margin:4px 0;padding:5px;background:var(--paper)}
 .ot-conn-comparisons{margin:6px 0 10px;font-size:12px}
-.ot-conn-inspector .ot-insp-questions:empty{display:none}
 .ot-conn-inspector .ot-conn-facts{margin-top:10px}
 .ot-conn-inspector .ot-conn-facts dd{display:block;overflow-wrap:anywhere}
-.ot-conn-inspector h4{font-size:12px;margin:14px 0 4px}
 @media(max-width:700px){.ot-conn-eps{grid-template-columns:1fr}}
 @media(max-width:420px){.ot-conn-legend{grid-template-columns:1fr}}
