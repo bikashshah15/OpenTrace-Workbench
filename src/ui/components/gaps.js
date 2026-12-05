@@ -2,7 +2,7 @@
 // so every outcome (compared, not compared, unknown coverage) can be tested without a browser.
 // A candidate is a hypothesis from a set comparison; its verdict is a rule's finding. Unknown coverage is stated, never a defect.
 import { esc, fmt } from '../lib/util.js';
-import { bomSelectedItem } from '../lib/store.js';
+import { bomSelectedItem, bomSelectedConnection } from '../lib/store.js';
 import { renderInspector } from './inspector.js';
 import { fromBom } from '../lib/inspector_model.js';
 
@@ -245,47 +245,343 @@ const CONN_KIND_LABEL = { shared_scan_scope: 'Shared scope', candidate_associati
 const CONN_LINE = { solid_thick: ['', 3], dotted: ['2 4', 2], dashed: ['8 5', 2], solid_thin: ['', 1.2] };
 const CONN_EDGE_LINE = { shared_scan_scope: 'solid_thick', shared_source_evidence: 'dotted', candidate_association: 'dashed', recorded_in: 'dotted', backed_by: 'dotted', observes: 'solid_thin' };
 const connLevel = (l) => ({ record: 'record ↔ record', record_observation: 'record ↔ source observation', observation: 'source-level', inventory: 'inventory context' })[l] || bomWords(l);
-const connEp = (e) => !e ? '' : `<div class="ot-conn-ep" data-class="${esc(e.class)}"><strong>${bomIcon(FAMILY_ICON[e.family] || 'other', 'ot-bom8-family')}${esc(e.label)}</strong><small>${esc(e.describe)}${e.inventory_id ? ' · ' + esc(e.inventory_id) : ''}${e.record_id ? ' · record ' + esc(e.record_id) : ''}${e.origin && e.origin !== 'captured' ? ' · ' + esc(e.origin) + ' input' : ''}</small>${e.location ? `<small>${esc(e.location.path)}${e.location.line_start ? ':' + e.location.line_start + (e.location.line_end && e.location.line_end !== e.location.line_start ? '–' + e.location.line_end : '') : ''}${e.locations_total > 1 ? ' (+' + (e.locations_total - 1) + ' more)' : ''}</small>` : ''}</div>`;
+const CONN_NODE_KIND = { inventory_context: 'Inventory capture', inventory_record: 'BOM record', evidence: 'Evidence record', entity: 'Source observation' };
+const CONN_CONTEXT_LABEL = { recorded_in: 'Recorded in', backed_by: 'Backed by', observes: 'Observes' };
+const connLocation = (location) => {
+  if (!location?.path) return '';
+  const { path, line_start: start, line_end: end } = location;
+  return path + (start ? ':' + start + (end && end !== start ? '–' + end : '') : '');
+};
+const isConnFocus = (focus, kind, id) => focus?.kind === kind && focus.id === id;
+const connInspectAttrs = (kind, id, focus, focusKey) =>
+  `data-action="bom-conn-inspect" data-subject="${kind}" data-id="${esc(id)}" data-fk="${focusKey}"
+    aria-controls="ot-conn-inspector-body" aria-pressed="${isConnFocus(focus, kind, id)}"`;
+
+function connEndpointCard(endpoint, index, focus, selectable) {
+  const { family, label, describe, inventory_id: inventory, record_id: record, origin, location, locations_total: locations } = endpoint;
+  const where = connLocation(location);
+  const body = `<strong>${bomIcon(FAMILY_ICON[family] || 'other', 'ot-bom8-family')}${esc(label)}</strong>
+    <small>${esc(describe)}${inventory ? ' · ' + esc(inventory) : ''}${record ? ' · record ' + esc(record) : ''}${origin && origin !== 'captured' ? ' · ' + esc(origin) + ' input' : ''}</small>
+    ${where ? `<small>${esc(where)}${locations > 1 ? ' (+' + (locations - 1) + ' more)' : ''}</small>` : ''}`;
+  const attrs = `class="ot-conn-ep" data-class="${esc(endpoint.class)}"`;
+  return selectable
+    ? `<button type="button" ${attrs} ${connInspectAttrs('node', endpoint.node_ref, focus, 'conn-card-' + index)}>${body}</button>`
+    : `<div ${attrs}>${body}</div>`;
+}
+
 export const connLegend = (legend) => `<div class="ot-conn-legend" role="list" aria-label="Relationship legend">${(legend || []).map((x) => { const [dash, w] = CONN_LINE[x.line] || ['', 1]; return `<span role="listitem" data-type="${esc(x.type)}"><svg width="38" height="10" aria-hidden="true" focusable="false"><line x1="2" y1="5" x2="36" y2="5" stroke="currentColor" stroke-width="${w}" stroke-dasharray="${dash}"/></svg><strong>${esc(x.label)}</strong><small>${esc(x.meaning)}</small></span>`; }).join('')}</div>`;
-const connRow = (r, sel) => `<button type="button" class="ot-bom8-row ot-conn-row${sel ? ' selected' : ''}" data-action="bom-conn-select" data-id="${esc(r.connection_id)}" aria-pressed="${sel}" data-kind="${esc(r.kind)}" data-status="${esc(r.status)}"><span class="ot-conn-kind">${esc(CONN_KIND_LABEL[r.kind] || r.kind)} · ${esc(r.status)} · ${esc(bomWords(r.basis))}${r.kind !== 'unresolved' ? ' · ' + esc(connLevel(r.level)) : ''}${r.ambiguous ? ' · ambiguous' : ''}${(r.origins || []).filter((o) => o !== 'captured').map((o) => ' · ' + esc(o) + ' input').join('')}</span>${r.endpoint_a ? `<strong>${esc(r.endpoint_a.label)} ↔ ${esc(r.endpoint_b.label)}</strong>` : `<strong>${esc(r.rationale)}</strong>`}<small>${r.shared_paths?.length ? esc(r.shared_paths.join(', ')) : esc(r.reason_codes.join(', '))}</small></button>`;
-// A small, static picture of exactly the selected connection's validated graph: its two endpoints, their inventory context and evidence.
-export function connGraphSvg(sel) {
-  const nodes = sel?.graph?.nodes || [], edges = sel?.graph?.edges || [];
-  if (!nodes.length) return '<p class="ot-help">No edge is drawn for an unresolved attempt.</p>';
-  const ends = [sel.endpoint_a?.node_ref, sel.endpoint_b?.node_ref];
-  const pos = new Map(); let ctx = 0, ev = 0;
-  nodes.forEach((n) => { const i = ends.indexOf(n.node_ref); if (i >= 0) pos.set(n.node_ref, [150 + i * 300, 120]); else if (n.kind === 'inventory_context') pos.set(n.node_ref, [150 + (ctx++ % 2) * 300, 30]); else { pos.set(n.node_ref, [78 + (ev % 4) * 148, 205 + Math.floor(ev / 4) * 34]); ev++; } });
-  const line = (e) => { const [x1, y1] = pos.get(e.from) || [0, 0], [x2, y2] = pos.get(e.to) || [0, 0]; const [dash, w] = CONN_LINE[CONN_EDGE_LINE[e.type] || 'solid_thin']; return `<g data-edge-type="${esc(e.type)}"><path d="M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.min(y1, y2) - 26} ${x2} ${y2}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-dasharray="${dash}" opacity="${e.type === sel.kind ? 1 : 0.45}"><title>${esc(e.label)}</title></path>${e.type === sel.kind ? `<text x="${(x1 + x2) / 2}" y="${Math.min(y1, y2) - 18}" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">${esc(CONN_KIND_LABEL[e.type] || e.label)}</text>` : ''}</g>`; };
-  const box = (n) => { const [x, y] = pos.get(n.node_ref); const lbl = n.label.length > 30 ? n.label.slice(0, 29) + '…' : n.label; return `<g data-node-kind="${esc(n.kind)}"><rect x="${x - 70}" y="${y - 12}" width="140" height="24" rx="${n.kind === 'inventory_context' ? 2 : 10}" fill="var(--panel)" stroke="currentColor" stroke-width="${ends.includes(n.node_ref) ? 2 : 1}"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="9.5" fill="currentColor">${esc(lbl)}</text><title>${esc(n.label)} · ${esc(bomWords(n.kind))}</title></g>`; };
-  return `<p class="ot-help">Thick solid: shared scope · dashed: candidate association · dotted: shared source evidence or context (recorded in, backed by) · thin: observes. Square: inventory; rounded: record, observation or evidence.</p><svg class="ot-conn-svg" viewBox="0 0 600 ${ev > 4 ? 280 : 246}" role="img" aria-label="Selected connection: ${esc(sel.endpoint_a?.label || '')} and ${esc(sel.endpoint_b?.label || '')}">${edges.map(line).join('')}${nodes.map(box).join('')}</svg>`;
+function connRow(row, selected, index) {
+  const title = row.endpoint_a ? row.endpoint_a.label + ' ↔ ' + row.endpoint_b.label : row.rationale;
+  const status = row.status === 'candidate' || row.kind === 'unresolved' ? '' : row.status;
+  const tags = [CONN_KIND_LABEL[row.kind], status, row.ambiguous ? 'ambiguous' : '',
+    ...(row.origins || []).filter((origin) => origin !== 'captured').map((origin) => origin + ' input')].filter(Boolean);
+  const basis = row.kind === 'shared_scan_scope' ? connLevel(row.level)
+    : row.kind === 'unresolved' ? bomWords(row.basis) : [bomWords(row.basis), connLevel(row.level)].join(' · ');
+  const path = (row.shared_paths || []).filter((value) => value !== '.').join(', ');
+  return `<button type="button" class="ot-bom8-row ot-conn-row${selected ? ' selected' : ''}"
+    data-action="bom-conn-select" data-id="${esc(row.connection_id)}" data-fk="conn-row-${index}" aria-pressed="${selected}"
+    data-kind="${esc(row.kind)}" data-status="${esc(row.status)}">
+    <span class="ot-conn-kind">${esc(tags.join(' · '))}</span>
+    <strong class="ot-conn-row-title" title="${esc(title)}">${esc(title)}</strong>
+    <small>${esc(basis)}</small>${path ? `<small class="ot-conn-row-path" title="${esc(path)}">${esc(path)}</small>` : ''}
+  </button>`;
 }
-function connDetail(c) {
-  const sel = c?.selected;
-  if (!sel) return '<p class="ot-prompt">Select a row to inspect its endpoints, basis, evidence and limitations. A candidate association is a hypothesis for investigation, not a verified relationship.</p>';
-  const facts = [['Relationship', `${CONN_KIND_LABEL[sel.kind] || sel.kind} · ${sel.status}`], ['Basis', bomWords(sel.basis)], ['Reason codes', sel.reason_codes.join(', ')],
-    ['Level', sel.kind === 'unresolved' ? sel.level : connLevel(sel.level)], ['Revision', sel.revision], ['Shared paths / scope overlap', (sel.shared_paths || []).join(', ')],
-    ['Connects two BOM records', sel.kind === 'unresolved' ? null : sel.connects_records ? 'yes (two inventory records; still only a candidate)' : 'no'], ['Next step', sel.next_step]].filter(([, v]) => v);
-  const evidence = (sel.evidence || []).map((e) => `<li data-evidence="${esc(e.evidence_id)}"><strong>${esc(e.evidence_id)}</strong> <small>${esc(bomWords(e.kind))} · ${esc(e.method)} · ${esc(e.origin)}</small>${e.source ? `<small>${esc(e.source.path)}${e.source.lines ? ':' + e.source.lines[0] + (e.source.lines[1] !== e.source.lines[0] ? '–' + e.source.lines[1] : '') : ''}${e.source.file_sha256 ? ' · sha256 ' + esc(e.source.file_sha256.slice(0, 12)) : ''}</small>` : ''}${e.document_inventory ? `<small>describes ${esc(e.document_inventory)} (original file: Evidence view)</small>` : ''}${e.excerpt ? `<code>${esc(e.excerpt)}</code>` : ''}</li>`).join('');
-  const related = (sel.related_checks || []).map((r) => `<button type="button" class="ot-bom8-related" data-action="bom-conn-check" data-id="${esc(r.item_id)}">${esc(r.title)} <small>${esc(FAMILY_NAME[r.family] || r.family)} · ${esc(bomWords(r.state))} (existing check, unchanged)</small></button>`).join('');
-  return `<div class="ot-conn-detail" data-connection="${esc(sel.connection_id)}"><p>${esc(sel.rationale)}</p>${sel.endpoint_a ? `<div class="ot-conn-eps">${connEp(sel.endpoint_a)}${connEp(sel.endpoint_b)}</div>` : ''}${connGraphSvg(sel)}
-    <dl class="ot-bom8-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+// Layout and selection use only the graph in the validated connection detail.
+export function connGraphSvg(sel, focus, narrow = false) {
+  const { nodes, edges } = sel.graph;
+  if (!nodes.length) return sel.kind === 'unresolved'
+    ? '<p class="ot-help">No edge is drawn for an unresolved attempt.</p>'
+    : '<p class="ot-help">No graph is available for this connection.</p>';
+
+  const endpoints = [sel.endpoint_a.node_ref, sel.endpoint_b.node_ref];
+  const context = nodes.filter((n) => n.kind === 'inventory_context' && !endpoints.includes(n.node_ref));
+  const evidence = nodes.filter((n) => n.kind !== 'inventory_context' && !endpoints.includes(n.node_ref));
+  const graphWidth = narrow ? 380 : 560;
+  const endpointWidth = narrow ? 132 : 194;
+  const contextWidth = narrow ? 126 : 174;
+  const evidenceColumns = narrow ? 2 : 3;
+  const colX = (column, columns) => graphWidth * (column + 0.5) / columns;
+  const endpointY = context.length ? 117 : 57;
+  const positions = new Map(endpoints.map((ref, index) => [ref, [colX(index, 2), endpointY, endpointWidth]]));
+  for (const [index, node] of context.entries()) {
+    const edge = edges.find((e) => e.type === 'recorded_in' && e.to === node.node_ref);
+    const side = endpoints.indexOf(edge?.from);
+    positions.set(node.node_ref, [colX(side >= 0 ? side : index % 2, 2), 28, contextWidth]);
+  }
+  const evidenceOrder = (node) => {
+    const link = edges.find((e) => (e.type === 'observes' && e.from === node.node_ref && endpoints.includes(e.to))
+      || (e.type === 'backed_by' && e.to === node.node_ref && endpoints.includes(e.from)));
+    const side = endpoints.indexOf(link?.type === 'observes' ? link.to : link?.from);
+    return side === -1 ? 1 : side * 2;
+  };
+  evidence.sort((a, b) => evidenceOrder(a) - evidenceOrder(b));
+  for (const [index, node] of evidence.entries()) {
+    const column = index % evidenceColumns;
+    const columns = Math.min(evidenceColumns, evidence.length - index + column);
+    positions.set(node.node_ref, [colX(column, columns), endpointY + 89 + Math.floor(index / evidenceColumns) * 50, contextWidth]);
+  }
+  const height = endpointY + (evidence.length ? 119 + Math.floor((evidence.length - 1) / evidenceColumns) * 50 : 31);
+
+  const graphEdge = (edge, index) => {
+    const [x1, y1, width1] = positions.get(edge.from);
+    const [x2, y2, width2] = positions.get(edge.to);
+    const primary = edge.type === sel.kind && endpoints.includes(edge.from) && endpoints.includes(edge.to);
+    const [dash, weight] = CONN_LINE[CONN_EDGE_LINE[edge.type] || 'solid_thin'];
+    const midX = (x1 + x2) / 2;
+    const midY = (y1 + y2) / 2;
+    const direction = Math.sign(x2 - x1);
+    const path = primary
+      ? `M${x1 + direction * width1 / 2} ${y1} Q${midX} ${y1 - 26} ${x2 - direction * width2 / 2} ${y2}`
+      : `M${x1} ${y1} L${x2} ${y2}`;
+    const label = primary ? CONN_KIND_LABEL[edge.type] : CONN_CONTEXT_LABEL[edge.type];
+    return `<g class="ot-conn-edge" data-edge-type="${esc(edge.type)}" data-primary="${primary}" role="button" tabindex="0"
+        aria-label="${esc(edge.label)} · ${esc(nodes.find((n) => n.node_ref === edge.from).label)} → ${esc(nodes.find((n) => n.node_ref === edge.to).label)}"
+        ${connInspectAttrs('edge', edge.edge_id, focus, 'conn-edge-' + index)}>
+      <path class="ot-conn-edge-hit" d="${path}" stroke-width="22"/>
+      <path class="ot-conn-edge-line" d="${path}" stroke="currentColor" stroke-width="${weight}" stroke-dasharray="${dash}"/>
+      <text x="${midX}" y="${midY - (primary ? 23 : 6)}" text-anchor="middle">${esc(label || edge.label)}</text>
+      <title>${esc(edge.label)}</title>
+    </g>`;
+  };
+  const graphNode = (node, index) => {
+    const [x, y, width] = positions.get(node.node_ref);
+    const endpoint = endpoints.includes(node.node_ref);
+    const limit = narrow ? 17 : 26;
+    const label = node.label.length > limit ? node.label.slice(0, limit - 1) + '…' : node.label;
+    return `<g class="ot-conn-node" data-node-kind="${esc(node.kind)}" data-endpoint="${endpoint}" role="button" tabindex="0"
+        aria-label="${esc(node.label)} · ${esc(CONN_NODE_KIND[node.kind])}"
+        ${connInspectAttrs('node', node.node_ref, focus, 'conn-node-' + index)}>
+      <rect class="ot-conn-node-hit" x="${x - width / 2}" y="${y - 23}" width="${width}" height="46"/>
+      <rect class="ot-conn-node-frame" x="${x - width / 2}" y="${y - 15}" width="${width}" height="30" rx="${node.kind === 'inventory_context' ? 3 : 8}"/>
+      <text x="${x}" y="${y + 4}" text-anchor="middle">${esc(label)}</text>
+      <title>${esc(node.label)}</title>
+    </g>`;
+  };
+  return `<div class="ot-conn-stage"><svg class="ot-conn-svg" viewBox="0 0 ${graphWidth} ${height}" role="group" aria-label="Selected connection graph">
+    ${edges.map(graphEdge).join('')}${nodes.map(graphNode).join('')}
+  </svg></div>`;
+}
+
+function connOverview(sel, focus, narrow) {
+  const nodes = sel.graph.nodes;
+  const endpoints = [sel.endpoint_a, sel.endpoint_b].filter(Boolean);
+  const overview = `<div class="ot-conn-summary">
+    <h4>${esc(CONN_KIND_LABEL[sel.kind])} · ${esc(bomWords(sel.basis))}</h4>
+    <p>${esc(sel.rationale)}</p>
+    ${endpoints.length ? `<div class="ot-conn-eps">${endpoints.map((ep, index) =>
+      connEndpointCard(ep, index, focus, nodes.some((node) => node.node_ref === ep.node_ref))).join('')}</div>` : ''}
+  </div>`;
+  return `<div data-connection="${esc(sel.connection_id)}">
+    ${nodes.length ? `<div class="ot-bom8-graph-head ot-conn-graph-head">
+      <span>Select a node or relationship to inspect it.</span>
+      <button type="button" class="button small" data-action="bom-conn-inspect" data-fk="conn-overview" aria-controls="ot-conn-inspector-body" aria-pressed="${!focus}">Connection overview</button>
+    </div>` : ''}
+    ${connGraphSvg(sel, focus, narrow)}${overview}
     ${sel.examples?.length ? `<h4>Examples</h4><ul class="ot-conn-list">${sel.examples.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-    <h4>Evidence (bound records of this assessment)</h4>${evidence ? `<ul class="ot-conn-list">${evidence}</ul>` : '<p class="ot-help">No evidence record is attached to this row.</p>'}
-    <h4>Related domain checks</h4>${related || '<p class="ot-help">No existing check involves these endpoints.</p>'}
-    <h4>Limitations</h4><ul class="ot-conn-list">${(sel.limitations || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  </div>`;
 }
+
+function connEvidenceLocation(evidence) {
+  const source = evidence.source;
+  return connLocation({ path: source?.path, line_start: source?.lines?.[0], line_end: source?.lines?.[1] });
+}
+
+function connEvidenceDetail(records) {
+  if (!records.length) return '';
+  return `<ul class="ot-conn-list">${records.map((record) => {
+    const where = connEvidenceLocation(record);
+    return `<li data-evidence="${esc(record.evidence_id)}">
+      <strong>${esc(bomWords(record.kind))}</strong>
+      <small>${esc(record.method)} · ${esc(record.origin)}</small>
+      ${where ? `<small>${esc(where)}</small>` : ''}
+      ${record.source?.file_sha256 ? `<small>File SHA-256 <code>${esc(record.source.file_sha256)}</code></small>` : ''}
+      ${record.document_inventory ? `<small>Describes ${esc(record.document_inventory)}</small>` : ''}
+      ${record.excerpt ? `<code class="ot-conn-excerpt">${esc(record.excerpt)}</code>` : ''}
+      ${(record.limitations || []).map((limitation) => `<small>${esc(limitation)}</small>`).join('')}
+      <small>Evidence ID ${esc(record.evidence_id)}</small>
+    </li>`;
+  }).join('')}</ul>`;
+}
+
+const CONN_QUESTION_TEXT = {
+  shared_scan_scope: {
+    what: 'A comparison of the repository revision and scan paths recorded for two inventories.',
+    result: 'The recorded scan scopes overlap at the same revision.',
+    unknown: 'The recorded scope describes what the generators were meant to scan. Complete coverage is still unverified.',
+  },
+  candidate_association: {
+    what: 'A possible relationship between two items from different BOM domains.',
+    result: 'The recorded evidence supports reviewing this candidate. A verified relationship requires further evidence.',
+    unknown: 'Whether the two items interact at runtime or have a functional relationship is unknown.',
+  },
+  shared_source_evidence: {
+    what: 'A link between two items observed by the same evidence record.',
+    result: 'The evidence record provides shared context for both items.',
+    unknown: 'Independent corroboration and a functional relationship between the items are still unverified.',
+  },
+  unresolved: {
+    what: 'An attempt to establish a cross-BOM connection.',
+  },
+};
+
+function connQuestions(sel, node, endpoint, edge) {
+  const { what, result, unknown } = CONN_QUESTION_TEXT[sel.kind];
+  if (node || edge) {
+    const itemType = node ? CONN_NODE_KIND[node.kind].toLowerCase() : 'graph relationship';
+    const role = endpoint ? 'It is an endpoint of the selected connection.'
+      : 'It provides context for the selected connection.';
+    const relationship = {
+      recorded_in: 'The graph records which inventory contains the item.',
+      backed_by: 'The graph links the item to its supporting record.',
+      observes: 'The graph records which item the evidence describes.',
+    };
+    return [
+      { question_id: 'what_is_this', state: 'captured', body: `A recorded ${itemType}.` },
+      { question_id: 'why_here', state: 'captured', body: role },
+      { question_id: 'comparison_established', state: 'not_applicable', body: edge
+        ? relationship[edge.type] : 'This item contributes context or evidence to the connection.' },
+      { question_id: 'what_unknown', state: 'unknown', body: 'Runtime behavior and a verified relationship between the connection endpoints require separate evidence.' },
+    ];
+  }
+  const unresolved = sel.status === 'unresolved';
+  const resultState = unresolved ? 'cannot_establish' : sel.status === 'candidate' ? 'needs_review' : 'captured';
+  return [
+    { question_id: 'what_is_this', state: 'captured', body: what },
+    { question_id: 'why_here', state: 'captured', body: sel.rationale },
+    { question_id: 'comparison_established', state: resultState, body: unresolved
+      ? 'The comparison could not establish the requested connection.' : result },
+    { question_id: 'what_unknown', state: 'unknown', body: unresolved
+      ? 'Whether this connection can be established remains open. See the recorded reason and next step.' : unknown },
+  ];
+}
+
+function connGraphItem(sel, focus) {
+  if (focus?.kind === 'node') return sel.graph.nodes.find((node) => node.node_ref === focus.id);
+  if (focus?.kind === 'edge') return sel.graph.edges.find((edge) => edge.edge_id === focus.id && edge.type !== sel.kind);
+  return null;
+}
+
+export function connAssistantSelection(bom) {
+  const sel = bomSelectedConnection(bom);
+  if (!sel) return null;
+  const item = connGraphItem(sel, bom.connFocus);
+  const id = item ? [sel.connection_id, bom.connFocus.kind, bom.connFocus.id].join('|') : sel.connection_id;
+  const label = item?.label || CONN_KIND_LABEL[sel.kind];
+  return { kind: 'cross_bom_connection', id, label };
+}
+
+function connInspector(sel, focus) {
+  if (!sel) return '<p class="ot-prompt">Select a connection to inspect its evidence.</p>';
+  const { nodes, edges } = sel.graph;
+  const endpoints = [sel.endpoint_a, sel.endpoint_b];
+  const item = connGraphItem(sel, focus);
+  const node = focus?.kind === 'node' ? item : null;
+  const edge = focus?.kind === 'edge' ? item : null;
+  const endpoint = node && endpoints.find((ep) => ep?.node_ref === node.node_ref);
+  const nodeLabel = (id) => nodes.find((n) => n.node_ref === id)?.label || id;
+  const name = CONN_KIND_LABEL[sel.kind];
+  const overview = !item;
+  const isEvidenceLink = (link) => link.type === 'observes' || link.type === 'backed_by';
+  const links = edge ? [edge].filter(isEvidenceLink) : edges.filter((link) => isEvidenceLink(link)
+    && (link.type === 'observes' ? link.to === node?.node_ref : link.from === node?.node_ref));
+  const evidenceRefs = new Set(links.map((link) => link.type === 'observes' ? link.from : link.to));
+  if (node?.kind === 'evidence') evidenceRefs.add(node.node_ref);
+  const inventoryEdge = node?.kind === 'inventory_context' && edges.find((e) => e.type === 'recorded_in' && e.to === node.node_ref);
+  const inventoryId = endpoint?.inventory_id || (inventoryEdge && endpoints.find((ep) => ep?.node_ref === inventoryEdge.from)?.inventory_id);
+  const records = overview ? sel.evidence : sel.evidence.filter((e) => evidenceRefs.has('evidence:' + e.evidence_id)
+    || (node?.kind === 'inventory_context' && inventoryId && e.document_inventory === inventoryId));
+  const evidenceRows = records.map((e) => ({
+    label: bomWords(e.kind),
+    state: e.origin === 'captured' ? 'captured' : 'not_assessed',
+    text: connEvidenceLocation(e) || e.document_inventory || e.evidence_id,
+  }));
+  const type = node ? endpoint?.describe || CONN_NODE_KIND[node.kind] : edge ? 'Graph relationship' : 'Cross-BOM connection';
+  const title = item?.label || name;
+  const status = node ? CONN_NODE_KIND[node.kind] : bomWords(edge?.status || sel.status);
+  const overviewNextStep = {
+    shared_scan_scope: sel.next_step || 'Review the recorded scan paths and revision for each inventory before comparing their contents.',
+    shared_source_evidence: 'Open the shared evidence and check what it records about each item.',
+    candidate_association: sel.next_step,
+    unresolved: 'Review the recorded reason and examples, then inspect the relevant source and inventory records.',
+  };
+  const inspector = {
+    origin: 'local_presentation_model',
+    id: node?.node_ref || edge?.edge_id || sel.connection_id,
+    type,
+    title,
+    badge: { kind: sel.status === 'unresolved' && overview ? 'unknown' : 'context', label: status },
+    question_set: 'bom_connection',
+    answers: connQuestions(sel, node, endpoint, edge),
+    evidence_rows: evidenceRows,
+    sources: (sel.limitations || []).slice(),
+    actions: [{ id: 'ask', label: 'Explain this', attrs: { 'data-action': 'ask' } }],
+    next_step: overview
+      ? overviewNextStep[sel.kind]
+      : records.length ? 'Expand Show all evidence to see what the linked record says about this item.'
+        : 'Open Connection overview to review the evidence for the whole connection.',
+  };
+  if (sel.revision) inspector.sources.push('Revision ' + sel.revision);
+  const facts = node ? [
+    ['Source location', connLocation(endpoint?.location)], ['Inventory', inventoryId],
+    ['BOM record', endpoint?.record_id], ['Origin', endpoint?.origin], ['Graph reference', node.node_ref],
+  ] : edge ? [
+    ['From', nodeLabel(edge.from)], ['To', nodeLabel(edge.to)], ['Status', bomWords(edge.status)],
+  ] : [
+    ['Basis', bomWords(sel.basis)], ['Level', sel.kind === 'unresolved' ? sel.level : connLevel(sel.level)],
+    ['Reason codes', sel.reason_codes.join(', ')], ['Shared paths / scope overlap', (sel.shared_paths || []).join(', ')],
+  ];
+  const details = `<dl class="ot-conn-facts">${facts.filter(([, value]) => value).map(([label, value]) =>
+    `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
+  const evidenceNote = overview
+    ? (!records.length ? 'No evidence summary is attached to this connection.'
+      : sel.evidence_ids.length > records.length ? `Showing ${records.length} of ${sel.evidence_ids.length} referenced evidence summaries.` : '')
+    : records.length ? '' : 'This graph item has no directly linked evidence summary. Open Connection overview for the connection’s evidence.';
+  const related = sel.related_checks.map((check) =>
+    `<button type="button" class="ot-bom8-related" data-action="bom-conn-check" data-id="${esc(check.item_id)}">${esc(check.title)}
+      <small>${esc(FAMILY_NAME[check.family] || check.family)} · ${esc(bomWords(check.state))} (existing check, unchanged)</small>
+    </button>`).join('');
+  const extra = `${evidenceNote ? `<p class="ot-help">${esc(evidenceNote)}</p>` : ''}${details}
+    ${related ? `<details class="ot-insp-allev ot-conn-related"><summary>Related domain checks (${fmt(sel.related_checks.length)})</summary>
+      ${related}</details>` : ''}`;
+  return renderInspector(inspector, {
+    evidenceTitle: overview ? 'Evidence for this connection' : 'Evidence for this graph item',
+    evidenceDetail: connEvidenceDetail(records), extra,
+  });
+}
+
 export function renderBomConnections(s) {
   const b = s.bom8, c = b.conn, counts = c?.counts || {};
+  const selected = bomSelectedConnection(b);
   const status = b.stale ? '<p class="ot-prompt" role="alert">This comparison belongs to an ended session.</p>' : b.error && b.errorKind === 'conn' ? `<p class="ot-prompt" role="alert">${esc(b.error)}</p>`
     : !c ? '<p class="ot-prompt" role="status">Loading the cross-BOM connection layer…</p>' : c.mode !== 'connections_compared' ? `<p class="ot-prompt" role="status">${esc(c.status_detail?.message || 'No connection layer is available for this assessment.')}</p>` : '';
   const head = c?.mode === 'connections_compared' ? `<p class="ot-help" data-conn-counts="1">${bomCount(counts.scope_established)} shared scan scope(s) established · ${bomCount(counts.scope_unresolved)} unresolved · ${bomCount(counts.associations)} association(s): ${bomCount(counts.record_to_record)} record ↔ record, ${bomCount(counts.record_observation)} record ↔ source observation, ${bomCount(counts.observation)} source-level · ${bomCount(counts.unresolved_attempts)} unresolved attempt(s)</p><p class="ot-help">${esc(c.note || '')}</p>` : '';
   const cand = b.connCand ? `<p class="ot-prompt" role="status" data-conn-candidate="${esc(b.connCand)}">Showing only the connections of the records of check <code>${esc(b.connCand)}</code>. <button type="button" class="button small" data-action="bom-conn-clear-cand">Show all connections</button></p>` : '';
-  const controls = `<div class="ot-bom8-controls"><div class="ot-bom8-filters" role="group" aria-label="Relationship kind">${CONN_KINDS.map(([k, label]) => `<button type="button" data-action="bom-conn-kind" data-kind="${k}" aria-pressed="${(b.connKind || '') === k}">${label}</button>`).join('')}</div><label>Family pair <select id="ot-bom8-conn-pair">${CONN_PAIRS.map(([k, label]) => `<option value="${k}"${(b.connPair || '') === k ? ' selected' : ''}>${label}</option>`).join('')}</select></label><label>Search endpoints, paths, evidence <input type="search" id="ot-bom8-conn-q" value="${esc(b.connQ || '')}" maxlength="80"></label></div>`;
+  const controls = `<div class="ot-bom8-controls"><div class="ot-bom8-filters" role="group" aria-label="Relationship kind">${CONN_KINDS.map(([k, label]) => `<button type="button" data-action="bom-conn-kind" data-kind="${k}" aria-pressed="${(b.connKind || '') === k}">${label}</button>`).join('')}</div><label>Family pair <select id="ot-bom8-conn-pair" data-fk="bom8connpair">${CONN_PAIRS.map(([k, label]) => `<option value="${k}"${(b.connPair || '') === k ? ' selected' : ''}>${label}</option>`).join('')}</select></label><label>Search endpoints, paths, evidence <input type="search" id="ot-bom8-conn-q" data-fk="bom8connq" value="${esc(b.connQ || '')}" maxlength="80"></label></div>`;
   const items = c?.items || [], page = c?.page;
-  const list = `<section class="ot-bom8-queue" aria-label="Cross-BOM connections"><h3>Connections</h3><p class="ot-help">${bomCount(counts.filtered_total)} matching row(s)${page ? ` · page ${Math.floor(page.offset / 25) + 1}` : ''}</p>${controls}<div class="ot-bom8-rows" data-scroll-key="bom8conn">${items.map((r) => connRow(r, r.connection_id === b.connSel)).join('') || (c?.mode === 'connections_compared' ? '<p class="ot-prompt">No connection matches these filters. An empty list is not evidence that no relationship exists.</p>' : '')}</div><div class="ot-bom8-controls"><button type="button" data-action="bom-conn-page" data-dir="-1" ${!b.connOffset ? 'disabled' : ''}>Previous</button><button type="button" data-action="bom-conn-page" data-dir="1" ${!page?.has_more ? 'disabled' : ''}>Next</button></div></section>`;
+  const rows = items.map((row, index) => connRow(row, row.connection_id === b.connSel, index)).join('');
+  const pageRange = page ? `${bomCount(page.offset + (items.length ? 1 : 0))}–${bomCount(page.offset + items.length)} of ${bomCount(counts.filtered_total)}` : '';
+  const list = `<section class="ot-bom8-queue" aria-label="Cross-BOM connections">
+    <h3>Connections</h3>${controls}
+    <div class="ot-bom8-rows" data-scroll-key="bom8conn">${rows || (c?.mode === 'connections_compared'
+      ? '<p class="ot-prompt">No connection matches these filters. An empty list is not evidence that no relationship exists.</p>' : '')}</div>
+    <div class="ot-pager">
+      <button type="button" data-action="bom-conn-page" data-dir="-1" ${!b.connOffset ? 'disabled' : ''}>Previous</button>
+      <span>${esc(pageRange)}</span>
+      <button type="button" data-action="bom-conn-page" data-dir="1" ${!page?.has_more ? 'disabled' : ''}>Next</button>
+    </div>
+  </section>`;
   const comparisons = c?.comparisons?.length ? `<details class="ot-conn-comparisons"><summary>Record comparisons per inventory pair (why a pair has or has no record-level candidate)</summary><ul class="ot-conn-list">${c.comparisons.map((x) => `<li><strong>${esc(x.between.join(' ↔ '))}</strong> <small>${esc(bomWords(x.status))} · ${esc(x.detail)}</small></li>`).join('')}</ul></details>` : '';
-  const main = `<section class="ot-bom8-main" aria-label="Connection detail"><h3>Connection detail</h3>${c ? connLegend(c.legend) : ''}${connDetail(c)}</section>`;
-  return `<div class="ot-bom8" data-bom-view="connections"><nav class="ot-bom8-tabs" aria-label="BOM views">${BOM_VIEWS.map(([key, label]) => `<button type="button" data-action="bom-view" data-view="${key}" aria-current="${b.view === key ? 'page' : 'false'}">${bomIcon(VIEW_ICON[key])}<span>${label}</span></button>`).join('')}</nav>${status}${head}${cand}${comparisons}<div class="ot-bom8-layout ot-conn-layout">${list}${main}</div></div>`;
+  const graphContent = selected ? connOverview(selected, b.connFocus, s.narrow)
+    : `<p class="ot-prompt" role="status">${b.connSel && b.req.conn ? 'Loading the selected connection…'
+      : b.errorKind === 'conn' ? 'The connection could not be loaded.' : 'Select a connection to view its graph and evidence.'}</p>`;
+  const main = `<section class="ot-bom8-main" aria-label="Connection graph"><h3>Connection graph</h3>${c ? connLegend(c.legend) : ''}${graphContent}</section>`;
+  const inspector = `<aside class="ot-bom8-inspector ot-conn-inspector${b.drawer && selected ? ' open' : ''}" aria-label="Evidence Inspector">
+    <div class="ot-bom8-drawer-head"><h3>Evidence Inspector</h3>
+      <button type="button" data-action="bom-drawer" data-fk="conn-drawer" aria-controls="ot-conn-inspector-body" aria-expanded="${Boolean(b.drawer && selected)}" ${selected ? '' : 'disabled'}>${b.drawer && selected ? 'Close' : 'Open'} details</button>
+    </div>
+    <div id="ot-conn-inspector-body" class="ot-bom8-drawer-body">${connInspector(selected, b.connFocus)}</div>
+  </aside>`;
+  return `<div class="ot-bom8" data-bom-view="connections"><nav class="ot-bom8-tabs" aria-label="BOM views">${BOM_VIEWS.map(([key, label]) => `<button type="button" data-action="bom-view" data-view="${key}" aria-current="${b.view === key ? 'page' : 'false'}">${bomIcon(VIEW_ICON[key])}<span>${label}</span></button>`).join('')}</nav>${status}${head}${cand}${comparisons}<div class="ot-bom8-layout ot-conn-layout">${list}${main}${inspector}</div></div>`;
 }
 
 export function renderBomWorkspace(s) {

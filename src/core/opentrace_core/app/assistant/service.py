@@ -449,6 +449,8 @@ def _sentence_for(item) -> str | None:
             except ValueError:
                 data = None
     data = data if isinstance(data, dict) else {}
+    if item.kind == "cross_bom_connection":
+        return data.get("explanation")
     if item.kind == "dependency_observation" and data.get("name"):
         name = (data["name"] + " " + (data.get("version") or "")).strip()
         eco = (data.get("ecosystem") or "").strip()
@@ -588,9 +590,10 @@ def fallback_answer(ticket: TurnTicket, follow_up: bool = False) -> dict[str, An
         sentence = _sentence_for(detail)
         if not sentence:
             return None
+        limitation = _record_data(detail).get("limitation") if detail.kind == "cross_bom_connection" else None
         answer = dict(base, answer_status="partial", claims=[{"kind": "finding", "text": sentence, "evidence_ids": [detail.evidence_id]}],
-                      limitations=[{"text": "This is a short summary of OpenTrace's own record; a fuller explanation could not be checked against the evidence.",
-                                    "evidence_ids": [state.evidence_id]}])
+                      limitations=[{"text": limitation or "This is a short summary of OpenTrace's own record; a fuller explanation could not be checked against the evidence.",
+                                    "evidence_ids": [detail.evidence_id if limitation else state.evidence_id]}])
     try:
         return validate_generated_answer(json.dumps(answer), ticket)
     except ConversationError:

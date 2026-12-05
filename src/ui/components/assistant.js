@@ -16,7 +16,8 @@ const citation = (id, contextId, label, title) => {
 
 // Plain-language names for the evidence families; unknown names fall back to a readable form of the key.
 const SOURCE_NAME = { repository: 'Repository', dependencies: 'Dependencies', advisories: 'Advisories', crypto: 'Cryptography', model_observations: 'Model references',
-  model_correspondence: 'Model-to-BOM comparison', candidate_gaps: 'BOM comparison', bom: 'BOM', relationships: 'Relationships' };
+  model_correspondence: 'Model-to-BOM comparison', candidate_gaps: 'BOM comparison', bom: 'BOM', relationships: 'Relationships',
+  cross_bom_connections: 'Cross-BOM connections' };
 const STATE_PHRASE = { not_run: 'was not run', unavailable: 'was not available', failed: 'failed', partial: 'was only partly covered', unsupported: 'is not supported',
   not_compared: 'was not compared', completed: 'was checked' };
 const sourceName = (key) => SOURCE_NAME[key] || (key.charAt(0).toUpperCase() + key.slice(1).replaceAll('_', ' '));

@@ -23,6 +23,8 @@ VALID_STATES = {"completed", "completed_empty", "not_run", "unavailable", "faile
 COMPARISON_FAMILIES = {"bom", "model_correspondence", "candidate_gaps", "model_observations"}
 ALLOWED_SOURCES = {"repository", "dependencies", "advisories", "crypto", "model_observations",
                    "model_correspondence", "candidate_gaps", "bom", "relationships"}
+CROSS_BOM_SUBJECT = "cross_bom_connection"
+CROSS_BOM_SOURCE = "cross_bom_connections"
 SOURCE_CONTRACTS = {
     "repository": "opentrace.workbench.contexts/1",
     "dependencies": "opentrace.workbench.dependency_page/1",
@@ -33,6 +35,7 @@ SOURCE_CONTRACTS = {
     "candidate_gaps": "opentrace.bombridge_assessment/1",
     "bom": "opentrace.workbench.bom_candidates/1",
     "relationships": "opentrace.workbench.bom_graph/1",
+    CROSS_BOM_SOURCE: "opentrace.workbench.bom_connections/1",
 }
 EMPTY_PROOFS = {
     "repository": None,
@@ -44,6 +47,7 @@ EMPTY_PROOFS = {
     "candidate_gaps": "stage3_gap_comparison_completed_empty",
     "bom": "validated_bom_projection_zero_candidates",
     "relationships": "validated_bom_graph_zero_relationships",
+    CROSS_BOM_SOURCE: None,
 }
 _SESSION_ID = re.compile(r"^[0-9a-f]{32}$")
 _SHA40 = re.compile(r"^[0-9a-f]{40}$")
@@ -123,6 +127,9 @@ def resolve_turn_evidence(*, binding: Mapping[str, Any], context_id: str,
     if len(context_id.encode("utf-8")) > 96:
         raise EvidenceResolutionError("context identifier too long")
     frozen_subject = _normalize_subject(subject, binding_digest) if subject is not None else None
+    # A Cross-BOM explanation is scoped to one selected projection, so unrelated analysis sources are not required.
+    scoped_connection = bool(frozen_subject and frozen_subject["kind"] == CROSS_BOM_SUBJECT)
+    sources = {CROSS_BOM_SOURCE} if scoped_connection else ALLOWED_SOURCES
 
     normalized: dict[str, dict[str, Any]] = {}
     entries: list[ResolvedEvidence] = []
@@ -134,7 +141,7 @@ def resolve_turn_evidence(*, binding: Mapping[str, Any], context_id: str,
     subject_source = ({"context": "repository", "dependency": "dependencies",
                        "advisory": "advisories", "crypto": "crypto",
                        "model": "model_observations", "bom": "bom",
-                       "relationship": "relationships"}.get(frozen_subject.get("kind"))
+                       "relationship": "relationships", CROSS_BOM_SUBJECT: CROSS_BOM_SOURCE}.get(frozen_subject.get("kind"))
                       if frozen_subject else None)
     source_order = sorted(projections)
     if subject_source in source_order:
@@ -142,7 +149,7 @@ def resolve_turn_evidence(*, binding: Mapping[str, Any], context_id: str,
         source_order.insert(0, subject_source)
     for source in source_order:
         packet = projections[source]
-        if not isinstance(source, str) or source not in ALLOWED_SOURCES or not isinstance(packet, Mapping):
+        if not isinstance(source, str) or source not in sources or not isinstance(packet, Mapping):
             raise EvidenceResolutionError("invalid projection packet")
         state = packet.get("state")
         if state not in VALID_STATES:
@@ -214,18 +221,18 @@ def resolve_turn_evidence(*, binding: Mapping[str, Any], context_id: str,
         if state == "partial":
             limitations.append(_state_limitation(source, state, reason_code))
 
-    for source in ALLOWED_SOURCES - normalized.keys():
+    for source in sources - normalized.keys():
         normalized[source] = {"state": "unavailable", "reason_code": "projection_not_resolved",
                               "entry_count": 0, "truncated": False}
         limitations.append(_state_limitation(source, "unavailable", "projection_not_resolved"))
 
     gaps = normalized.get("candidate_gaps")
-    if gaps is None:
+    if gaps is None and not scoped_connection:
         gaps = {"state": "unavailable", "reason_code": "comparison_state_missing",
                 "entry_count": 0, "truncated": False}
         normalized["candidate_gaps"] = gaps
         limitations.append(_state_limitation("candidate_gaps", gaps["state"], gaps["reason_code"]))
-    if gaps["state"] in {"failed", "unavailable", "not_run", "unsupported", "not_compared"}:
+    if gaps and gaps["state"] in {"failed", "unavailable", "not_run", "unsupported", "not_compared"}:
         for source in COMPARISON_FAMILIES - {"candidate_gaps"}:
             if source in normalized:
                 # A comparison-dependent positive result is invalid unless the
@@ -276,6 +283,61 @@ def resolve_turn_evidence(*, binding: Mapping[str, Any], context_id: str,
                            subject=MappingProxyType(dict(frozen_subject)) if frozen_subject is not None else None,
                            sources=frozen_sources, evidence=tuple(state_entries + entries),
                            limitations=tuple(dict.fromkeys(limitations)))
+
+
+def resolve_cross_bom_context(analysis: Any, *, context_id: str, subject_id: str) -> ResolvedContext:
+    """Bind a connection or graph item to its validated, read-only Workbench projection."""
+    from opentrace_core.app import connection_contracts, connection_views
+    from opentrace_core.app.workbench_binding import build_binding
+
+    if not isinstance(subject_id, str) or not subject_id or len(subject_id.encode("utf-8")) > 256:
+        raise EvidenceResolutionError("invalid cross-BOM subject")
+    parts = subject_id.split("|")
+    if len(parts) != 1 and (len(parts) != 3 or parts[1] not in {"node", "edge"} or not parts[2]):
+        raise EvidenceResolutionError("invalid cross-BOM graph item")
+    connection_id = parts[0]
+    request = connection_contracts.validate_request({"generation": analysis.ticket.generation, "connection_id": connection_id})
+    workbench_binding = build_binding(analysis)
+    payload = connection_views.bom_connections(analysis, connection_id=connection_id)
+    connection_contracts.validate_payload(payload, request=request, expected_binding=workbench_binding)
+    selected = payload["selected"]
+    if selected is None or selected["connection_id"] != connection_id:
+        raise EvidenceResolutionError("cross-BOM connection not found")
+
+    labels = {"shared_scan_scope": "Shared scope", "shared_source_evidence": "Shared source evidence",
+              "candidate_association": "Candidate association", "unresolved": "Unresolved attempt"}
+    label = labels[selected["kind"]]
+    record = {"connection_id": connection_id, "kind": selected["kind"], "status": selected["status"],
+              "basis": selected["basis"], "explanation": _truncate_utf8(selected["rationale"], 1_024),
+              "limitation": _truncate_utf8(next(iter(selected["limitations"]), ""), 512)}
+    if len(parts) == 3:
+        _, graph_kind, graph_id = parts
+        graph = selected["graph"]
+        nodes = {node["node_ref"]: node for node in graph["nodes"]}
+        item = nodes.get(graph_id) if graph_kind == "node" else next(
+            (edge for edge in graph["edges"] if edge["edge_id"] == graph_id), None)
+        if item is None:
+            raise EvidenceResolutionError("cross-BOM graph item not found in connection")
+        label = item["label"]
+        if graph_kind == "node":
+            noun = {"entity": "source observation", "inventory_record": "inventory record",
+                    "inventory_context": "inventory capture", "evidence": "evidence record"}[item["kind"]]
+            endpoints = {endpoint["node_ref"] for endpoint in (selected["endpoint_a"], selected["endpoint_b"]) if endpoint}
+            role = ("one of the two items being compared" if graph_id in endpoints
+                    else "supporting context for the selected connection")
+            record["explanation"] = f"{label} is a recorded {noun}. The graph shows it as {role}."
+        else:
+            origin = _truncate_utf8(nodes[item["from"]]["label"], 180)
+            target = _truncate_utf8(nodes[item["to"]]["label"], 180)
+            record["explanation"] = f"The graph records “{label}” between {origin} and {target}."
+        record["graph_item"] = graph_kind
+    binding = dict(workbench_binding, session_id=analysis.ticket.session_id)
+    digest = _binding_digest(binding)
+    subject = {"kind": CROSS_BOM_SUBJECT, "id": subject_id, "label": _truncate_utf8(label, 256), "binding_digest": digest}
+    row = {"record_id": subject_id, "kind": CROSS_BOM_SUBJECT, "label": subject["label"],
+           "excerpt": json.dumps(record, ensure_ascii=False), "locator": CROSS_BOM_SOURCE + ":" + subject_id, "binding_digest": digest}
+    packet = _trusted_packet(CROSS_BOM_SOURCE, "completed", digest, [row])
+    return resolve_turn_evidence(binding=binding, context_id=context_id, projections={CROSS_BOM_SOURCE: packet}, subject=subject)
 
 
 def resolve_active_analysis(analysis: Any, *, context_id: str,
@@ -672,7 +734,7 @@ def _normalize_subject(subject: Mapping[str, Any], binding_digest: str) -> Mappi
     if kind == "analysis":
         if subject_id is not None:
             raise EvidenceResolutionError("analysis subject identifier invalid")
-    elif kind in {"context", "dependency", "advisory", "crypto", "model", "bom", "relationship"}:
+    elif kind in {"context", "dependency", "advisory", "crypto", "model", "bom", "relationship", CROSS_BOM_SUBJECT}:
         if not isinstance(subject_id, str) or not subject_id or len(subject_id.encode("utf-8")) > 256:
             raise EvidenceResolutionError("subject identifier invalid")
     else:

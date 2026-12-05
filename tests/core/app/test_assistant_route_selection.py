@@ -98,6 +98,55 @@ class RouteBase(unittest.TestCase):
 
 @unittest.skipUnless(HAVE, "replay fixture not present")
 class SelectionRouteTest(RouteBase):
+    def _cross_bom_selection(self):
+        root = "/api/workbench/v1/bom-connections?generation=%d" % self.generation
+        response, listing = self.c.json("GET", root)
+        self.assertEqual(response.status, 200, listing)
+        connection = next(row for row in listing["items"] if row["kind"] == "candidate_association")
+        response, detail = self.c.json("GET", root + "&connection_id=" + connection["connection_id"])
+        self.assertEqual(response.status, 200, detail)
+        return detail["selected"]
+
+    def test_cross_bom_explanation_uses_the_recorded_connection_with_no_provider(self):
+        self.open([])
+        self.server.app.assistant_broker = None
+        selected = self._cross_bom_selection()
+        subject = {"kind": "cross_bom_connection", "id": selected["connection_id"]}
+        resp, reply = self.ask("Explain this connection.", adopt=True, subject=subject)
+        self.assertEqual(resp.status, 200, reply)
+        self.assertTrue(reply["fallback"])
+        self.assertEqual(reply["subject"]["id"], subject["id"])
+        self.assertEqual(reply["answer"]["claims"][0]["text"], selected["rationale"])
+        evidence_id = reply["answer"]["claims"][0]["evidence_ids"][0]
+        resp, evidence = self.c.json("GET", "/api/assistant/citation?context_id=%s&evidence_id=%s" % (reply["context_id"], evidence_id))
+        self.assertEqual(resp.status, 200, evidence)
+        self.assertEqual(json.loads(evidence["excerpt"])["status"], "candidate")
+
+    def test_cross_bom_graph_item_adoption_checks_membership_and_provider_evidence(self):
+        def explain(_request, payload):
+            return dict(base(payload), answer_status="answered", claims=[
+                {"kind": "finding", "text": "The graph includes this item in the selected connection.",
+                 "evidence_ids": detail_ids(payload)[:1]}], limitations=[], next_steps=[])
+
+        self.open([explain])
+        selected = self._cross_bom_selection()
+        connection_id = selected["connection_id"]
+        subject = {"kind": "cross_bom_connection", "id": connection_id + "|node|missing"}
+        resp, reply = self.ask("Explain this item.", adopt=True, subject=subject)
+        self.assertEqual(resp.status, 400, reply)
+        self.assertFalse(self.broker.requests)
+
+        node = selected["graph"]["nodes"][0]
+        subject["id"] = connection_id + "|node|" + node["node_ref"]
+        resp, reply = self.ask("Explain this item.", adopt=True, subject=subject)
+        self.assertEqual(resp.status, 200, reply)
+        self.assertEqual(reply["subject"]["label"], node["label"])
+        payload = sent(self.broker.requests[0])
+        self.assertEqual(set(payload["source_states"]), {"cross_bom_connections"})
+        detail = next(row for row in payload["evidence"] if row["kind"] != "source_state")
+        self.assertEqual(json.loads(detail["excerpt"])["graph_item"], "node")
+        self.assertIn(node["label"], json.loads(detail["excerpt"])["explanation"])
+
     def test_adopting_the_selected_gap_binds_the_turn_and_a_follow_up_keeps_it(self):
         self.open([good, good])
         resp, first = self.ask("Why is types-peewee a gap?", adopt=True, subject=self.selected())

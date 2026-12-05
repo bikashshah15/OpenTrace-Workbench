@@ -31,14 +31,14 @@ export const INITIAL_EVIDENCE_ROWS = 3;
 // excerpts and pinned-revision links, metadata, per-record rule results); it renders inside the evidence section so nothing is dropped.
 // `ids` lets a tab keep stable element ids (title/detail) for its own tests and focus handling.
 // `evidenceDetail` (BOM connections only): already-escaped markup folded into the "Show all evidence (N)" disclosure; it makes the toggle available even when every row is already in the preview.
-export function renderInspector(model, { advanced = false, extra = '', ids = {}, evidenceDetail = '' } = {}) {
+export function renderInspector(model, { advanced = false, extra = '', ids = {}, evidenceDetail = '', evidenceTitle } = {}) {
   if (!model) return '';
   const qs = model.answers.map((a) => {
     const m = stateMeta(a.state);
     const why = (a.detail || []).length ? `<details class="ot-insp-why"><summary>${esc(a.detail_label || 'How this was determined')}</summary>${a.detail.map((t) => `<p>${esc(t)}</p>`).join('')}</details>` : '';
     return `<section class="ot-insp-card" data-question="${esc(a.question_id)}"><h3>${esc(a.label || QUESTION_LABEL[a.question_id] || a.question_id)}</h3><p class="ot-insp-state ot-insp-${m.tone}">${symbol(a.state)}<span>${esc(m.label)}</span></p><p class="ot-insp-body">${esc(a.body)}</p>${(a.missing || []).length ? `<p class="ot-insp-missing"><strong>Missing evidence:</strong> ${esc(a.missing.join('; '))}</p>` : ''}${why}</section>`;
   }).join('');
-  const evTitle = model.question_set === 'bom_comparison' ? 'Evidence for this check' : 'Evidence for this record';
+  const evTitle = evidenceTitle || (model.question_set === 'bom_comparison' ? 'Evidence for this check' : 'Evidence for this record');
   const acts = (model.actions || []).map((a) => (a.disabled
     ? `<button type="button" class="button small" disabled title="${esc(a.disabled)}">${esc(a.label)}</button>`
     : `<button type="button" class="button small" ${Object.entries(a.attrs || {}).map(([k, v]) => `${esc(k)}="${esc(v)}"`).join(' ')}>${esc(a.label)}</button>`)).join('');

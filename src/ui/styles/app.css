@@ -746,12 +746,58 @@ html[data-theme=dark] .brand-logo{filter:brightness(1.25) saturate(.9)}
 .ot-assistant-icon{display:block;width:16px;height:16px;pointer-events:none}
 .ot-assistant-ask{display:inline-flex;align-items:center;gap:6px}
 
-/* Multi-BOM Stage 1/2: cross-BOM connection view (relationship kinds differ by line style and label, not colour alone) */
-.ot-conn-layout{grid-template-columns:minmax(260px,1fr) minmax(360px,1.6fr)}
-.ot-conn-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0 0 10px;font-size:11px}.ot-conn-legend span{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center}.ot-conn-legend small{grid-column:2;color:var(--muted)}
+/* Cross-BOM Connections shares the Focused gaps panes, controls, and inspector. */
+.ot-conn-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0 0 12px;font-size:11px}
+.ot-conn-legend span{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center}
+.ot-conn-legend small{grid-column:2;color:var(--muted)}
 .ot-conn-row .ot-conn-kind{font:10.5px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.ot-conn-eps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.ot-conn-ep{border:1px solid var(--line);border-radius:6px;padding:8px;display:grid;gap:3px;overflow-wrap:anywhere}.ot-conn-ep small{color:var(--muted);font-size:11px}.ot-conn-ep strong{display:flex;gap:6px;align-items:center}
-.ot-conn-svg{width:100%;height:auto;max-height:260px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);margin:6px 0}
-.ot-conn-list{margin:4px 0 10px;padding-left:18px;font-size:12px;display:grid;gap:4px}.ot-conn-list small{display:block;color:var(--muted)}.ot-conn-list code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}
-.ot-conn-detail h4{font-size:12px;margin:12px 0 4px}.ot-conn-comparisons{margin:6px 0 10px;font-size:12px}
-@media (max-width:900px){.ot-conn-layout{grid-template-columns:1fr}.ot-conn-eps,.ot-conn-legend{grid-template-columns:1fr}}
+.ot-conn-row-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.ot-conn-row-path{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ot-conn-graph-head{justify-content:space-between;margin-bottom:8px}
+.ot-conn-stage{overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.ot-conn-svg{display:block;width:100%;height:auto;color:var(--ink)}
+.ot-conn-svg [role="button"]{cursor:pointer}
+.ot-conn-svg [role="button"]:focus-visible{outline:none}
+.ot-conn-svg text{font:600 12px var(--sans);fill:currentColor}
+.ot-conn-node-hit{fill:transparent}
+.ot-conn-node-frame{fill:var(--panel);stroke:var(--muted);stroke-width:1}
+.ot-conn-node[data-endpoint="true"] .ot-conn-node-frame{stroke:var(--ink);stroke-width:1.8}
+.ot-conn-node:hover .ot-conn-node-frame,.ot-conn-node:focus-visible .ot-conn-node-frame,.ot-conn-node[aria-pressed="true"] .ot-conn-node-frame{
+  fill:var(--dep-selected-soft);stroke:var(--dep-selected);stroke-width:2.5
+}
+.ot-conn-edge path{fill:none}
+.ot-conn-edge-hit{stroke:transparent;pointer-events:stroke}
+.ot-conn-edge-line{pointer-events:none}
+.ot-conn-edge[data-primary="false"]{color:var(--muted)}
+.ot-conn-edge text{
+  font-size:11px;stroke:var(--paper);stroke-width:4px;paint-order:stroke;stroke-linejoin:round
+}
+.ot-conn-edge:hover,.ot-conn-edge:focus-visible,.ot-conn-edge[aria-pressed="true"]{color:var(--dep-selected)}
+.ot-conn-edge:hover .ot-conn-edge-line,.ot-conn-edge:focus-visible .ot-conn-edge-line,
+.ot-conn-edge[aria-pressed="true"] .ot-conn-edge-line{stroke-width:3px}
+.ot-conn-summary{
+  margin-top:12px;padding:13px;border:1px solid var(--line);border-inline-start:3px solid var(--dep-selected);
+  border-radius:6px;background:var(--raised);overflow-wrap:anywhere
+}
+.ot-conn-summary h4{font-size:14px;margin:0 0 6px}
+.ot-conn-summary p{margin:0}
+.ot-conn-eps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.ot-conn-ep{
+  display:grid;align-content:start;gap:3px;border:1px solid var(--line);border-radius:6px;padding:8px;
+  background:var(--panel);color:var(--ink);font:inherit;text-align:left;overflow-wrap:anywhere
+}
+button.ot-conn-ep{cursor:pointer}
+button.ot-conn-ep:hover,button.ot-conn-ep[aria-pressed="true"]{
+  background:var(--dep-selected-soft);border-color:var(--dep-selected)
+}
+.ot-conn-ep small{color:var(--muted);font-size:11px}
+.ot-conn-ep strong{display:flex;gap:6px;align-items:center}
+.ot-conn-list{margin:4px 0 10px;padding-left:18px;font-size:12px;display:grid;gap:8px}
+.ot-conn-list small{display:block;color:var(--muted)}
+.ot-conn-list code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}
+.ot-conn-excerpt{display:block;margin:4px 0;padding:5px;background:var(--paper)}
+.ot-conn-comparisons{margin:6px 0 10px;font-size:12px}
+.ot-conn-inspector .ot-conn-facts{margin-top:10px}
+.ot-conn-inspector .ot-conn-facts dd{display:block;overflow-wrap:anywhere}
+@media(max-width:700px){.ot-conn-eps{grid-template-columns:1fr}}
+@media(max-width:420px){.ot-conn-legend{grid-template-columns:1fr}}
