@@ -77,7 +77,9 @@ export const freshBom8 = () => ({ view: 'gaps', filter: 'all', q: '', offset: 0,
   detail: null, detailError: null,   // UIP-12-IR-04: the evidence detail (existing /api/view/gap payload) of the SELECTED candidate; never another candidate's
   pin: null,                  // UIP08-IR-01: an explicit, bounded chooser selection that may lie outside the queue page/filter; never auto-replaced
   tlife: 0, plife: 0,         // UIP08-IR-03: monotonic tab / popup-dismissal lifetimes; both are part of every request key
-  req: { queue: null, graph: null, related: null, detail: null }, seq: { queue: 0, graph: 0, related: 0, detail: 0 } });
+  // Multi-BOM Stage 1/2: the cross-BOM connection view (validated /api/workbench/v1/bom-connections page; nothing is matched in the client)
+  conn: null, connKind: null, connPair: null, connQ: '', connOffset: 0, connSel: null, connCand: null,
+  req: { queue: null, graph: null, related: null, detail: null, conn: null }, seq: { queue: 0, graph: 0, related: 0, detail: 0, conn: 0 } });
 // UIP08-IR-01/02: shared by the handlers and the tests. A queue-context change (search, filter, family view) clears every selection-dependent field.
 export const bomClear = () => ({ selected: null, selectedRecord: null, related: null, graph: null, detail: null, detailError: null, pin: null, drawer: false });
 export const bomContextPatch = (extra) => ({ ...extra, ...bomClear(), queue: null });
@@ -113,6 +115,7 @@ const bomFamily = (v) => ({ software: 'software', crypto: 'cryptography', ai: 'a
 export const bomKey = (b, kind) => kind === 'queue'
   ? JSON.stringify([b.view, bomFamily(b.view), b.filter, b.q, b.offset, b.tlife])
   : kind === 'detail' ? JSON.stringify(['detail', b.selected, b.tlife])
+  : kind === 'conn' ? JSON.stringify(['conn', b.connKind, b.connPair, b.connQ, b.connOffset, b.connSel, b.connCand, b.tlife])
   : kind === 'graph' ? JSON.stringify([b.view, b.view === 'full' ? b.group : b.selected, b.view === 'full' ? b.fullOffset : 0, b.view === 'full' ? b.fullQ : '', b.tlife])
   : JSON.stringify([b.popup, b.selectedRecord, b.chooserQ, b.chooserOffset, b.tlife, b.plife]);
 export const freshLookup = () => ({ state: null, q: '', page: 0, data: null, error: null, seq: 0 });
@@ -394,7 +397,7 @@ export function reducer(s, a) {
     case 'TAB': {
       // A tab switch replaces selection details (UI-F08): other tabs keep only their own valid selection.
       const leaving = s.workbench.tab === 'bom' && a.tab !== 'bom';       // UIP08-IR-03: leaving the BOM tab retires every in-flight BOM request
-      return { ...s, workbench: { ...s.workbench, tab: a.tab }, bom8: leaving ? { ...s.bom8, tlife: s.bom8.tlife + 1, req: { queue: null, graph: null, related: null, detail: null } } : s.bom8 };
+      return { ...s, workbench: { ...s.workbench, tab: a.tab }, bom8: leaving ? { ...s.bom8, tlife: s.bom8.tlife + 1, req: { queue: null, graph: null, related: null, detail: null, conn: null } } : s.bom8 };
     }
     case 'TAB_STATE': {
       let patch = a.patch;

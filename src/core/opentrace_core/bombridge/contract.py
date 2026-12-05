@@ -103,6 +103,11 @@ def validate_bundle(doc):
         for m in en.get("identity_matches", []):
             if m.get("status") not in ("uncertain", "confirmed"):
                 errors.append(f"entity {en.get('entity_id', '?')}: identity match status must be uncertain|confirmed")
+            # a supplied 'confirmed' is a declaration by the bundle author: it must say what it rests on, and rules never treat it as proof
+            if m.get("status") == "confirmed" and not (isinstance(m.get("basis"), str) and m["basis"].strip()):
+                errors.append(f"entity {en.get('entity_id', '?')}: a 'confirmed' identity match must state its basis (a supplied confirmation is a declaration, not a rule result)")
+            if m.get("other") not in ids["entity"]:
+                errors.append(f"entity {en.get('entity_id', '?')}: identity match names unknown entity {m.get('other')!r}")
 
     for c in doc.get("input_checks", []):
         label = f"input_check {c.get('input', '?')}"

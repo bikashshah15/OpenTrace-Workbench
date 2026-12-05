@@ -1,0 +1,21 @@
+{
+ "commit_sha": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+ "file_count": 3,
+ "inputs": [
+  {
+   "path": "app/model_loader.py",
+   "sha256": "a9852d1a42ce9c8f76201109cbafbf3adc350410f0107ecfbfcc01616642e3ad"
+  },
+  {
+   "path": "app/util.py",
+   "sha256": "b0cd8939bbed4685c172ff0d7c351ccc7cdf5c8f566f0b37bed9aa93264e1233"
+  },
+  {
+   "path": "requirements.txt",
+   "sha256": "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098"
+  }
+ ],
+ "listing_sha256": "aee7f0f8f98bd74ff1b539fa384a532abe9f23b0378d54093e5ae6a443667fa6",
+ "note": "SYNTHETIC CONTROLLED FIXTURE (multi-BOM connection layer): an invented repository and invented BOMs; not a real project, scan or advisory result.",
+ "tree_sha": "0c48eef5ac5a20626e3eae035ba03e0f0d1e2374"
+}

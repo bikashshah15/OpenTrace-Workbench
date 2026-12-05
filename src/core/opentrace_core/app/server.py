@@ -1119,7 +1119,8 @@ class Handler(BaseHTTPRequestHandler):
                                  notice=found.get("notice"), artifacts=records, read_artifact=analysis.read, discovery=found["discovery"])
         except AdapterError as exc:
             return not_compared("discovery_payload_invalid", exc.errors[0].code + ": " + exc.errors[0].detail)
-        outcome = assess(analysis.context, assembled, artifacts=records, read_artifact=analysis.read, cancel=ticket.cancel_event)
+        outcome = assess(analysis.context, assembled, artifacts=records, read_artifact=analysis.read, cancel=ticket.cancel_event,
+                         connections=True)   # multi-BOM Stage 1/2: cross-BOM connection layer, validated and sealed with the result
         if outcome.status == "cancelled" or ticket.cancel_event.is_set():
             return {"status": "cancelled"}
         if outcome.status != "complete":
@@ -1329,6 +1330,38 @@ class Handler(BaseHTTPRequestHandler):
         except vc.ContractError as exc:
             return self._json(exc.status, exc.body(analysis.ticket.generation if analysis and exc.code == "stale_generation" else None))
 
+    def _bom_connections_v1(self, query):
+        """Multi-BOM Stage 1/2: the validated cross-BOM connection page of the bound assessment (additive contract, own validator module).
+
+        Same order as ``_bom_v1``: authentication, request validation, analysis and generation checks, projection, payload validation
+        against the expected binding, then the generation and analysis are re-checked before anything is sent."""
+        from . import connection_contracts as cc, connection_views, view_contracts as vc
+        from .workbench_binding import build_binding
+
+        sid, token, analysis = self._analysis()
+        try:
+            request = cc.validate_request(query)
+            if analysis is None or analysis.state != "complete":
+                raise vc.ContractError("no_analysis", "no_active_analysis", "", "no completed analysis in this session")
+            generation = self.app.service.current_generation(sid, token)
+            if request["generation"] != generation or analysis.ticket.generation != generation:
+                raise vc.ContractError("stale_generation", "invariant:generation", "generation", "the session has moved on")
+            params = {k: v for k, v in request.items() if k not in ("generation", "schema_version", "size")}
+            try:
+                payload = connection_views.bom_connections(analysis, **params)
+            except ViewError as exc:
+                code = exc.code if exc.code in ("invalid_request", "not_found", "binding_mismatch") else "projection_failed"
+                raise vc.ContractError(code, exc.code, "", exc.message) from exc
+            cc.validate_payload(payload, request=request, expected_binding=build_binding(analysis))
+            if self.app.service.current_generation(sid, token) != generation:
+                raise vc.ContractError("stale_generation", "invariant:generation", "generation", "the session has moved on")
+            with self.app.lock:
+                if self.app.analyses.get(sid) is not analysis:
+                    raise vc.ContractError("stale_generation", "invariant:analysis", "", "the session has moved on")
+            return self._send(200, vc.canonical_bytes(payload), "application/json; charset=utf-8")
+        except vc.ContractError as exc:
+            return self._json(exc.status, exc.body(analysis.ticket.generation if analysis and exc.code == "stale_generation" else None))
+
     def _scan_status(self, query):
         app = self.app
         sid, token = self._credential()
@@ -1436,6 +1469,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._bom_v1(query, "bom_graph")
         if path == "/api/workbench/v1/bom-related-checks":
             return self._bom_v1(query, "bom_related_checks")
+        if path == "/api/workbench/v1/bom-connections":
+            return self._bom_connections_v1(query)
         if path == "/api/artifacts":
             sid, token = self._credential()
             records = self.app.service.list_artifacts(sid, token)

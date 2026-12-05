@@ -1,0 +1,1158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opentrace.local/contracts/workbench/v1/schemas/connections/bom_connections.schema.json",
+  "title": "OpenTrace workbench BOM cross-BOM connections v1 (multi-BOM Stage 1/2)",
+  "description": "Validated page of the bound assessment's cross-BOM connection layer (bombridge.connections/1): shared scan scope, candidate associations, shared source evidence and unresolved attempts. Separate from the four finding states; a candidate is never a verdict. Additive multi-BOM extension kept outside the frozen v1 schema set (its own directory, validator module and limits); the frozen schemas, limits and validators are unchanged.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "binding",
+    "legend",
+    "filters",
+    "mode",
+    "status_detail",
+    "counts",
+    "items",
+    "page",
+    "comparisons",
+    "selected",
+    "note"
+  ],
+  "properties": {
+    "schema": {
+      "const": "opentrace.workbench.bom_connections/1"
+    },
+    "binding": {
+      "$ref": "common.schema.json#/$defs/binding"
+    },
+    "legend": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "label",
+          "line",
+          "meaning"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "shared_scan_scope",
+              "shared_source_evidence",
+              "candidate_association",
+              "verified_correspondence"
+            ]
+          },
+          "label": {
+            "$ref": "common.schema.json#/$defs/label"
+          },
+          "line": {
+            "enum": [
+              "solid_thick",
+              "dotted",
+              "dashed",
+              "solid_thin"
+            ]
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          }
+        }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "family_pair",
+        "query",
+        "candidate_id"
+      ],
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "shared_scan_scope",
+                "candidate_association",
+                "shared_source_evidence",
+                "unresolved"
+              ]
+            }
+          ]
+        },
+        "family_pair": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "software|cryptography",
+                "software|ai_model",
+                "cryptography|ai_model"
+              ]
+            }
+          ]
+        },
+        "query": {
+          "$ref": "common.schema.json#/$defs/query"
+        },
+        "candidate_id": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/engine_id"
+            }
+          ]
+        }
+      }
+    },
+    "mode": {
+      "enum": [
+        "connections_compared",
+        "not_available"
+      ]
+    },
+    "status_detail": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+            }
+          }
+        }
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_established",
+        "scope_unresolved",
+        "associations",
+        "record_to_record",
+        "record_observation",
+        "observation",
+        "unresolved_groups",
+        "unresolved_attempts",
+        "filtered_total"
+      ],
+      "properties": {
+        "scope_established": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scope_unresolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "associations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "record_to_record": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "record_observation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "filtered_total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "connections/bom_connections.schema.json#/$defs/row"
+      },
+      "minItems": 0,
+      "maxItems": 25
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offset",
+        "size",
+        "has_more"
+      ],
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "size": {
+          "const": 25
+        },
+        "has_more": {
+          "type": "boolean"
+        }
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pair_id",
+          "between",
+          "families",
+          "status",
+          "reason_code",
+          "detail",
+          "records_indexed",
+          "record_associations"
+        ],
+        "properties": {
+          "pair_id": {
+            "$ref": "common.schema.json#/$defs/engine_id"
+          },
+          "between": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "families": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "software",
+                "cryptography",
+                "ai_model"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "status": {
+            "enum": [
+              "compared",
+              "not_compared"
+            ]
+          },
+          "reason_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "records_indexed": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "record_associations": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "selected": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "connections/bom_connections.schema.json#/$defs/selected"
+        }
+      ]
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "node_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._:/@+#~=,-]*|[A-Za-z0-9][A-Za-z0-9._:/@+#~=,-]*_<scan-root>/[A-Za-z0-9][A-Za-z0-9._:/@+#~=,-]*)(?!\\n)$"
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_ref",
+        "class",
+        "family",
+        "label",
+        "describe",
+        "inventory_id",
+        "record_id",
+        "origin",
+        "location",
+        "locations_total"
+      ],
+      "properties": {
+        "node_ref": {
+          "$ref": "connections/bom_connections.schema.json#/$defs/node_ref"
+        },
+        "class": {
+          "enum": [
+            "inventory_record",
+            "source_observation",
+            "inventory_context"
+          ]
+        },
+        "family": {
+          "enum": [
+            "software",
+            "cryptography",
+            "ai_model"
+          ]
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/label"
+        },
+        "describe": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+        },
+        "inventory_id": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+            }
+          ]
+        },
+        "record_id": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+            }
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "line_start",
+                "line_end"
+              ],
+              "properties": {
+                "path": {
+                  "$ref": "common.schema.json#/$defs/path"
+                },
+                "line_start": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10000000
+                    }
+                  ]
+                },
+                "line_end": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10000000
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "locations_total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ambiguous",
+        "basis",
+        "canonical_ref",
+        "connection_id",
+        "connects_records",
+        "endpoint_a",
+        "endpoint_b",
+        "evidence_ids",
+        "families",
+        "kind",
+        "level",
+        "next_step",
+        "origins",
+        "rationale",
+        "reason_codes",
+        "revision",
+        "shared_paths",
+        "status"
+      ],
+      "properties": {
+        "connection_id": {
+          "$ref": "common.schema.json#/$defs/engine_id"
+        },
+        "kind": {
+          "enum": [
+            "shared_scan_scope",
+            "candidate_association",
+            "shared_source_evidence",
+            "unresolved"
+          ]
+        },
+        "status": {
+          "enum": [
+            "established",
+            "unresolved",
+            "candidate",
+            "recorded"
+          ]
+        },
+        "level": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "software",
+              "cryptography",
+              "ai_model"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+        },
+        "endpoint_a": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "connections/bom_connections.schema.json#/$defs/endpoint"
+            }
+          ]
+        },
+        "endpoint_b": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "connections/bom_connections.schema.json#/$defs/endpoint"
+            }
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "origins": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "minItems": 0,
+          "maxItems": 4
+        },
+        "ambiguous": {
+          "type": "boolean"
+        },
+        "connects_records": {
+          "type": "boolean"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+            }
+          ]
+        },
+        "shared_paths": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/path"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "next_step": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+            }
+          ]
+        },
+        "canonical_ref": {
+          "$ref": "common.schema.json#/$defs/canonical_ref"
+        }
+      }
+    },
+    "selected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ambiguous",
+        "basis",
+        "canonical_ref",
+        "connection_id",
+        "connects_records",
+        "endpoint_a",
+        "endpoint_b",
+        "evidence",
+        "evidence_ids",
+        "examples",
+        "families",
+        "graph",
+        "kind",
+        "level",
+        "limitations",
+        "next_step",
+        "origins",
+        "rationale",
+        "reason_codes",
+        "related_checks",
+        "revision",
+        "shared_paths",
+        "status"
+      ],
+      "properties": {
+        "connection_id": {
+          "$ref": "common.schema.json#/$defs/engine_id"
+        },
+        "kind": {
+          "enum": [
+            "shared_scan_scope",
+            "candidate_association",
+            "shared_source_evidence",
+            "unresolved"
+          ]
+        },
+        "status": {
+          "enum": [
+            "established",
+            "unresolved",
+            "candidate",
+            "recorded"
+          ]
+        },
+        "level": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "software",
+              "cryptography",
+              "ai_model"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+        },
+        "endpoint_a": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "connections/bom_connections.schema.json#/$defs/endpoint"
+            }
+          ]
+        },
+        "endpoint_b": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "connections/bom_connections.schema.json#/$defs/endpoint"
+            }
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "origins": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "minItems": 0,
+          "maxItems": 4
+        },
+        "ambiguous": {
+          "type": "boolean"
+        },
+        "connects_records": {
+          "type": "boolean"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+            }
+          ]
+        },
+        "shared_paths": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/path"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "next_step": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+            }
+          ]
+        },
+        "canonical_ref": {
+          "$ref": "common.schema.json#/$defs/canonical_ref"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidence_id",
+              "kind",
+              "method",
+              "origin",
+              "source",
+              "document_inventory",
+              "excerpt",
+              "limitations"
+            ],
+            "properties": {
+              "evidence_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+              },
+              "origin": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "path",
+                      "lines",
+                      "file_sha256"
+                    ],
+                    "properties": {
+                      "path": {
+                        "$ref": "common.schema.json#/$defs/path"
+                      },
+                      "lines": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          }
+                        ]
+                      },
+                      "file_sha256": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "$ref": "common.schema.json#/$defs/hex64"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "document_inventory": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+                  }
+                ]
+              },
+              "excerpt": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 600,
+                    "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+                  }
+                ]
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240,
+                  "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+                },
+                "minItems": 0,
+                "maxItems": 4
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "graph": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "node_ref",
+                  "kind",
+                  "label"
+                ],
+                "properties": {
+                  "node_ref": {
+                    "$ref": "connections/bom_connections.schema.json#/$defs/node_ref"
+                  },
+                  "kind": {
+                    "enum": [
+                      "inventory_context",
+                      "inventory_record",
+                      "evidence",
+                      "entity"
+                    ]
+                  },
+                  "label": {
+                    "$ref": "common.schema.json#/$defs/label"
+                  }
+                }
+              }
+            },
+            "edges": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "edge_id",
+                  "from",
+                  "to",
+                  "type",
+                  "status",
+                  "label"
+                ],
+                "properties": {
+                  "edge_id": {
+                    "$ref": "common.schema.json#/$defs/engine_id"
+                  },
+                  "from": {
+                    "$ref": "connections/bom_connections.schema.json#/$defs/node_ref"
+                  },
+                  "to": {
+                    "$ref": "connections/bom_connections.schema.json#/$defs/node_ref"
+                  },
+                  "type": {
+                    "enum": [
+                      "shared_scan_scope",
+                      "candidate_association",
+                      "shared_source_evidence",
+                      "recorded_in",
+                      "backed_by",
+                      "observes"
+                    ]
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+                  },
+                  "label": {
+                    "$ref": "common.schema.json#/$defs/label"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "related_checks": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "title",
+              "family",
+              "state"
+            ],
+            "properties": {
+              "item_id": {
+                "$ref": "common.schema.json#/$defs/engine_id"
+              },
+              "title": {
+                "$ref": "common.schema.json#/$defs/text"
+              },
+              "family": {
+                "enum": [
+                  "software",
+                  "cryptography",
+                  "ai_model",
+                  "other"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "supported",
+                  "contradicted",
+                  "conflicting_evidence",
+                  "unverifiable",
+                  "unknown_coverage",
+                  "no_rule"
+                ]
+              }
+            }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "^[^\\u0000-\\u001f]*(?!\\n)$"
+          },
+          "minItems": 0,
+          "maxItems": 3
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generation"
+      ],
+      "properties": {
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "enum": [
+            "shared_scan_scope",
+            "candidate_association",
+            "shared_source_evidence",
+            "unresolved"
+          ]
+        },
+        "family_pair": {
+          "enum": [
+            "software|cryptography",
+            "software|ai_model",
+            "cryptography|ai_model"
+          ]
+        },
+        "query": {
+          "$ref": "common.schema.json#/$defs/query"
+        },
+        "candidate_id": {
+          "$ref": "common.schema.json#/$defs/engine_id"
+        },
+        "connection_id": {
+          "$ref": "common.schema.json#/$defs/engine_id"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "size": {
+          "const": 25
+        }
+      }
+    },
+    "limits": {
+      "const": {
+        "payload_max_bytes": 262144,
+        "page": 25,
+        "selected_evidence": 8,
+        "selected_graph_nodes": 16,
+        "selected_graph_edges": 32
+      }
+    }
+  }
+}

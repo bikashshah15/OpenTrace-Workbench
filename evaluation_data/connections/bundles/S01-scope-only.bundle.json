@@ -1,0 +1,275 @@
+{
+ "assertions": [],
+ "capture": {
+  "inventories": [
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "syft 1.51.1",
+    "intended_coverage": [],
+    "inventory_id": "inv:sbom",
+    "kind": "sbom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "."
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "sbom.cdx.json",
+    "source_sha256": "8660f520baac9d1b69e6851aedb45b13a7a74fa2eb8416c8c7215a85526c0e73"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "cdxgen 12.9.0",
+    "intended_coverage": [],
+    "inventory_id": "inv:cbom",
+    "kind": "cbom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "app"
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "cbom.cdx.json",
+    "source_sha256": "ad33d501edbbc3bbc66e5100743b2daf75825b7e2d544dfdd64714d729e458c0"
+   },
+   {
+    "coverage_contract": {
+     "established": false,
+     "note": "synthetic fixture; no coverage contract"
+    },
+    "format": "CycloneDX 1.6",
+    "generator": "cisco-aibom 1.10.1",
+    "intended_coverage": [],
+    "inventory_id": "inv:aibom",
+    "kind": "aibom",
+    "origin": "illustrative",
+    "scan_scope": {
+     "basis": "synthetic fixture scope",
+     "paths": [
+      "."
+     ],
+     "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "source_file": "aibom.cdx.json",
+    "source_sha256": "542df1dcf96f758a10333d4c78f28f527522246978c312917701bc3557049605"
+   },
+   {
+    "generator": "tools/build_connection_fixtures.py",
+    "intended_coverage": [],
+    "inventory_id": "inv:fixture-source",
+    "kind": "discovery",
+    "label": "not a BOM: synthetic source observations of the controlled fixture",
+    "origin": "illustrative"
+   }
+  ],
+  "origin": "illustrative",
+  "repository": {
+   "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+   "url": "https://example.invalid/fixture/model-loader"
+  },
+  "scope_id": "scope:fixture-model-loader",
+  "unavailable": [],
+  "unknown": [
+   "build",
+   "configuration",
+   "model",
+   "execution"
+  ]
+ },
+ "entities": [
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-aibom",
+   "identity_matches": [],
+   "inventory_id": "inv:aibom",
+   "kind": "inventory",
+   "name": "cisco-aibom 1.10.1 document (inv:aibom)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-aibom"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-cbom",
+   "identity_matches": [],
+   "inventory_id": "inv:cbom",
+   "kind": "inventory",
+   "name": "cdxgen 12.9.0 document (inv:cbom)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-cbom"
+   },
+   "version": null
+  },
+  {
+   "entity_id": "scope:fixture-model-loader::inv:fixture-source::inventory-inv-sbom",
+   "identity_matches": [],
+   "inventory_id": "inv:sbom",
+   "kind": "inventory",
+   "name": "syft 1.51.1 document (inv:sbom)",
+   "origin": "illustrative",
+   "source": {
+    "inventory_id": "inv:fixture-source",
+    "source_ref": "inventory-inv-sbom"
+   },
+   "version": null
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "ev-aibom-doc",
+   "limitations": [
+    "what the document says, not whether it is right"
+   ],
+   "method": "cyclonedx-1.6-intake",
+   "observation": {
+    "counts": {
+     "by_type": {},
+     "components_total": 0,
+     "models": 0
+    },
+    "coverage": {
+     "compositions": [
+      {
+       "aggregate": "incomplete",
+       "assemblies": [],
+       "dependencies": []
+      }
+     ],
+     "stated": true
+    },
+    "document": {
+     "document_version": 1,
+     "format": "CycloneDX",
+     "raw_sha256": "542df1dcf96f758a10333d4c78f28f527522246978c312917701bc3557049605",
+     "serial_number": "urn:uuid:00000000-0000-4000-8000-00000000b001",
+     "spec_version": "1.6",
+     "timestamp": "2026-12-01T00:00:00Z"
+    },
+    "kind": "aibom_document",
+    "limitations": [
+     "the document declares no machine-learning-model component"
+    ],
+    "models": [],
+    "producer": [
+     {
+      "name": "cisco-aibom",
+      "vendor": null,
+      "version": "1.10.1"
+     }
+    ],
+    "status": "ok",
+    "subject": {
+     "bom_ref": null,
+     "declared_revision": {
+      "basis": "metadata.component.version is a 40-hex string",
+      "value": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+     },
+     "name": "model-loader",
+     "type": "application",
+     "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    }
+   },
+   "observes": [],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "aibom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:aibom-542df1dcf96f"
+  },
+  {
+   "evidence_id": "ev-cbom-doc",
+   "limitations": [
+    "what the document says, not whether it is right"
+   ],
+   "method": "cyclonedx-1.6-intake",
+   "observation": {
+    "assets": [],
+    "counts": {
+     "assets": 0,
+     "by_type": {},
+     "components_total": 0,
+     "library_mentions": 0,
+     "services": 0
+    },
+    "coverage": {
+     "compositions": [
+      {
+       "aggregate": "incomplete",
+       "assemblies": []
+      }
+     ],
+     "stated": true
+    },
+    "document": {
+     "document_version": 1,
+     "format": "CycloneDX",
+     "raw_sha256": "ad33d501edbbc3bbc66e5100743b2daf75825b7e2d544dfdd64714d729e458c0",
+     "serial_number": "urn:uuid:00000000-0000-4000-8000-00000000c001",
+     "spec_version": "1.6",
+     "timestamp": "2026-12-01T00:00:00Z"
+    },
+    "extractor_notes": {},
+    "kind": "cbom_document",
+    "library_mentions": [],
+    "limitations": [
+     "the document itself states that its coverage is incomplete or unknown",
+     "the document declares no cryptographic-asset component (a successful document with zero crypto assets; not a failed scan)"
+    ],
+    "producer": [
+     {
+      "name": "cdxgen",
+      "vendor": null,
+      "version": "12.9.0"
+     }
+    ],
+    "services": {
+     "count": 0,
+     "names": [],
+     "note": null
+    },
+    "status": "ok",
+    "subject": {
+     "bom_ref": null,
+     "declared_revision": {
+      "basis": "metadata.component.version is a 40-hex string",
+      "value": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+     },
+     "name": "model-loader",
+     "type": "application",
+     "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    }
+   },
+   "observes": [],
+   "origin": "illustrative",
+   "scope": {
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+   },
+   "scope_id": "scope:fixture-model-loader",
+   "source_locator": "cbom.cdx.json",
+   "tool": "src/bombridge/adapters.py",
+   "underlying_source": "tool-output:cbom-ad33d501edbb"
+  }
+ ],
+ "input_checks": [],
+ "notice": "CONTROLLED SYNTHETIC FIXTURE. A small invented repository and invented SBOM/CBOM/AI-BOM documents built offline to test the connection layer; not a real project or scan.",
+ "origin": "illustrative",
+ "schema": "bombridge.bundle/2"
+}

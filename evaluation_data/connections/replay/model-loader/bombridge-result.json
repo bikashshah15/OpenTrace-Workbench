@@ -1,0 +1,435 @@
+{
+  "bundle_sha256": "8e8b37790a8e3f3f41efd6bc12cd4ab2a978a934ea8a7ce5aeec4b3732760771",
+  "capture": {
+    "build": null,
+    "configuration": "scan-profile:opentrace.scan.default/1;target-environment:not-recorded",
+    "execution": null,
+    "inventories": [
+      {
+        "acquisition": {
+          "duration_ms": 0,
+          "exit_code": 0,
+          "isolation": "synthetic-fixture (no scanner ran)",
+          "outcome": "acquired",
+          "pinned_version": "1.51.1",
+          "reason": null,
+          "version": "1.51.1"
+        },
+        "command": "syft 1.51.1 scan dir:. -o cyclonedx-json -q",
+        "format": "CycloneDX 1.7 JSON",
+        "generator": "Syft 1.51.1",
+        "inventory_id": "inv:syft-source-dir",
+        "kind": "sbom",
+        "label": "source-directory inventory (package manifests and lockfiles in the exported tree); not a deployed-image or runtime SBOM",
+        "origin": "captured",
+        "record_counts": {
+          "components": 4
+        },
+        "scan_binding": {
+          "basis": "scan run by OpenTrace over the tree exported from the pinned commit; every exported blob was re-hashed against the commit's tree before scanning",
+          "not_established": "that the scanner reported every component the repository contains"
+        },
+        "scan_scope": {
+          "basis": "whole synthetic repository tree (controlled fixture)",
+          "file_count": 3,
+          "listing_sha256": "aee7f0f8f98bd74ff1b539fa384a532abe9f23b0378d54093e5ae6a443667fa6",
+          "paths": [
+            "."
+          ],
+          "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+          "tree_sha": "0c48eef5ac5a20626e3eae035ba03e0f0d1e2374"
+        },
+        "source_file": "syft-sbom.cdx.json",
+        "source_sha256": "98b993bfabb6d9d3f7a79bce2419af84104952982a205bbbee6179650aa7818b"
+      },
+      {
+        "acquisition": {
+          "duration_ms": 0,
+          "exit_code": 0,
+          "isolation": "synthetic-fixture (no scanner ran)",
+          "outcome": "acquired",
+          "pinned_version": "12.9.0",
+          "reason": null,
+          "version": "12.9.0"
+        },
+        "command": "cdxgen 12.9.0 -r . --no-install-deps --include-crypto --evidence --spec-version 1.6",
+        "format": "CycloneDX 1.6 (CBOM)",
+        "generator": "cdxgen 12.9.0",
+        "inventory_id": "inv:cdxgen-cbom",
+        "kind": "cbom",
+        "label": "CBOM \u00b7 cdxgen: third-party generator, source-only run over the whole exported tree; coverage is the generator's own (Java keystores and certificates, JavaScript/TypeScript source algorithms, crypto-library components); an empty result is not evidence that no cryptography is used",
+        "origin": "captured",
+        "record_counts": {
+          "components": 2,
+          "crypto_assets": 1,
+          "services": 0
+        },
+        "scan_binding": {
+          "basis": "scan run by OpenTrace over the tree exported from the pinned commit; every exported blob was re-hashed against the commit's tree before scanning",
+          "not_established": "that the scanner reported every component the repository contains"
+        },
+        "scan_scope": {
+          "basis": "whole synthetic repository tree (controlled fixture)",
+          "file_count": 3,
+          "listing_sha256": "aee7f0f8f98bd74ff1b539fa384a532abe9f23b0378d54093e5ae6a443667fa6",
+          "paths": [
+            "."
+          ],
+          "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+          "tree_sha": "0c48eef5ac5a20626e3eae035ba03e0f0d1e2374"
+        },
+        "source_file": "cdxgen-cbom.cdx.json",
+        "source_sha256": "454901ff1a9ace0fcd7dcaaca6c21bd29567b623b9efdc6b43bf332da2bcb5cd"
+      },
+      {
+        "acquisition": {
+          "duration_ms": 0,
+          "exit_code": 0,
+          "isolation": "synthetic-fixture (no scanner ran)",
+          "outcome": "acquired",
+          "pinned_version": "1.10.1",
+          "reason": null,
+          "version": "1.10.1"
+        },
+        "command": "cisco-aibom 1.10.1 analyze <scan-root> -o cyclonedx --llm-provider openai --llm-model gpt-6-luna --no-galileo --no-code-snippets --validate",
+        "completeness": "complete",
+        "format": "CycloneDX 1.6 (AI-BOM)",
+        "generator": "cisco-aibom 1.10.1",
+        "inventory_id": "inv:cisco-aibom",
+        "kind": "aibom",
+        "label": "AI-BOM \u00b7 Cisco AI-BOM: third-party, language-model-assisted generator run over the whole exported tree in a separate worker; the classifier chose what to add or prune, so repository-declared and repository-text steering is possible; coverage and completeness are the generator's own; an empty result is not evidence that no AI is used",
+        "origin": "captured",
+        "record_counts": {
+          "components": 1
+        },
+        "scan_binding": {
+          "basis": "scan run by OpenTrace over the tree exported from the pinned commit; every exported blob was re-hashed against the commit's tree before scanning",
+          "not_established": "that the producer reported every AI asset the repository contains, or that its classifier completed for every candidate"
+        },
+        "scan_scope": {
+          "basis": "whole synthetic repository tree (controlled fixture)",
+          "file_count": 3,
+          "listing_sha256": "aee7f0f8f98bd74ff1b539fa384a532abe9f23b0378d54093e5ae6a443667fa6",
+          "paths": [
+            "."
+          ],
+          "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+          "tree_sha": "0c48eef5ac5a20626e3eae035ba03e0f0d1e2374"
+        },
+        "source_file": "cisco-aibom.cdx.json",
+        "source_sha256": "92dac42b685df97aa0cccd2bceb85f87285d1930511c5cc7b16e68f016e042de"
+      }
+    ],
+    "model": null,
+    "origin": "captured",
+    "repository": {
+      "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+      "revision_selection": {
+        "basis": "url_revision",
+        "method": "OpenTrace intake: server-side resolution, then fetch by full SHA and verified against the commit's tree",
+        "requested": {
+          "kind": "commit",
+          "origin": "url_tree",
+          "text": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+        },
+        "tree_sha": "0c48eef5ac5a20626e3eae035ba03e0f0d1e2374"
+      },
+      "url": "https://github.com/synthetic-controlled-fixture/model-loader"
+    },
+    "scope_id": "scope:live-synthetic-controlled-fixture-model-loader-4b6e2f0c9d8a",
+    "unavailable": [],
+    "unknown": [
+      "build",
+      "configuration",
+      "model",
+      "execution"
+    ]
+  },
+  "findings": [],
+  "graph": {
+    "edges": [],
+    "nodes": [
+      {
+        "id": "evidence:ev-live-cdxgen-cbom",
+        "limitations": [
+          "scan ran with network access denied, write access limited to scratch directories and no process execution other than the scanner itself (synthetic-fixture (no scanner ran))",
+          "the repository was read as data: nothing was built, installed or executed",
+          "scope: the whole exported tree at the pinned commit (3 files; 0 symlink/submodule entries not materialised)",
+          "cdxgen's reachability/usage analysis (atom) did not run in this boundary; the result is manifest, lockfile and source-pattern based",
+          "what the document says, not whether it is right"
+        ],
+        "method": "cyclonedx-1.6-cbom-intake",
+        "observation": {
+          "acquisition_generator": {
+            "invocation": "cdxgen 12.9.0 -r . --no-install-deps --include-crypto --evidence --spec-version 1.6",
+            "name": "cdxgen",
+            "third_party": true,
+            "version": "12.9.0"
+          },
+          "acquisition_outcome": {
+            "components": 2,
+            "cryptographic_assets": 1,
+            "cyclonedx_spec_version": "1.6",
+            "exit_code": 0,
+            "meaning": "synthetic controlled fixture document; no scanner ran",
+            "services": 0,
+            "status": "completed"
+          },
+          "acquisition_scope": {
+            "file_count": 3,
+            "included_paths": [
+              "."
+            ],
+            "listing_sha256": "aee7f0f8f98bd74ff1b539fa384a532abe9f23b0378d54093e5ae6a443667fa6",
+            "method": "tree exported from the pinned commit"
+          },
+          "assets": [
+            {
+              "algorithm": "md5",
+              "asset_type": "algorithm",
+              "bom_ref": "crypto/algorithm/md5@1.2.840.113549.2.5",
+              "name": "MD5",
+              "occurrences": [
+                {
+                  "context": null,
+                  "file": "app/model_loader.py",
+                  "line": 18,
+                  "offset": null
+                }
+              ],
+              "oid": "1.2.840.113549.2.5",
+              "primitive": "hash",
+              "raw_pointer": "/components/0"
+            }
+          ],
+          "counts": {
+            "assets": 1,
+            "by_type": {
+              "cryptographic-asset": 1,
+              "library": 1
+            },
+            "components_total": 2,
+            "library_mentions": 1,
+            "services": 0
+          },
+          "coverage": {
+            "compositions": [
+              {
+                "aggregate": "incomplete",
+                "assemblies": []
+              }
+            ],
+            "stated": true
+          },
+          "document": {
+            "document_version": 1,
+            "format": "CycloneDX",
+            "raw_sha256": "454901ff1a9ace0fcd7dcaaca6c21bd29567b623b9efdc6b43bf332da2bcb5cd",
+            "serial_number": "urn:uuid:00000000-0000-4000-8000-00000000c001",
+            "spec_version": "1.6",
+            "timestamp": "2026-12-01T00:00:00Z"
+          },
+          "extractor_notes": {},
+          "kind": "cbom_document",
+          "library_mentions": [
+            {
+              "name": "cryptography",
+              "purl": "pkg:pypi/cryptography@42.0.5",
+              "raw_pointer": "/components/1"
+            }
+          ],
+          "limitations": [
+            "the document itself states that its coverage is incomplete or unknown"
+          ],
+          "producer": [
+            {
+              "name": "cdxgen",
+              "vendor": null,
+              "version": "12.9.0"
+            }
+          ],
+          "services": {
+            "count": 0,
+            "names": [],
+            "note": null
+          },
+          "status": "ok",
+          "subject": {
+            "bom_ref": null,
+            "declared_revision": {
+              "basis": "metadata.component.version is a 40-hex string",
+              "value": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+            },
+            "name": "model-loader",
+            "type": "application",
+            "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+          }
+        },
+        "origin": "captured",
+        "scope": {
+          "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+        },
+        "scope_id": "scope:live-synthetic-controlled-fixture-model-loader-4b6e2f0c9d8a",
+        "source_locator": "cdxgen-cbom.cdx.json",
+        "tool": "opentrace_core/bombridge/adapters.py",
+        "type": "evidence",
+        "underlying_source": "tool-output:cbom-454901ff1a9a"
+      }
+    ]
+  },
+  "input_checks": [
+    {
+      "detail": "cisco-aibom 1.10.1 produced a valid CycloneDX 1.6 document (1 components).",
+      "evidence": [],
+      "input": "live-aibom",
+      "status": "present_inspected"
+    },
+    {
+      "detail": "cdxgen 12.9.0 produced a valid CycloneDX 1.6 document (1 crypto_assets).",
+      "evidence": [],
+      "input": "live-cbom",
+      "status": "present_inspected"
+    },
+    {
+      "detail": "Syft 1.51.1 produced a valid CycloneDX 1.7 document (4 components).",
+      "evidence": [],
+      "input": "live-sbom",
+      "status": "present_inspected"
+    },
+    {
+      "detail": "Commit 4b6e2f0c9d8a fetched by full SHA; its tree 0c48eef5ac5a was read blob by blob and every blob re-hashed to the object id in the tree.",
+      "evidence": [],
+      "input": "live-source-revision",
+      "status": "present_inspected"
+    }
+  ],
+  "inventory_links": [
+    {
+      "between": [
+        "inv:syft-source-dir",
+        "inv:cisco-aibom"
+      ],
+      "connects_records": false,
+      "evidence": [],
+      "id": "scope:sbom-aibom",
+      "kind": "shared_scan_paths",
+      "reason": "both captures read these paths at the same pinned revision: .. This relates two scan scopes; it does not connect any record of one BOM to a record of the other.",
+      "status": "established",
+      "title": "SBOM \u00b7 Syft \u2194 AI-BOM \u00b7 cisco-aibom"
+    },
+    {
+      "between": [
+        "inv:syft-source-dir",
+        "inv:cdxgen-cbom"
+      ],
+      "connects_records": false,
+      "evidence": [],
+      "id": "scope:sbom-cbom",
+      "kind": "shared_scan_paths",
+      "reason": "both captures read these paths at the same pinned revision: .. This relates two scan scopes; it does not connect any record of one BOM to a record of the other.",
+      "status": "established",
+      "title": "SBOM \u00b7 Syft \u2194 CBOM \u00b7 cdxgen"
+    },
+    {
+      "between": [
+        "inv:syft-source-dir",
+        "inv:cdxgen-cbom"
+      ],
+      "connects_records": false,
+      "evidence": [
+        "ev-live-cdxgen-cbom"
+      ],
+      "id": "records:sbom-cbom",
+      "kind": "record_identifier_or_path",
+      "reason": "the CBOM contains 2 component(s) and 1 cryptographic asset(s) (0 service record(s) are endpoint listings), so there is no CBOM record that carries an identifier to compare with the SBOM's components",
+      "status": "unresolved",
+      "title": "SBOM \u00b7 Syft \u2194 CBOM \u00b7 cdxgen"
+    },
+    {
+      "between": [
+        "inv:cdxgen-cbom",
+        "inv:cisco-aibom"
+      ],
+      "connects_records": false,
+      "evidence": [],
+      "id": "scope:cbom-aibom",
+      "kind": "shared_scan_paths",
+      "reason": "both captures read these paths at the same pinned revision: .. This relates two scan scopes; it does not connect any record of one BOM to a record of the other.",
+      "status": "established",
+      "title": "CBOM \u00b7 cdxgen \u2194 AI-BOM \u00b7 cisco-aibom"
+    }
+  ],
+  "notice": "LIVE SCAN. Inventories were generated by Syft and cdxgen from one pinned public commit; there are no curated declarations. There are no assessed inventory checks in this analysis. Advisory matching is a separate lookup of the lockfile inventory against OSV, joined to the SBOM; it is not a BOMBridge check. The AI-BOM was generated by Cisco AI-BOM, a language-model-assisted producer; it is recorded as that generator's own inventory and is not a BOMBridge check.",
+  "rules": [
+    {
+      "artifact_classes": {
+        "build_output": {
+          "meaning": "digest of a file inside the identified build's output; source revision alone does not identify generated bytes",
+          "required_scope": [
+            "build"
+          ]
+        },
+        "committed_file": {
+          "meaning": "digest of the file at the stated repository path and revision",
+          "required_scope": [
+            "revision"
+          ]
+        },
+        "external_acquisition": {
+          "meaning": "digest of bytes retrieved from the stated acquisition locator; not bound to any source revision",
+          "required_scope": []
+        }
+      },
+      "rule_id": "model_identity.digest/2"
+    },
+    {
+      "match_granularity": {
+        "identity": "PEP 503 normalized package name within the pypi ecosystem",
+        "not_established": [
+          "version",
+          "platform or marker applicability",
+          "build",
+          "artifact equality",
+          "inventory completeness",
+          "that other components of the inventory describe this revision",
+          "application use",
+          "installation in a deployed image",
+          "runtime loading"
+        ]
+      },
+      "meaning": "Whether this parsed inventory contains a component with the declared package name, where the inventory's recorded digest of the requirements file matches that file at the stated revision. The digest binds that one file to the revision; it does not show that other components of the inventory describe the revision. Not a statement about completeness, use, installation or runtime.",
+      "required_scope": [
+        "revision"
+      ],
+      "rule_id": "inventory_coverage.requirement_represented/1"
+    },
+    {
+      "meaning": "A CBOM document bound to the stated revision by an acquisition manifest records an operation with the same algorithm at a call site inside the file and line range that a source observation shows. Declaration-level agreement only: not execution, data flow, integrity verification, vulnerability, protection of any model, or independent verification.",
+      "not_established": [
+        "that the code runs",
+        "what data is hashed",
+        "integrity verification of any artifact",
+        "that the algorithm is a vulnerability here",
+        "protection of the model by any TLS or other crypto component",
+        "independent verification"
+      ],
+      "required_scope": [
+        "revision"
+      ],
+      "rule_id": "crypto_attribution.operation_declared_in_cbom/2"
+    },
+    {
+      "meaning": "An AI-BOM document whose recorded acquisition binding (not merely its declared revision) equals the stated revision lists a model with the same acquisition locator that the source reference states. Declaration-level agreement only: not artifact identity, digest verification, independent verification, or evidence that the model is loaded.",
+      "required_scope": [
+        "revision"
+      ],
+      "rule_id": "model_identity.declared_in_aibom/1"
+    }
+  ],
+  "schema": "bombridge.result/2",
+  "summary": {
+    "illustrative": {},
+    "note": "Origin labels are provenance, not ground truth. No precision, recall or accuracy is computed.",
+    "real": {}
+  }
+}

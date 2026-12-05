@@ -337,7 +337,35 @@ def _validate_result_discovery(result, bundle, findings):
     return errors
 
 
-def validate_result(result, *, context, bundle, artifacts=(), read_artifact=lambda _id: b""):
+CONNECTION_LIMITS = {"associations": 500, "edges": 4000, "context_nodes": 1200, "unresolved": 400, "scope_links": 200}
+
+
+def _validate_result_connections(result, bundle, requested):
+    """Multi-BOM Stage 1/2: the connection layer is present exactly when requested, is bound to this bundle's capture, and every endpoint,
+    evidence id, inventory and edge resolves (associations.validate). Bounded sizes; no connection may change a finding."""
+    from opentrace_core.bombridge import associations
+    conn = result.get("connections")
+    if conn is None:
+        return [_error("invalid_result", "connections", "connections_missing")] if requested else []
+    if not requested:
+        return [_error("invalid_result", "connections", "connections_not_requested")]
+    if not isinstance(conn, dict) or conn.get("schema") != associations.SCHEMA:
+        return [_error("unsupported_schema", "connections.schema", "unsupported_connections_schema")]
+    errors = []
+    for key, limit in CONNECTION_LIMITS.items():
+        if not isinstance(conn.get(key, []), list) or len(conn.get(key, [])) > limit:
+            errors.append(_error("size_limit", "connections." + key, "connections_over_limit"))
+    if errors:
+        return errors
+    try:
+        problems = associations.validate(conn, bundle)
+    except (KeyError, TypeError, AttributeError, ValueError):
+        return [_error("invalid_result", "connections", "connections_malformed")]
+    return [_error("dangling_reference" if ("resolve" in p or "unknown" in p or "dangling" in p or "not in the bundle" in p) else "invalid_result",
+                   "connections", "connections_invalid:" + p[:160]) for p in problems[:20]]
+
+
+def validate_result(result, *, context, bundle, artifacts=(), read_artifact=lambda _id: b"", connections=False):
     errors = check_context(context)
     bundle_errors = prevalidate_bundle(bundle, context)
     errors.extend(bundle_errors)
@@ -448,6 +476,7 @@ def validate_result(result, *, context, bundle, artifacts=(), read_artifact=lamb
         if not isinstance(link_evidence,list) or any(not isinstance(e,str) or e not in evidence_ids for e in link_evidence):
             errors.append(_error("dangling_reference", "inventory_links[{}].evidence".format(i), "unknown_evidence"))
     errors.extend(_validate_result_discovery(result, bundle, findings))
+    errors.extend(_validate_result_connections(result, bundle, connections))
     for edge in graph["edges"]:
         if isinstance(edge,dict) and edge.get("type") not in {"subject","object","assesses","excluded_from","observes","candidate_match","declared_as","identity_match","dependency","relationship"}:
             # Donor relationship labels are data; only reference resolution is enforced here.

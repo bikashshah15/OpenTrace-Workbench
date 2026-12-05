@@ -1,0 +1,48 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "model/detector.onnx",
+      "evidence": {
+        "occurrences": [
+          {
+            "line": 7,
+            "location": "app/model_loader.py"
+          }
+        ]
+      },
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://models.example.org/detector/v1/detector.onnx"
+        }
+      ],
+      "name": "detector.onnx",
+      "type": "machine-learning-model"
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "name": "model-loader",
+      "type": "application",
+      "version": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+    },
+    "timestamp": "2026-12-01T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "name": "cisco-aibom",
+          "version": "1.10.1"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-00000000b001",
+  "specVersion": "1.6",
+  "version": 1
+}

@@ -1,0 +1,22 @@
+{
+ "queried_at": "2026-12-03T00:00:00Z",
+ "records": {},
+ "report": {
+  "families": {},
+  "not_established": "Reachability and exploitability are not established. An advisory match says the reported package version falls in a range the advisory database lists as affected; it does not say the vulnerable code is used or can be triggered.",
+  "rows": [],
+  "summary": {
+   "advisory_groups": 0,
+   "counts": {},
+   "inventory": "complete",
+   "join": {},
+   "joined": {},
+   "lockfile_only": {},
+   "lookup": "complete",
+   "lookup_reason": null,
+   "rows": 0,
+   "states": {}
+  }
+ },
+ "schema": "opentrace.demo_replay.advisory_report/1"
+}

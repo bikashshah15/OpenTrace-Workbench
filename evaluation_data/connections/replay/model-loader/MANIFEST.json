@@ -1,0 +1,64 @@
+{
+ "analysis_digest": "sha256:12b22a886f72d070f831f2d965f16e48ee6f0e57952f0c06a7c0ab7ce4bab97b",
+ "capture": {
+  "note": "SYNTHETIC CONTROLLED FIXTURE (multi-BOM connection layer): an invented repository and invented BOMs; not a real project, scan or advisory result."
+ },
+ "evidence_map": {
+  "cross-bom connections (synthetic positive case)": "bombridge connection layer recomputed at replay from these files"
+ },
+ "files": {
+  "advisory-lookup.json": {
+   "origin": "synthetic controlled fixture",
+   "sha256": "0acd09934d1b6987770e5ba47bc44b2ac977dddb09590f07a47dea10c770cc72",
+   "size": 629
+  },
+  "advisory-report.json": {
+   "origin": "synthetic controlled fixture",
+   "sha256": "095d1225494d4525d9f7dad83b57dbc5bdf5a819f7cc66e03abc62193a511afe",
+   "size": 639
+  },
+  "bombridge-result.json": {
+   "origin": "synthetic controlled fixture",
+   "sha256": "a615f7653f3ce0de2faca3da62cf5f3dca1410cb3a4d2bbaa01becda9486c0f6",
+   "size": 17902
+  },
+  "cdxgen-cbom.cdx.json": {
+   "origin": "synthetic controlled fixture",
+   "sha256": "454901ff1a9ace0fcd7dcaaca6c21bd29567b623b9efdc6b43bf332da2bcb5cd",
+   "size": 1196
+  },
+  "cisco-aibom.cdx.json": {
+   "origin": "synthetic controlled fixture",
+   "sha256": "92dac42b685df97aa0cccd2bceb85f87285d1930511c5cc7b16e68f016e042de",
+   "size": 1015
+  },
+  "scan-record.json": {
+   "origin": "synthetic controlled fixture",
+   "sha256": "2157a4d3f50450ed8a6f991417871f5af84f70a0d6883ee3e9ae330ede59a0c5",
+   "size": 8930
+  },
+  "source-declarations.json": {
+   "origin": "synthetic controlled fixture",
+   "sha256": "f60fd1c44f44146744fb22f6b70806fcf003d785658eb77b96ec868bd41f1513",
+   "size": 9080
+  },
+  "source-inputs.json": {
+   "origin": "synthetic controlled fixture",
+   "sha256": "cc9269f86a587b2585a46335bd58cdb9c95c1bd64059525090ee3af903edbf5c",
+   "size": 756
+  },
+  "syft-sbom.cdx.json": {
+   "origin": "synthetic controlled fixture",
+   "sha256": "98b993bfabb6d9d3f7a79bce2419af84104952982a205bbbee6179650aa7818b",
+   "size": 2064
+  }
+ },
+ "job_id": "job:000000000000000000c0ffee",
+ "limits": {
+  "advisory_report": "no advisory lookup ran (empty synthetic report)",
+  "source_inputs": "synthetic tree; full listing"
+ },
+ "repository": "https://github.com/synthetic-controlled-fixture/model-loader",
+ "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+ "schema": "opentrace.demo_replay.manifest/1"
+}

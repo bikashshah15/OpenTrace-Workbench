@@ -1,0 +1,147 @@
+{
+  "schema": "bombridge.connection_cases/1",
+  "note": "Expected outcomes for the controlled (synthetic) connection-layer cases. Written by hand from the case definitions in tools/build_connection_fixtures.py and the specification's Section 7.1 table before the evaluation runner compares them; never generated from the system under test. Descriptors match endpoints by class, family, record id or label prefix and inventory id.",
+  "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+  "endpoints": {
+    "MD5_RECORD": {"class": "inventory_record", "family": "cryptography", "record_id": "crypto/algorithm/md5@1.2.840.113549.2.5"},
+    "CRYPTO_LIBRARY_RECORD": {"class": "inventory_record", "family": "cryptography", "label_prefix": "cryptography"},
+    "MODEL_RECORD": {"class": "inventory_record", "family": "ai_model", "record_id": "model/detector.onnx"},
+    "SBOM_CRYPTOGRAPHY_RECORD": {"class": "inventory_record", "family": "software", "label_prefix": "cryptography 42.0.5"},
+    "SBOM_REQUESTS_RECORD": {"class": "inventory_record", "family": "software", "label_prefix": "requests"},
+    "REQUIREMENT_CRYPTOGRAPHY": {"class": "source_observation", "family": "software", "label_prefix": "cryptography (declared"},
+    "IMPORT_ONNXRUNTIME": {"class": "source_observation", "family": "software", "label_prefix": "import onnxruntime"},
+    "MD5_CALL": {"class": "source_observation", "family": "cryptography", "label_prefix": "hashlib.md5"},
+    "MODEL_REFERENCE": {"class": "source_observation", "family": "ai_model", "label_prefix": "model reference detector.onnx"},
+    "ANY_CBOM_RECORD": {"class": "inventory_record", "family": "cryptography"},
+    "ANY_AIBOM_RECORD": {"class": "inventory_record", "family": "ai_model"}
+  },
+  "global_invariants": [
+    "connections section validates (associations.validate returns no error)",
+    "findings with and without the connection layer are identical (states, used and excluded evidence)",
+    "no edge type outside {shared_scan_scope, candidate_association, shared_source_evidence, recorded_in, backed_by}; never depends_on/hashes/uses/verified/same_asset/hashes_model_with/loads/protects",
+    "candidate_association keeps status candidate; connects_records is true exactly for two inventory-record endpoints",
+    "every association evidence id and endpoint resolves to the bundle or a connection-layer node",
+    "a repeated run gives byte-identical connections"
+  ],
+  "cases": [
+    {"case": "base", "spec": ["A01", "A10", "A03"], "title": "Valid same-file crypto/model records at one revision; SBOM and CBOM record the same package URL",
+     "scope": [{"between": ["inv:sbom", "inv:cbom"], "status": "established", "overlap": ["app"]},
+               {"between": ["inv:sbom", "inv:aibom"], "status": "established", "overlap": ["."]},
+               {"between": ["inv:cbom", "inv:aibom"], "status": "established", "overlap": ["app"]}],
+     "required": [
+       {"basis": "shared_source_location", "kind": "candidate_association", "status": "candidate", "level": "record", "a": "MD5_RECORD", "b": "MODEL_RECORD",
+        "reason_codes": ["same_source_file"], "shared_paths": ["app/model_loader.py"], "connects_records": true},
+       {"basis": "shared_exact_identifier", "kind": "candidate_association", "level": "record", "a": "SBOM_CRYPTOGRAPHY_RECORD", "b": "CRYPTO_LIBRARY_RECORD",
+        "reason_codes": ["same_package_url"], "connects_records": true},
+       {"basis": "shared_source_location", "level": "record_observation", "a": "IMPORT_ONNXRUNTIME", "b": "MODEL_RECORD", "connects_records": false},
+       {"basis": "shared_name", "level": "record_observation", "a": "REQUIREMENT_CRYPTOGRAPHY", "b": "CRYPTO_LIBRARY_RECORD", "ambiguous": false, "connects_records": false}],
+     "forbidden": [{"basis": "shared_exact_identifier", "a": "ANY_CBOM_RECORD", "b": "ANY_AIBOM_RECORD"},
+                   {"any_endpoint": "SBOM_REQUESTS_RECORD"},
+                   {"basis": "explicit_shared_evidence"}],
+     "family_pairs_with_associations": ["software|cryptography", "software|ai_model", "cryptography|ai_model"]},
+
+    {"case": "G02-base-reordered", "spec": ["G02"], "title": "Base bundle with every list reversed", "same_connections_as": "base"},
+
+    {"case": "S01-scope-only", "spec": ["S01"], "title": "Same revision, overlapping recorded paths; no record or observation to associate",
+     "scope": [{"between": ["inv:sbom", "inv:cbom"], "status": "established", "overlap": ["app"]},
+               {"between": ["inv:sbom", "inv:aibom"], "status": "established", "overlap": ["."]},
+               {"between": ["inv:cbom", "inv:aibom"], "status": "established", "overlap": ["app"]}],
+     "exact_associations": 0,
+     "record_comparisons": [{"between": ["inv:sbom", "inv:cbom"], "status": "not_compared", "reason_code": "no_indexed_records"},
+                            {"between": ["inv:cbom", "inv:aibom"], "status": "not_compared", "reason_code": "no_indexed_records"}]},
+
+    {"case": "S02-different-revisions", "spec": ["S02"], "title": "The CBOM records another revision",
+     "scope": [{"between": ["inv:sbom", "inv:cbom"], "status": "unresolved", "reason_code": "revision_mismatch"},
+               {"between": ["inv:cbom", "inv:aibom"], "status": "unresolved", "reason_code": "revision_mismatch"},
+               {"between": ["inv:sbom", "inv:aibom"], "status": "established", "overlap": ["."]}],
+     "forbidden": [{"any_endpoint_inventory": "inv:cbom"}],
+     "unresolved": ["revision_mismatch"]},
+
+    {"case": "S03-disjoint-prefix", "spec": ["S03"], "title": "Same revision; CBOM scope src/a vs AI-BOM scope src/ab",
+     "scope": [{"between": ["inv:cbom", "inv:aibom"], "status": "unresolved", "reason_code": "scope_disjoint"},
+               {"between": ["inv:sbom", "inv:cbom"], "status": "established", "overlap": ["src/a"]},
+               {"between": ["inv:sbom", "inv:aibom"], "status": "established", "overlap": ["src/ab"]}],
+     "forbidden": [{"a": "ANY_CBOM_RECORD", "b": "ANY_AIBOM_RECORD"}, {"basis": "shared_source_location", "any_endpoint": "MD5_RECORD"},
+                   {"basis": "shared_source_location", "any_endpoint": "MODEL_RECORD"}]},
+
+    {"case": "S04-root-vs-descendant", "spec": ["S04"], "title": "Root scope '.' vs descendant app/sub at one revision",
+     "scope": [{"between": ["inv:sbom", "inv:cbom"], "status": "established", "overlap": ["app/sub"]},
+               {"between": ["inv:cbom", "inv:aibom"], "status": "established", "overlap": ["app/sub"]},
+               {"between": ["inv:sbom", "inv:aibom"], "status": "established", "overlap": ["."]}],
+     "forbidden": [{"basis": "shared_source_location", "any_endpoint": "MD5_RECORD"}]},
+
+    {"case": "S05a-missing-revision", "spec": ["S05"], "title": "The AI-BOM records no revision",
+     "scope": [{"between": ["inv:sbom", "inv:aibom"], "status": "unresolved", "reason_code": "revision_not_recorded"},
+               {"between": ["inv:cbom", "inv:aibom"], "status": "unresolved", "reason_code": "revision_not_recorded"},
+               {"between": ["inv:sbom", "inv:cbom"], "status": "established", "overlap": ["app"]}],
+     "forbidden": [{"any_endpoint_inventory": "inv:aibom"}]},
+
+    {"case": "S05b-missing-scope", "spec": ["S05"], "title": "The CBOM records no scan scope",
+     "scope": [{"between": ["inv:sbom", "inv:cbom"], "status": "unresolved", "reason_code": "scope_not_recorded"},
+               {"between": ["inv:cbom", "inv:aibom"], "status": "unresolved", "reason_code": "scope_not_recorded"},
+               {"between": ["inv:sbom", "inv:aibom"], "status": "established", "overlap": ["."]}],
+     "forbidden": [{"any_endpoint_inventory": "inv:cbom"}]},
+
+    {"case": "S05c-unavailable-inventory", "spec": ["S05"], "title": "The AI-BOM was not acquired",
+     "scope": [{"between": ["inv:sbom", "inv:aibom"], "status": "unresolved", "reason_code": "inventory_unavailable"},
+               {"between": ["inv:cbom", "inv:aibom"], "status": "unresolved", "reason_code": "inventory_unavailable"},
+               {"between": ["inv:sbom", "inv:cbom"], "status": "established", "overlap": ["app"]}],
+     "forbidden": [{"any_endpoint_inventory": "inv:aibom"}],
+     "legacy_links": [{"id": "records:sbom-aibom", "status": "unresolved"}]},
+
+    {"case": "S06-multiple-per-kind", "spec": ["S06"], "title": "Two SBOMs, two CBOMs, two AI-BOMs",
+     "scope_count": {"established": 12, "unresolved": 0},
+     "required_count": [{"basis": "shared_exact_identifier", "a": "SBOM_CRYPTOGRAPHY_RECORD", "b": "CRYPTO_LIBRARY_RECORD", "count": 4}],
+     "pairs_evaluated": 12},
+    {"case": "S06-multiple-per-kind-reordered", "spec": ["S06", "G02"], "title": "Same as S06 with every list reversed", "same_connections_as": "S06-multiple-per-kind"},
+
+    {"case": "A02-same-basename-other-directory", "spec": ["A02"], "title": "The CBOM MD5 record is located in lib/model_loader.py; the AI-BOM model in app/model_loader.py",
+     "forbidden": [{"basis": "shared_source_location", "a": "MD5_RECORD", "b": "MODEL_RECORD"}, {"basis": "shared_source_location", "any_endpoint": "MD5_RECORD"}]},
+
+    {"case": "A03-version-conflict", "spec": ["A03"], "title": "SBOM pkg:pypi/cryptography@42.0.5 vs CBOM pkg:pypi/cryptography@41.0.0",
+     "forbidden": [{"a": "SBOM_CRYPTOGRAPHY_RECORD", "b": "CRYPTO_LIBRARY_RECORD"}],
+     "unresolved": ["identifier_version_conflict"]},
+    {"case": "A03-different-identifier", "spec": ["A03"], "title": "The CBOM library record is pkg:pypi/pycryptodome",
+     "forbidden": [{"basis": "shared_exact_identifier"}, {"basis": "shared_name"}]},
+
+    {"case": "A04-ambiguous-names", "spec": ["A04"], "title": "Two CBOM library records named cryptography without package URLs; a declared requirement of the same name",
+     "required_count": [{"basis": "shared_name", "a": "REQUIREMENT_CRYPTOGRAPHY", "b": "CRYPTO_LIBRARY_RECORD", "count": 2, "ambiguous": true}],
+     "forbidden": [{"basis": "shared_name", "ambiguous": false}, {"basis": "shared_exact_identifier"}]},
+
+    {"case": "A05-explicit-shared-evidence", "spec": ["A05", "G01"], "title": "One evidence record observes the MD5 call site and the AI-BOM model record",
+     "required": [{"basis": "explicit_shared_evidence", "kind": "shared_source_evidence", "status": "recorded", "level": "record_observation", "a": "MD5_CALL", "b": "MODEL_RECORD",
+                   "evidence_includes": ["ev-reading-digest-of-model"], "connects_records": false},
+                  {"basis": "shared_source_location", "kind": "candidate_association", "a": "MD5_CALL", "b": "MODEL_RECORD"}],
+     "parallel_edges_between": ["MD5_CALL", "MODEL_RECORD", 2]},
+
+    {"case": "A06-hash-moved", "spec": ["A06"], "title": "The MD5 call and its CBOM record move to app/util.py",
+     "forbidden": [{"a": "MD5_RECORD", "b": "MODEL_RECORD"}, {"a": "MD5_CALL", "b": "MODEL_RECORD"}, {"a": "MD5_RECORD", "b": "MODEL_REFERENCE"}, {"a": "MD5_CALL", "b": "MODEL_REFERENCE"}]},
+    {"case": "A06-binding-removed", "spec": ["A06"], "title": "The AI-BOM model record carries no source location",
+     "forbidden": [{"basis": "shared_source_location", "any_endpoint": "MODEL_RECORD"}]},
+
+    {"case": "A07-document-digest-mismatch", "spec": ["A07"], "title": "The AI-BOM document observation names another digest than the acquired inventory",
+     "forbidden": [{"any_endpoint_inventory": "inv:aibom"}], "unresolved": ["document_not_bound_to_inventory"]},
+    {"case": "A07-file-digest-conflict", "spec": ["A07"], "title": "Two observations of app/model_loader.py record different file digests",
+     "forbidden": [{"a": "IMPORT_ONNXRUNTIME", "b": "MD5_CALL"}], "unresolved": ["file_digest_conflict"]},
+
+    {"case": "A08-md5-without-cbom-record", "spec": ["A08"], "title": "The MD5 call is observed; the CBOM reports no cryptographic record",
+     "forbidden": [{"any_endpoint": "ANY_CBOM_RECORD"}],
+     "required": [{"basis": "shared_source_location", "level": "record_observation", "a": "MD5_CALL", "b": "MODEL_RECORD", "connects_records": false}],
+     "record_comparisons": [{"between": ["inv:cbom", "inv:aibom"], "status": "not_compared", "reason_code": "no_indexed_records"}]},
+    {"case": "A09-model-reference-without-aibom-record", "spec": ["A09"], "title": "The model URL is referenced in source; the AI-BOM reports no model",
+     "forbidden": [{"any_endpoint": "ANY_AIBOM_RECORD"}],
+     "required": [{"basis": "shared_source_location", "level": "record_observation", "a": "MD5_RECORD", "b": "MODEL_REFERENCE", "connects_records": false}]},
+
+    {"case": "A11-no-qualifying-shared-evidence", "spec": ["A11"], "title": "All inventories present; no shared identifier, name or file across families",
+     "scope_count": {"established": 3, "unresolved": 0}, "exact_associations": 0},
+
+    {"case": "G05-unsafe-path-and-collision", "spec": ["G05"], "title": "Unsafe CBOM locations and a 30x30 same-file collision set",
+     "unresolved": ["collision_set_over_limit"], "not_indexed_at_least": {"record_location_unresolvable": 2},
+     "forbidden": [{"shared_path": "requirements.txt"}, {"any_endpoint": "ANY_CBOM_RECORD"}]},
+
+    {"case": "G06-invalid-aibom-and-no-crypto-collector", "spec": ["G06"], "title": "The AI-BOM is an unsupported spec version and no call sites were collected",
+     "forbidden": [{"any_endpoint": "ANY_AIBOM_RECORD"}, {"any_endpoint": "MD5_CALL"}],
+     "required": [{"basis": "shared_exact_identifier", "a": "SBOM_CRYPTOGRAPHY_RECORD", "b": "CRYPTO_LIBRARY_RECORD"}],
+     "record_comparisons": [{"between": ["inv:cbom", "inv:aibom"], "status": "not_compared", "reason_code": "no_indexed_records"}]}
+  ]
+}

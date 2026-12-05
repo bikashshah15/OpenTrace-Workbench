@@ -12,6 +12,15 @@ OpenTrace has a browser **Workbench** backed by a local service, plus two small 
 
 A recorded replay (`src/core/opentrace_core/app/replay.py`) rebuilds the same views from saved inputs without running steps 1–3. The bundled replay is the Frigate capture described in the [evaluation](EVALUATION.md).
 
+## Cross-BOM connection layer
+
+After the unchanged rules, the discovery assessment computes `bombridge.connections/1` in the same isolated worker
+(`pipeline.run_doc(bundle, connections=True)` → `associations.derive`): shared scan scope per heterogeneous inventory pair, candidate
+associations and shared source evidence between records/observations of different BOM families, and unresolved attempts. The adapter
+validates it with the result and seals it into the validation digest; `GET /api/workbench/v1/bom-connections`
+(`opentrace.workbench.bom_connections/1`) projects it; the Workbench shows it under BOM connections → Cross-BOM connections. See
+[CROSS_BOM_CONNECTIONS.md](CROSS_BOM_CONNECTIONS.md).
+
 ## NLIP agents
 
 | Location | Responsibility |

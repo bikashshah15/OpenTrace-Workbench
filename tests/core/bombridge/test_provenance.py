@@ -84,8 +84,14 @@ TEST_DONOR_HASHES = {
 
 # Imported files OpenTrace has edited since the import. Each must be listed in the manifest's local_changes with its own hash (I5C).
 LOCAL_CHANGES = {"src/core/opentrace_core/bombridge/rules.py", "src/core/opentrace_core/bombridge/pipeline.py",
-                 "src/core/opentrace_core/bombridge/adapters.py", "src/core/opentrace_core/bombridge/rules_inventory.py"}  # I8 adds adapters and rules_inventory; pipeline gains an I8 change
-CHANGE_TASKS = {"rules.py": "I5C, UIP-12", "pipeline.py": "I5C, I8, UIP-12", "adapters.py": "I8", "rules_inventory.py": "I8"}
+                 "src/core/opentrace_core/bombridge/adapters.py", "src/core/opentrace_core/bombridge/rules_inventory.py",  # I8 adds adapters and rules_inventory; pipeline gains an I8 change
+                 # MB-1 (multi-BOM Stage 1): the overlay's graph/links/contract/mapping edits, ported; donor hashes stay pinned above
+                 "src/core/opentrace_core/bombridge/graph.py", "src/core/opentrace_core/bombridge/links.py",
+                 "src/core/opentrace_core/bombridge/contract.py", "src/core/opentrace_core/bombridge/rules_mapping.py"}
+CHANGE_TASKS = {"rules.py": "I5C, UIP-12", "pipeline.py": "I5C, I8, UIP-12, MB-2", "adapters.py": "I8", "rules_inventory.py": "I8",
+                "graph.py": "MB-1", "links.py": "MB-1", "contract.py": "MB-1", "rules_mapping.py": "MB-1"}
+# MB-1: these four are byte-identical to the gap-discovery overlay file (the overlay digest is recorded and checked); links.py also carries MB-1 changes
+OVERLAY_IDENTICAL = {"graph.py", "contract.py", "rules_mapping.py"}
 
 
 class Provenance(unittest.TestCase):
@@ -158,3 +164,17 @@ class Provenance(unittest.TestCase):
                          entries["src/core/opentrace_core/bombridge/rules_inventory.py"]["sha256"])  # byte-identical to the overlay file
         for f in manifest["opentrace_authored_files"]:
             self.assertTrue((ROOT / f["path"]).is_file())
+        for change in manifest["local_changes"]:
+            if pathlib.Path(change["path"]).name in OVERLAY_IDENTICAL:
+                self.assertEqual(change["overlay_sha256"], change["sha256"], change["path"])
+
+    def test_connection_layer_is_the_standalone_module_byte_for_byte(self):
+        """MB-2: associations.py is copied unchanged from the updated standalone core; its recorded hashes match the file."""
+        manifest = json.loads(PROVENANCE.read_text())
+        layer = manifest["connection_layer"]
+        self.assertEqual(layer["standalone_base"], manifest["donor"]["commit"])
+        self.assertEqual([f["path"] for f in layer["files"]], ["src/core/opentrace_core/bombridge/associations.py"])
+        for f in layer["files"]:
+            actual = hashlib.sha256((ROOT / f["path"]).read_bytes()).hexdigest()
+            self.assertEqual((actual, actual, f["adaptation"]), (f["sha256"], f["standalone_sha256"], "none"))
+        self.assertEqual(manifest["donor_overlay"]["ported_later"]["items"], ["graph.py edit", "links.py edit", "contract.py edit", "rules_mapping.py edit"])

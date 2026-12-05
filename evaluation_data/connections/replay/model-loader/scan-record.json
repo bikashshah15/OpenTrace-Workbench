@@ -1,0 +1,296 @@
+{
+ "advisory_state": "complete",
+ "analysis_digest": "sha256:12b22a886f72d070f831f2d965f16e48ee6f0e57952f0c06a7c0ab7ce4bab97b",
+ "checks": "none_assessed",
+ "identity": {
+  "analysis_digest": "sha256:12b22a886f72d070f831f2d965f16e48ee6f0e57952f0c06a7c0ab7ce4bab97b",
+  "basis": "url_revision",
+  "commit": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+  "configuration": "scan-profile:opentrace.scan.default/1;target-environment:not-recorded",
+  "mode": "live",
+  "name": "model-loader",
+  "owner": "synthetic-controlled-fixture",
+  "repository": "https://github.com/synthetic-controlled-fixture/model-loader",
+  "requested": {
+   "kind": "commit",
+   "origin": "url_tree",
+   "text": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c"
+  }
+ },
+ "inventory_detail": {
+  "manifests": [
+   {
+    "kind": "requirements_txt",
+    "path": "requirements.txt",
+    "state": "selected"
+   }
+  ],
+  "notes": [
+   "SYNTHETIC CONTROLLED FIXTURE (multi-BOM connection layer): an invented repository and invented BOMs; not a real project, scan or advisory result."
+  ],
+  "occurrences": 0,
+  "parser": "i3/1",
+  "policy_digest": "sha256:b96edb1f28770d6c1459d1497abcd1bcd85a8a79f204cf0096d1c7db6eae64f9",
+  "reason": null,
+  "rows": [],
+  "status": "complete",
+  "summary": {}
+ },
+ "isolation": "SYNTHETIC CONTROLLED FIXTURE (multi-BOM connection layer): an invented repository and invented BOMs; not a real project, scan or advisory result.",
+ "job_id": "job:000000000000000000c0ffee",
+ "runs": [
+  {
+   "command": "syft 1.51.1 scan dir:. -o cyclonedx-json -q",
+   "duration_ms": 0,
+   "exit_code": 0,
+   "isolation": "synthetic-fixture (no scanner ran)",
+   "kind": "sbom",
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "meaning": "synthetic controlled fixture document; no scanner ran",
+   "outcome": "acquired",
+   "pinned_version": "1.51.1",
+   "reason": null,
+   "record_count": 4,
+   "record_count_unit": "components",
+   "record_counts": {
+    "components": 4
+   },
+   "rejected_sha256": null,
+   "scanner": "syft",
+   "scope": {
+    "basis": "whole synthetic repository tree (controlled fixture)",
+    "file_count": 3,
+    "listing_sha256": "aee7f0f8f98bd74ff1b539fa384a532abe9f23b0378d54093e5ae6a443667fa6",
+    "paths": [
+     "."
+    ],
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+    "tree_sha": "0c48eef5ac5a20626e3eae035ba03e0f0d1e2374"
+   },
+   "sha256": "98b993bfabb6d9d3f7a79bce2419af84104952982a205bbbee6179650aa7818b",
+   "size": 2064,
+   "spec_version": "1.7",
+   "tool": "Syft",
+   "version": "1.51.1",
+   "warnings": []
+  },
+  {
+   "command": "cdxgen 12.9.0 -r . --no-install-deps --include-crypto --evidence --spec-version 1.6",
+   "duration_ms": 0,
+   "exit_code": 0,
+   "isolation": "synthetic-fixture (no scanner ran)",
+   "kind": "cbom",
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "meaning": "synthetic controlled fixture document; no scanner ran",
+   "outcome": "acquired",
+   "pinned_version": "12.9.0",
+   "reason": null,
+   "record_count": 1,
+   "record_count_unit": "crypto_assets",
+   "record_counts": {
+    "components": 2,
+    "crypto_assets": 1,
+    "services": 0
+   },
+   "rejected_sha256": null,
+   "scanner": "cdxgen",
+   "scope": {
+    "basis": "whole synthetic repository tree (controlled fixture)",
+    "file_count": 3,
+    "listing_sha256": "aee7f0f8f98bd74ff1b539fa384a532abe9f23b0378d54093e5ae6a443667fa6",
+    "paths": [
+     "."
+    ],
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+    "tree_sha": "0c48eef5ac5a20626e3eae035ba03e0f0d1e2374"
+   },
+   "sha256": "454901ff1a9ace0fcd7dcaaca6c21bd29567b623b9efdc6b43bf332da2bcb5cd",
+   "size": 1196,
+   "spec_version": "1.6",
+   "tool": "cdxgen",
+   "version": "12.9.0",
+   "warnings": []
+  },
+  {
+   "command": "cisco-aibom 1.10.1 analyze <scan-root> -o cyclonedx --llm-provider openai --llm-model gpt-6-luna --no-galileo --no-code-snippets --validate",
+   "completeness": "complete",
+   "duration_ms": 0,
+   "exit_code": 0,
+   "isolation": "synthetic-fixture (no scanner ran)",
+   "kind": "aibom",
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "meaning": "synthetic controlled fixture document; no scanner ran",
+   "outcome": "acquired",
+   "pinned_version": "1.10.1",
+   "reason": null,
+   "record_count": 1,
+   "record_count_unit": "components",
+   "record_counts": {
+    "components": 1
+   },
+   "rejected_sha256": null,
+   "scanner": "cisco-aibom",
+   "scope": {
+    "basis": "whole synthetic repository tree (controlled fixture)",
+    "file_count": 3,
+    "listing_sha256": "aee7f0f8f98bd74ff1b539fa384a532abe9f23b0378d54093e5ae6a443667fa6",
+    "paths": [
+     "."
+    ],
+    "revision": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+    "tree_sha": "0c48eef5ac5a20626e3eae035ba03e0f0d1e2374"
+   },
+   "sha256": "92dac42b685df97aa0cccd2bceb85f87285d1930511c5cc7b16e68f016e042de",
+   "size": 1015,
+   "spec_version": "1.6",
+   "tool": "cisco-aibom",
+   "version": "1.10.1",
+   "warnings": []
+  }
+ ],
+ "schema": "opentrace.demo_replay.scan_record/1",
+ "source": {
+  "byte_count": 806,
+  "commit_sha": "4b6e2f0c9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c",
+  "file_count": 3,
+  "git_version": "git version 2.39.5",
+  "listing_sha256": "aee7f0f8f98bd74ff1b539fa384a532abe9f23b0378d54093e5ae6a443667fa6",
+  "repository_url": "https://github.com/synthetic-controlled-fixture/model-loader",
+  "skipped": [],
+  "tree_sha": "0c48eef5ac5a20626e3eae035ba03e0f0d1e2374",
+  "verified": true
+ },
+ "source_checks": [],
+ "source_inputs": "full",
+ "source_inputs_cited": [
+  {
+   "path": "app/model_loader.py",
+   "sha256": "a9852d1a42ce9c8f76201109cbafbf3adc350410f0107ecfbfcc01616642e3ad"
+  },
+  {
+   "path": "app/util.py",
+   "sha256": "b0cd8939bbed4685c172ff0d7c351ccc7cdf5c8f566f0b37bed9aa93264e1233"
+  },
+  {
+   "path": "requirements.txt",
+   "sha256": "cc455e79feb9a3854cdbb9fd6ffa6be07f17753a4b431ff018386fffecdd1098"
+  }
+ ],
+ "stages": [
+  {
+   "finished_at": "2026-11-23T19:36:17Z",
+   "outputs": [],
+   "reason_code": null,
+   "stage_id": "resolve_revision",
+   "started_at": "2026-11-23T19:36:17Z",
+   "state": "completed",
+   "updated_at": "2026-11-23T19:36:17Z",
+   "warnings": []
+  },
+  {
+   "finished_at": "2026-11-23T19:36:22Z",
+   "outputs": [],
+   "reason_code": null,
+   "stage_id": "acquire_source",
+   "started_at": "2026-11-23T19:36:17Z",
+   "state": "completed",
+   "updated_at": "2026-11-23T19:36:22Z",
+   "warnings": []
+  },
+  {
+   "finished_at": "2026-11-23T19:44:41Z",
+   "outputs": [
+    {
+     "artifact_id": "art:inv:syft-source-dir",
+     "kind": "sbom",
+     "sha256": "ef942a4185a5deaf3216894ed247bd1081fc5dc53203fab3ad827057947f3f66",
+     "size": 2749553
+    }
+   ],
+   "reason_code": null,
+   "stage_id": "sbom",
+   "started_at": "2026-11-23T19:36:22Z",
+   "state": "completed",
+   "updated_at": "2026-11-23T19:44:41Z",
+   "warnings": []
+  },
+  {
+   "finished_at": "2026-11-23T19:44:41Z",
+   "outputs": [
+    {
+     "artifact_id": "art:inv:cdxgen-cbom",
+     "kind": "cbom",
+     "sha256": "979e792d9d98562762cebd7cb40d4ff27d28026a048088bd6317e17159e8580c",
+     "size": 2926641
+    }
+   ],
+   "reason_code": "no_applicable_assets",
+   "stage_id": "cbom",
+   "started_at": "2026-11-23T19:36:22Z",
+   "state": "completed_empty",
+   "updated_at": "2026-11-23T19:44:41Z",
+   "warnings": [
+    "The scanner reported warnings; they are kept in the scan record."
+   ]
+  },
+  {
+   "finished_at": "2026-11-23T19:44:41Z",
+   "outputs": [
+    {
+     "artifact_id": "art:inv:cisco-aibom",
+     "kind": "aibom",
+     "sha256": "719ba25fe34da298ca8a53315ae636348bf1b06c07aaa7e099ab87370338a2f2",
+     "size": 37574
+    }
+   ],
+   "reason_code": "partial_coverage",
+   "stage_id": "aibom",
+   "started_at": "2026-11-23T19:36:37Z",
+   "state": "partial",
+   "updated_at": "2026-11-23T19:44:41Z",
+   "warnings": [
+    "The AI-BOM is incomplete or its completeness could not be verified."
+   ]
+  },
+  {
+   "finished_at": "2026-11-23T19:44:53Z",
+   "outputs": [],
+   "reason_code": null,
+   "stage_id": "advisory_lookup",
+   "started_at": "2026-11-23T19:44:37Z",
+   "state": "completed",
+   "updated_at": "2026-11-23T19:44:53Z",
+   "warnings": []
+  },
+  {
+   "finished_at": null,
+   "outputs": [],
+   "reason_code": "not_configured",
+   "stage_id": "source_checks",
+   "started_at": "2026-11-23T19:44:37Z",
+   "state": "not_run",
+   "updated_at": "2026-11-23T19:44:37Z",
+   "warnings": []
+  },
+  {
+   "finished_at": "2026-11-23T19:44:53Z",
+   "outputs": [],
+   "reason_code": null,
+   "stage_id": "evidence_projection",
+   "started_at": "2026-11-23T19:44:41Z",
+   "state": "completed",
+   "updated_at": "2026-11-23T19:44:53Z",
+   "warnings": []
+  },
+  {
+   "finished_at": "2026-11-23T19:44:53Z",
+   "outputs": [],
+   "reason_code": null,
+   "stage_id": "workbench_ready",
+   "started_at": "2026-11-23T19:44:53Z",
+   "state": "completed",
+   "updated_at": "2026-11-23T19:44:53Z",
+   "warnings": []
+  }
+ ]
+}

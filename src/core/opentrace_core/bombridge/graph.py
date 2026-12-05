@@ -1,6 +1,21 @@
-"""Cross-BOM Evidence Graph on a NetworkX MultiDiGraph (node ids are prefixed by record type)."""
+"""Cross-BOM Evidence Graph on a NetworkX MultiDiGraph (node ids are prefixed by record type).
+
+Parallel edges keep their own provenance: when a second edge would reuse an existing (from, to, key), it gets a key
+qualified by its assertion (or a running number) instead of overwriting the first edge's attributes. Keys of edges
+that do not collide are unchanged, so exports of bundles without collisions are byte-identical to earlier ones.
+"""
 
 import networkx as nx
+
+
+def _add(g, u, v, key, qualifier=None, **attrs):
+    k = key
+    if g.has_edge(u, v, k):
+        k = f"{key}|{qualifier}" if qualifier else key
+        n = 2
+        while g.has_edge(u, v, k):
+            k, n = f"{key}#{n}", n + 1
+    g.add_edge(u, v, key=k, **attrs)
 
 
 def build_graph(bundle, findings):
@@ -17,18 +32,19 @@ def build_graph(bundle, findings):
                    applicable=f["applicability"]["applicable"], state=f["state"], rule_id=f["rule_id"],
                    evaluation=f["evaluation"], depends_on_configuration=bool(a.get("depends_on_configuration")),
                    rationale=f["rationale"], reason_codes=f["reason_codes"], category=f["category"],
-                   next_action=f["next_action"])
+                   next_action=f["next_action"], **({"title": a["title"]} if a.get("title") else {}))
         g.add_edge(aid, "entity:" + a["subject"], key="subject", type="subject")
         target = a["object"].get("inventory_entity") if isinstance(a["object"], dict) else a["object"]
         if isinstance(target, str) and "entity:" + target in g:
             g.add_edge(aid, "entity:" + target, key="object", type="object")
     for en in bundle["entities"]:
         for r in en.get("relations", []):
-            g.add_edge("entity:" + en["entity_id"], "entity:" + r["target"], key=r["type"] + ":" + r["target"], type=r["type"])
+            _add(g, "entity:" + en["entity_id"], "entity:" + r["target"], r["type"] + ":" + r["target"], type=r["type"], **({"basis": r["basis"]} if r.get("basis") else {}))
         for m in en["identity_matches"]:
             if "entity:" + m["other"] in g:
-                g.add_edge("entity:" + en["entity_id"], "entity:" + m["other"], key="identity:" + m["other"],
-                           type="identity_match", status=m["status"], basis=m.get("basis"))
+                # a supplied status is a declaration by whoever wrote the bundle; it is exported as such, never as a rule result
+                _add(g, "entity:" + en["entity_id"], "entity:" + m["other"], "identity:" + m["other"],
+                     type="identity_match", status=m["status"], basis=m.get("basis"))
     for e in bundle["evidence"]:
         g.add_node("evidence:" + e["evidence_id"], type="evidence", method=e["method"], tool=e["tool"],
                    source_locator=e["source_locator"], scope=e["scope"], scope_id=e["scope_id"],
@@ -39,19 +55,19 @@ def build_graph(bundle, findings):
         for c in f.get("candidates", []):
             if "entity:" + c["entity_id"] in g:
                 matched = c["entity_id"] in (f.get("matched_model"), f.get("matched_asset"))
-                g.add_edge("entity:" + subj, "entity:" + c["entity_id"], key=("declared_as:" if matched else "candidate:") + c["entity_id"],
-                           type="declared_as" if matched else "candidate_match", match=c["match"], assertion=f["assertion_id"])
+                _add(g, "entity:" + subj, "entity:" + c["entity_id"], ("declared_as:" if matched else "candidate:") + c["entity_id"], qualifier=f["assertion_id"],
+                     type="declared_as" if matched else "candidate_match", match=c["match"], assertion=f["assertion_id"])
     for e in bundle["evidence"]:
-        for ref in e.get("observes", []):
+        for ref in sorted(set(e.get("observes", [])), key=e.get("observes", []).index):
             g.add_edge("evidence:" + e["evidence_id"], "entity:" + ref, key="observes", type="observes")
     for f in findings:
         aid = "assertion:" + f["assertion_id"]
         for u in f["used_evidence"]:
-            g.add_edge("evidence:" + u["evidence_id"], aid, key="assesses", type="assesses", used=True,
-                       role=u.get("role"), relation=u["relation"], reason_code=u["reason_code"], reason=u["reason"])
+            _add(g, "evidence:" + u["evidence_id"], aid, "assesses", qualifier=u.get("role"), type="assesses", used=True,
+                 role=u.get("role"), relation=u["relation"], reason_code=u["reason_code"], reason=u["reason"])
         for x in f["excluded_evidence"]:
-            g.add_edge("evidence:" + x["evidence_id"], aid, key="excluded", type="excluded_from", used=False,
-                       reason_code=x["reason_code"], reason=x["detail"])
+            _add(g, "evidence:" + x["evidence_id"], aid, "excluded", qualifier=x["reason_code"], type="excluded_from", used=False,
+                 reason_code=x["reason_code"], reason=x["detail"])
     return g
 
 
