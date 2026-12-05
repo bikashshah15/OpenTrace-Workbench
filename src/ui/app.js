@@ -28,7 +28,7 @@ import { payloadFilter, requestKey, keyFilter, DEFAULT_FILTER, CHOOSER_PAGE, PAG
 const store_ = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } } };
 const store = createStore(initial({ advanced: store_.get('oecl.ui.advanced') === 'true', theme: store_.get('oecl.ui.theme') === 'dark' ? 'dark' : 'light', narrow: isNarrow() }));
 window.__otStore = store; // read-only inspection aid for browser checks
-const { bomRequest, loadBomQueue, loadBomGraph, selectBomCandidate, chooseBomRelated, switchBomView, loadBomConnections, openBomConnectionsFor, openBomCheck } = createBomFlow({ store, api, qs });   // lib/bom_flow.js (UIP-10-F1 sequencing)
+const { bomRequest, loadBomQueue, loadBomGraph, selectBomCandidate, chooseBomRelated, switchBomView, loadBomConnections, openBomConnectionsFor, inspectConnection, openBomCheck } = createBomFlow({ store, api, qs });   // lib/bom_flow.js (UIP-10-F1 sequencing)
 
 // ------------------------------------------------------------------ rendering
 function paint(el, html) {
@@ -682,7 +682,7 @@ function assistantContext() {
     if (grp) return { title: grp.label, cite: [grp.group_id], meaning: `${grp.label} is a display grouping of ${grp.assets_total} recorded asset${grp.assets_total === 1 ? '' : 's'}.`, limits: 'A grouping is not a dependency or runtime relationship.', next: 'Select an asset in this group.' };
     return { title: `${pg.binding.repository.owner}/${pg.binding.repository.name}`, cite: [], meaning: `${pg.filter_totals.all} recorded cryptographic asset(s) and ${pg.services_counts.total} endpoint service(s). ${pg.availability.message}`, limits: 'A CBOM that lists no assets does not show that no cryptography is used.', next: 'Choose an asset or source group.' };
   }
-  if (tab === 'bom') return bomAssistantContext(s.bom8);
+  if (tab === 'bom') return s.bom8.view === 'connections' ? null : bomAssistantContext(s.bom8);
   const v = s.views[tab]; const n = v?.nodes.find((x) => x.id === per.selection); if (!n) return null;
   const chk = v.checks.find((c) => 'assertion:' + c.assertion_id === n.id);
   if (chk) return { title: chk.assertion_id, cite: [chk.assertion_id, chk.rule_id].filter(Boolean), meaning: `${stateLabel(chk.state)}. ${chk.rationale || ''}`, limits: (chk.not_established || []).join('; ') || chk.bounded_meaning || 'No further limits recorded.', next: chk.next_action || 'No next action is recorded for this check.' };
@@ -737,6 +737,7 @@ function assistantSelection() {
     return item ? { kind: 'model', id: item.asset_id, label: item.display_name } : null;
   }
   if (tab === 'bom') {
+    if (s.bom8.view === 'connections') return null;
     const relations = s.bom8.graph?.edges || [];
     const chosenRelation = relations.find((edge) => edge.edge_id === s.assistant.subjectChoice);
     if (chosenRelation) return { kind: 'relationship', id: chosenRelation.edge_id,
@@ -805,7 +806,8 @@ document.addEventListener('click', (ev) => {
   switch (act) {
     case 'bom-view': switchBomView(t.dataset.view); break;
     case 'bom-conn-kind': bomPatch({ connKind: t.dataset.kind || null, connOffset: 0, connSel: null }); loadBomConnections(); break;
-    case 'bom-conn-select': bomPatch({ connSel: t.dataset.id }); loadBomConnections(); break;
+    case 'bom-conn-select': bomPatch({ connSel: t.dataset.id, connFocus: null }); loadBomConnections(); break;
+    case 'bom-conn-inspect': inspectConnection(t.dataset.subject, t.dataset.id); break;
     case 'bom-conn-page': bomPatch({ connOffset: Math.max(0, s.bom8.connOffset + 25 * Number(t.dataset.dir)), connSel: null }); loadBomConnections(); break;
     case 'bom-conn-check': openBomCheck(t.dataset.id); break;
     case 'bom-conn-for-candidate': openBomConnectionsFor(t.dataset.id); break;
@@ -927,6 +929,11 @@ document.addEventListener('dblclick', (ev) => {
 document.addEventListener('keydown', (ev) => {
   const t = ev.target.closest?.('[data-dep-node]');
   if (t && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); dispatch({ type: 'TAB_STATE', tab: 'dependencies', patch: { selection: t.dataset.depNode } }); loadDeps(); }
+  const connectionItem = ev.target.closest?.('svg [data-action="bom-conn-inspect"]');
+  if (connectionItem && (ev.key === 'Enter' || ev.key === ' ')) {
+    ev.preventDefault();
+    inspectConnection(connectionItem.dataset.subject, connectionItem.dataset.id);
+  }
   const tab = ev.target.closest?.('[role=tab]');
   if (tab && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) { const i = TABS.indexOf(tab.dataset.tab); const n = TABS[(i + (ev.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length]; dispatch({ type: 'TAB', tab: n }); openTab(n); setTimeout(() => $('ot-tab-' + n)?.focus(), 0); }
   if (ev.key === 'Escape' && store.get().assistant.open && !$('ot-dialog').open && !$('ot-scan-dialog').open) { dispatch({ type: 'ASSISTANT', patch: { open: false } }); $('ot-assistant-launch').focus(); }
@@ -945,7 +952,7 @@ document.addEventListener('input', (ev) => {
   else if (t.id === 'ot-list-search') { dispatch({ type: 'TAB_STATE', tab: 'dependencies', patch: { listQuery: t.value, listOffset: 0 } }); clearTimeout(searchTimer); searchTimer = setTimeout(loadDeps, 200); }
   else if (t.id === 'ot-gap-q') { dispatch({ type: 'GAPS_STATE', patch: { q: t.value, offset: 0 } }); clearTimeout(searchTimer); searchTimer = setTimeout(loadGaps, 200); }
   else if (t.id === 'ot-bom8-q') { bomPatch(bomContextPatch({ q: t.value, offset: 0 })); clearTimeout(bomTimer); bomTimer = setTimeout(loadBomQueue, 200); }
-  else if (t.id === 'ot-bom8-conn-q') { bomPatch({ connQ: t.value.trim(), connOffset: 0, connSel: null }); clearTimeout(bomTimer); bomTimer = setTimeout(loadBomConnections, 200); }
+  else if (t.id === 'ot-bom8-conn-q') { bomPatch({ connQ: t.value, connOffset: 0, connSel: null }); clearTimeout(bomTimer); bomTimer = setTimeout(loadBomConnections, 200); }
   else if (t.id === 'ot-bom8-full-q') { bomPatch({ fullQ: t.value, fullOffset: 0, graph: null }); clearTimeout(bomTimer); bomTimer = setTimeout(loadBomGraph, 200); }
   else if (t.id === 'ot-bom8-chooser-q') { bomPatch({ chooserQ: t.value, chooserOffset: 0, related: null }); clearTimeout(bomTimer); bomTimer = setTimeout(() => bomSelectRecord(store.get().bom8.selectedRecord), 200); }
   else if (t.id === 'ot-lookup-q') { dispatch({ type: 'LOOKUP_STATE', patch: { q: t.value, page: 0 } }); clearTimeout(searchTimer); searchTimer = setTimeout(loadLookup, 200); }

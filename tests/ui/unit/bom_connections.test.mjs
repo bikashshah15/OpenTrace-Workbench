@@ -74,6 +74,62 @@ test('an unresolved attempt draws no edge and the empty and unavailable states a
   assert.match(renderBomWorkspace(state({ conn: PAYLOAD, connCand: 'cand:x' })), /data-conn-candidate="cand:x"[\s\S]*bom-conn-clear-cand/);
 });
 
+test('the graph inspector uses direct evidence links and keeps other evidence in the connection overview', () => {
+  const selected = {
+    ...SELECTED,
+    evidence: [...SELECTED.evidence, {
+      evidence_id: 'ev-aibom', kind: 'aibom_document', method: 'intake', origin: 'captured',
+      document_inventory: 'inv:aibom', source: null, excerpt: 'AI-BOM document', limitations: [],
+    }],
+    graph: {
+      nodes: [...SELECTED.graph.nodes,
+        { node_ref: 'evidence:ev-call', kind: 'evidence', label: 'Call-site excerpt' }],
+      edges: [...SELECTED.graph.edges,
+        { edge_id: 'ev-edge', type: 'observes', from: 'evidence:ev-call', to: 'entity:md5', status: 'recorded', label: 'Observes' }],
+    },
+  };
+  const render = (connFocus) => renderBomWorkspace(state({
+    conn: { ...PAYLOAD, selected }, connSel: selected.connection_id, connFocus,
+  }));
+  const overall = render(null);
+  const node = render({ kind: 'node', id: 'entity:md5' });
+  assert.match(overall, /Evidence for this connection/);
+  assert.match(overall, /Show all evidence \(2\)/);
+  assert.match(node, /Evidence for this graph item/);
+  assert.match(node, /data-evidence="ev-call"/);
+  assert.doesNotMatch(node, /data-evidence="ev-aibom"/);
+  assert.match(node, /data-id="entity:md5" data-fk="conn-node-0"[^>]*aria-pressed="true"/);
+  assert.match(node, /data-id="entity:md5" data-fk="conn-card-0"[^>]*aria-pressed="true"/);
+  assert.match(render({ kind: 'node', id: 'inventory:inv:aibom' }), /data-evidence="ev-aibom"/);
+  const edge = render({ kind: 'edge', id: 'conn:2' });
+  assert.match(edge, /Recorded in \(context\)/);
+  assert.doesNotMatch(edge, /data-evidence=/);
+  assert.match(edge, /Connection overview for the connection’s evidence/);
+});
+
+test('graph selections are local to the loaded connection and never request data', () => {
+  const store = createStore(state({
+    conn: { ...PAYLOAD, selected: SELECTED }, connSel: SELECTED.connection_id,
+  }));
+  const flow = createBomFlow({ store, api: () => assert.fail('unexpected API request') });
+  flow.inspectConnection('node', 'missing');
+  assert.equal(store.get().bom8.connFocus, null);
+  flow.inspectConnection('node', 'entity:md5');
+  assert.deepEqual(store.get().bom8.connFocus, { kind: 'node', id: 'entity:md5' });
+  assert.equal(store.get().bom8.drawer, true);
+  flow.inspectConnection('edge', 'conn:1');
+  assert.deepEqual(store.get().bom8.connFocus, { kind: 'edge', id: 'conn:1' });
+  flow.inspectConnection();
+  assert.equal(store.get().bom8.connFocus, null);
+  flow.inspectConnection('node', 'entity:md5');
+  store.dispatch({ type: 'BOM_PATCH', patch: { connSel: SCOPE.connection_id } });
+  assert.equal(store.get().bom8.connFocus, null);
+  assert.equal(store.get().bom8.drawer, false);
+  assert.doesNotMatch(renderBomWorkspace(store.get()), /data-connection="assoc:bbbb"/);
+  flow.inspectConnection('node', 'entity:md5');
+  assert.equal(store.get().bom8.connFocus, null);
+});
+
 test('the request flow sends generation-bound connection requests and drops stale answers', async () => {
   const calls = [];
   const store = createStore({ ...state({}), bom8: { ...freshBom8(), view: 'gaps' } });

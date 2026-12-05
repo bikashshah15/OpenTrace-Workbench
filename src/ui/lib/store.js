@@ -78,7 +78,7 @@ export const freshBom8 = () => ({ view: 'gaps', filter: 'all', q: '', offset: 0,
   pin: null,                  // UIP08-IR-01: an explicit, bounded chooser selection that may lie outside the queue page/filter; never auto-replaced
   tlife: 0, plife: 0,         // UIP08-IR-03: monotonic tab / popup-dismissal lifetimes; both are part of every request key
   // Multi-BOM Stage 1/2: the cross-BOM connection view (validated /api/workbench/v1/bom-connections page; nothing is matched in the client)
-  conn: null, connKind: null, connPair: null, connQ: '', connOffset: 0, connSel: null, connCand: null,
+  conn: null, connKind: null, connPair: null, connQ: '', connOffset: 0, connSel: null, connCand: null, connFocus: null,
   req: { queue: null, graph: null, related: null, detail: null, conn: null }, seq: { queue: 0, graph: 0, related: 0, detail: 0, conn: 0 } });
 // UIP08-IR-01/02: shared by the handlers and the tests. A queue-context change (search, filter, family view) clears every selection-dependent field.
 export const bomClear = () => ({ selected: null, selectedRecord: null, related: null, graph: null, detail: null, detailError: null, pin: null, drawer: false });
@@ -95,6 +95,10 @@ export const bomSelectedItem = (b) => {
   if (row) return row;
   const p = b.pin; if (!p || p.item_id !== b.selected) return null;
   return { item_id: p.item_id, assertion_id: p.assertion_id, display: { name: p.display_name, raw_title: p.display_name }, state: p.state, category: p.family, location: p.location, inventory: null, rule_id: null, graph_state: null, partial: true };
+};
+export const bomSelectedConnection = (b) => {
+  const selected = b.conn?.selected;
+  return b.view === 'connections' && !b.stale && selected?.connection_id === b.connSel ? selected : null;
 };
 // UIP08-BR-02: the offline guide's BOM context. A pinned (out-of-list) candidate keeps its recorded state and assertion ID; only the inventory/rule
 // details are unloaded, so that is stated instead of claiming that no rule verdict exists. Nothing is invented: no rule ID, inventory or verdict.
@@ -213,6 +217,7 @@ export function reducer(s, a) {
     case 'REQUEST': return a.seq > s.latest[a.kind] ? { ...s, latest: { ...s.latest, [a.kind]: a.seq } } : s;
     case 'BOM_PATCH': {
       const b = s.bom8, nb = { ...b, ...a.patch };
+      if (b.connSel !== nb.connSel) { nb.connFocus = null; nb.drawer = false; }
       // UIP08-IR-03: dismissing or replacing an open popup retires its earlier related request even if the visible key later recurs.
       if ('popup' in a.patch && b.popup !== null && a.patch.popup !== b.popup) { nb.plife = b.plife + 1; nb.req = { ...nb.req, related: null }; }
       return { ...s, bom8: nb };
