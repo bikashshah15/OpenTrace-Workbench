@@ -1,24 +1,18 @@
 # OpenTrace
 
-For the full evaluation command, prerequisites, and input setup, see [EVALUATION_SETUP.md](EVALUATION_SETUP.md) and [the results and limitations](docs/EVALUATION.md).
-
 **One repository, one verified commit, three bills of materials, and the source evidence behind each claim.**
 
-> Research prototype for a hackathon submission. It is **not** a production security scanner and does not remediate anything. License scope and evaluation status: [below](#license-and-evaluation).
+OpenTrace is an open-source system for verifying software, cryptographic, and AI bills of materials in IoT supply chains. It uses repository evidence to assess inventory records and identify candidate links across inventories. The Workbench helps security analysts understand what the evidence supports and decide what to investigate next.
 
-## What OpenTrace helps a reviewer decide
+> Research prototype developed for a hackathon submission. It is **not** a production security scanner and does not remediate findings. See [License and evaluation](#license-and-evaluation) for scope and status.
 
-The **Workbench** puts a repository's software (SBOM), cryptographic (CBOM) and AI (AI-BOM) bills of materials side by side, pinned to one GitHub commit that OpenTrace resolved and verified. Where a scan recorded a source location, the item shows the file and line it came from; where none was recorded, the view says so. Each view also states what it did *not* establish.
+## What you can check with OpenTrace
 
-Using the same verified commit for all three inventories and the source evidence lets a reviewer compare claims against the files from that exact revision, without mixing evidence from different versions of a repository.
+OpenTrace helps analysts assess what software, cryptographic, and AI bills of materials (SBOMs, CBOMs, and AI-BOMs) document about a repository. The Workbench brings these inventories together with source evidence from the same Git commit.
 
-A reviewer can answer:
-
-- Which components, algorithms and models does this commit declare, and where in the source?
-- Which package versions have advisories (OSV lookup), and which are only in a lockfile and not in the SBOM?
-- Where do the three inventories disagree or stay silent, so a human knows what still needs checking?
-
-An advisory match does not show that vulnerable code runs. A source observation does not show runtime use. The interface repeats those limits next to the evidence.
+- **Inspectable evidence graph.** Trace a finding back to the inventory records and source observations behind it. See where the evidence came from and what limit it places on the finding.
+- **Evidence-aware multi-BOM assessment.** Check whether a source observation has a corresponding record in the relevant inventory. OpenTrace distinguishes inventory coverage gaps from cases where the evidence is insufficient to decide. It also surfaces candidate links across inventories for further investigation.
+- **Human-centered security decision support.** Use the Workbench to understand why a finding or candidate link appeared, inspect its evidence, see what remains uncertain, and identify what to check next.
 
 ## Quick start
 
@@ -76,6 +70,22 @@ If you want both checkouts to have separate stacks, give each a distinct `--proj
 
 Start Docker Desktop or the Docker Engine service and check `docker compose version`. On Windows, use Linux-container mode. If port 8765 is occupied, add `--port 8766` to the launcher command or set `OPENTRACE_PORT=8766`.
 
+## How it works
+
+[![OpenTrace architecture: a verified GitHub repository feeds SBOM, CBOM, AI-BOM, and source observations into evidence-aware multi-BOM assessment and the Workbench; OSV advisories and the optional Lab Assistant are separate flows.](docs/images/opentrace-architecture.png)](docs/images/opentrace-architecture.pdf)
+
+1. You give a public GitHub URL. OpenTrace resolves it to a full commit SHA and fetches that source with git.
+2. A scanner worker in a separate Linux container with **no network** (read-only source, no capabilities) runs Syft (SBOM) and cdxgen (CBOM). Static collectors add source observations (Python `hashlib` calls, TLS settings, model URLs, runtime imports).
+3. Cisco AI-BOM runs in a **separate, optional AI worker** on an internal network; its only outbound route is a gateway that holds the provider key. It is off in the default profile. The recorded Frigate AI-BOM was produced this way in the original live scan.
+4. OpenTrace's comparison rules are deterministic: code checks declarations against the SBOM and builds the Workbench views. The Cisco AI-BOM was generated with model assistance through the provider gateway; the model does not make the comparison decisions.
+5. With live lookup on, exact lockfile versions go to OSV (ecosystem, name and version only).
+
+**NLIP is used in one place:** when lockfile packages are looked up live, a Python Investigator asks a Go Evidence Specialist over NLIP to parse the lockfiles. The recorded Frigate replay does not exercise this path. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the components.
+
+### Source-to-BOM checks and cross-BOM links
+
+[![Source-to-BOM checks and cross-BOM links: observations and inventory records from the same verified revision are compared, findings trace to evidence, and possible cross-BOM links are reviewed.](docs/images/opentrace-source-analysis.webp)](docs/images/opentrace-source-analysis.webp)
+
 ## Frigate demo walkthrough (recorded replay)
 
 This opens a **recorded replay** of a live scan of [blakeblackshear/frigate](https://github.com/blakeblackshear/frigate) at commit `3bca9b8676846d175f6b9f53f5818cbb9d36ec3e`, captured on 2026-11-23. It reads the saved artifacts and makes no scanner, OSV, GitHub or model call. It is **not** a fresh scan or itself a benchmark run.
@@ -99,7 +109,22 @@ Expected result: `Ran 12 tests ... OK`. These replay tests check saved artifacts
 | **CBOM coverage:** `md5` | **Cryptography** → **List** → `md5` | cdxgen reported zero cryptographic assets. OpenTrace separately recorded two source call sites, `frigate/detectors/detector_config.py:253` and `:256`, labelled *Experimental source observation*. The inspector says security concern is **Not assessed**: an algorithm name alone is not a finding, and runtime use is not observed. | [cdxgen-cbom.cdx.json](src/core/opentrace_core/app/demo/frigate-3bca9b8/cdxgen-cbom.cdx.json) (1,988 components, 0 cryptographic assets); `crypto_call_sites` in [source-declarations.json](src/core/opentrace_core/app/demo/frigate-3bca9b8/source-declarations.json); [line 253 on GitHub](https://github.com/blakeblackshear/frigate/blob/3bca9b8676846d175f6b9f53f5818cbb9d36ec3e/frigate/detectors/detector_config.py#L253) |
 | **AI source evidence, partial AI-BOM coverage:** `hailo_platform` | **AI models** → **List** → search `hailo` → `hailo_platform` | A runtime recorded at two source imports, `frigate/detectors/plugins/hailo.py:147` and `frigate/util/services.py:1075`. The tab is marked **Partial AI-BOM · Coverage incomplete**. An import does not show the runtime is installed or active; provider, model version and license are unknown. | `ai_source.runtimes` in [source-declarations.json](src/core/opentrace_core/app/demo/frigate-3bca9b8/source-declarations.json); [cisco-aibom.cdx.json](src/core/opentrace_core/app/demo/frigate-3bca9b8/cisco-aibom.cdx.json) (scan ran degraded, 121 degraded results) |
 
-All coverage here is partial. An empty or short list does not show that nothing is missing, and none of these records is a vulnerability finding.
+<details>
+<summary>View Workbench screenshots</summary>
+
+[![Direct dependency graph for docs/package-lock.json](docs/images/workbench-dependencies.webp)](docs/images/workbench-dependencies.webp)
+
+*Direct dependency graph for `docs/package-lock.json`.*
+
+[![Cryptographic source observations grouped by file](docs/images/workbench-cryptography.webp)](docs/images/workbench-cryptography.webp)
+
+*Cryptographic source observations grouped by file.*
+
+[![Workbench AI models view showing runtime observations and the Partial AI-BOM coverage banner](docs/images/workbench-ai-models.webp)](docs/images/workbench-ai-models.webp)
+
+*Recorded replay: AI runtime observations are displayed, and the Workbench flags incomplete AI-BOM coverage.*
+
+</details>
 
 ### Cross-BOM connections (shared scope and candidate associations)
 
@@ -120,17 +145,6 @@ The Workbench container needs outbound HTTPS to `api.github.com` and `github.com
 ## License and evaluation
 
 - **License:** original OpenTrace code, documentation and project artwork are MIT-licensed, © 2026 Bikash Shah, Peiran Shi and Narges Zare (see [LICENSE](LICENSE)). This includes the comparison engine imported from the team's BOMBridge project. The logo and architecture image were generated with ChatGPT. The license does **not** cover third-party material: the vendored UI libraries, the Frigate excerpts and package metadata in the replay, and OSV advisory records. These stay under their owners' licenses; notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **Evaluation:** E1–E5 plus E3-B and E3-C cover the recorded Frigate case study, controlled verification cases, recorded scanner outputs, integration behavior, and replay measurements. The scope, reference results, and limitations are in [docs/EVALUATION.md](docs/EVALUATION.md); clean-clone prerequisites and inputs are in [EVALUATION_SETUP.md](EVALUATION_SETUP.md). The Frigate walkthrough above remains a recorded demo, not the entire evaluation.
-
-### Run the evaluation
-
-From the repository root, after preparing the environment and required inputs described in [EVALUATION_SETUP.md](EVALUATION_SETUP.md), run:
-
-```sh
-python -m tools.evaluation.run_all --experiment E1 E2 E3 E4 E5
-```
-
-This command also runs E3-B and E3-C. It writes a new results directory under `evaluation_results/` for each invocation.
 
 ## Reproduction links
 
@@ -148,22 +162,6 @@ This command also runs E3-B and E3-C. It writes a new results directory under `e
 | Reproduction instructions and limits | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) |
 | Case study (scope, method, results, limitations) | [docs/EVALUATION.md](docs/EVALUATION.md) |
 | Fixture builder and parity tool (need the private capture) | [tools/demo_replay/](tools/demo_replay/) |
-
-The replay verifies the bundled files against MANIFEST.json and checks the three BOMs against the hashes in the scan record. It rebuilds the Workbench views from the saved inputs. The replay tests check artifact hashes, expected BOM connections counts, and selected results. Comparison against the original live session uses a separate parity tool and requires the private capture.
-
-The Frigate replay does not verify that rerunning the scanners reproduces these bytes; that needs a fresh scan, network access, pinned tools and Docker. Its private raw capture is not in this repository, so the fixture builder and `tools/demo_replay/verify_replay.py` cannot be rerun here. This replay is not a benchmark; the separate evaluation suite and its controlled cases are described in [docs/EVALUATION.md](docs/EVALUATION.md). No general accuracy claim is made.
-
-## How it works
-
-![OpenTrace architecture: a verified repository feeds SBOM, CBOM, AI-BOM, and source observations into comparison and the Workbench; OSV and the Lab Assistant are shown as separate flows.](src/ui/assets/opentrace-architecture.webp)
-
-1. You give a public GitHub URL. OpenTrace resolves it to a full commit SHA and fetches that source with git.
-2. A scanner worker in a separate Linux container with **no network** (read-only source, no capabilities) runs Syft (SBOM) and cdxgen (CBOM). Static collectors add source observations (Python `hashlib` calls, TLS settings, model URLs, runtime imports).
-3. Cisco AI-BOM runs in a **separate, optional AI worker** on an internal network; its only outbound route is a gateway that holds the provider key. It is off in the default profile. The recorded Frigate AI-BOM was produced this way in the original live scan.
-4. OpenTrace's comparison rules are deterministic: code checks declarations against the SBOM and builds the Workbench views. The Cisco AI-BOM was generated with model assistance through the provider gateway; the model does not make the comparison decisions.
-5. With live lookup on, exact lockfile versions go to OSV (ecosystem, name and version only).
-
-**NLIP is used in one place:** when lockfile packages are looked up live, a Python Investigator asks a Go Evidence Specialist over NLIP to parse the lockfiles. The recorded Frigate replay does not exercise this path. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the components.
 
 <!-- Keep this alias for docs/REPRODUCIBILITY.md links. -->
 <a name="optional-live-features"></a>
@@ -221,4 +219,6 @@ The launcher passes key-file paths, not secret contents, and mounts the key thro
 
 ## Acknowledgments
 
-OpenTrace builds on [Syft](https://github.com/anchore/syft), [cdxgen](https://github.com/CycloneDX/cdxgen), [Cisco AI-BOM](https://github.com/cisco-ai-defense/aibom), [OSV](https://osv.dev/) and the BOMBridge engine (imported into this repository as the comparison engine), and uses [Frigate](https://github.com/blakeblackshear/frigate) as the recorded demonstration subject. Frigate and the scanners remain under their own licenses.
+OpenTrace uses [Syft](https://github.com/anchore/syft), [cdxgen](https://github.com/CycloneDX/cdxgen), and [Cisco AI-BOM](https://github.com/cisco-ai-defense/aibom) to generate inventories and uses [OSV](https://osv.dev/) for vulnerability advisory lookups. The recorded Workbench demo uses [Frigate](https://github.com/blakeblackshear/frigate). Frigate and the scanners remain under their respective licenses.
+
+The OpenTrace team used OpenAI Codex and Anthropic Claude Code to assist in writing portions of the codebase.
