@@ -1,20 +1,32 @@
-// About dialog (wide, diagram + five steps) and the BOMBridge-free user-facing copy. Pure string checks; no browser.
+// About dialog (wide, two diagrams and five steps) and the BOMBridge-free user-facing copy. Pure string checks; no browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ABOUT, ABOUT_DIAGRAM, INFO, STEP_COPY, LAYER_NOTE } from '../../../src/ui/lib/copy.js';
 
-test('About: diagram above the copy, alt text, full-size link, and the five approved steps', () => {
-  assert.ok(ABOUT.indexOf('<figure') < ABOUT.indexOf('OpenTrace connects software'));
-  assert.match(ABOUT, /<img src="\/static\/assets\/opentrace-architecture\.webp" width="2400" height="1373" alt="Architecture diagram\./);
-  assert.match(ABOUT, /<a href="\/static\/assets\/opentrace-architecture\.webp" target="_blank" rel="noopener">Open full-size diagram<\/a>/);
+test('About: architecture and source analysis diagrams with alt text and full-size links', () => {
+  assert.equal(ABOUT_DIAGRAM, '/static/assets/opentrace-architecture.png');
+  const diagrams = [...ABOUT.matchAll(/<img src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)">/g)];
+  assert.deepEqual(diagrams.map(([, src, width, height]) => [src, width, height]), [
+    [ABOUT_DIAGRAM, '1800', '959'],
+    ['/static/assets/opentrace-source-analysis.webp', '1293', '561'],
+  ]);
+  const captions = [...ABOUT.matchAll(/<figcaption><span>[^<]+<\/span><a href="([^"]+)" target="_blank" rel="noopener">Open full-size [^<]+<\/a><\/figcaption>/g)];
+  assert.deepEqual(captions.map(([, href]) => href), diagrams.map(([, src]) => src));
+  for (const [, src] of diagrams) {
+    assert.ok(ABOUT.includes(`<a href="${src}" target="_blank" rel="noopener"><img src="${src}"`));
+    assert.ok(statSync(join('src/ui', src.replace('/static/', ''))).isFile());
+  }
+  assert.ok(captions[1].index < ABOUT.indexOf('<ol>'));
+});
+test('About: five steps distinguish source-to-inventory checks, candidate links, and advisory matches', () => {
   const steps = [...ABOUT.matchAll(/<li><strong>([^<]+)<\/strong>/g)].map((m) => m[1]);
-  assert.deepEqual(steps, ['Pin the repository revision.', 'Generate inventories and collect source evidence.', 'Compare source evidence with the inventories.', 'Look up dependency advisories.', 'Review the evidence.']);
-  assert.match(ABOUT, /Choose Scan to analyze a repository when live scanning is available, or Demo to explore a recorded Frigate scan\./);
+  assert.deepEqual(steps, ['Pin the repository revision.', 'Generate inventories and collect source evidence.', 'Check source evidence and investigate links.', 'Look up dependency advisories.', 'Review the evidence.']);
+  assert.match(ABOUT, /Use <strong>Scan<\/strong> to analyze a public GitHub repository when live scanning is available, or <strong>Demo<\/strong> to explore the recorded Frigate scan\./);
+  assert.match(ABOUT, /It also identifies candidate links across inventories and shows the evidence behind each link for further investigation\./);
   assert.match(ABOUT, /Which code or models actually ran remains unverified\./);
   assert.doesNotMatch(ABOUT, /BOMBridge|remain planned/);
-  assert.equal(statSync(join('src/ui', ABOUT_DIAGRAM.replace('/static/', ''))).isFile(), true);
 });
 test('About opens in the wide dialog (same layout as the artifact preview)', () => {
   assert.match(readFileSync('src/ui/app.js', 'utf8'), /modal\('How OpenTrace works', ABOUT, true\)/);

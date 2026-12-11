@@ -34,12 +34,21 @@ export const INFO = {
   advisories: 'Advisory matches are package-version records from a dated OSV query snapshot. They do not establish application use, reachability or exploitability.',
   evidence: 'These are the records used or excluded by the displayed inventory checks.',
 };
-export const ABOUT_DIAGRAM = '/static/assets/opentrace-architecture.webp';
-export const ABOUT = `<figure class="ot-about-diagram"><a href="${ABOUT_DIAGRAM}" target="_blank" rel="noopener"><img src="${ABOUT_DIAGRAM}" width="2400" height="1373" alt="Architecture diagram. A pinned repository revision feeds four inputs: the SBOM, the CBOM, the AI-BOM and source code analysis. These flow into a step that compares inventories with source evidence, which feeds the Workbench. A separate path takes lockfile versions to OSV and then to the Dependencies tab. An optional dashed branch connects the Lab Assistant to the Workbench."></a><figcaption><a href="${ABOUT_DIAGRAM}" target="_blank" rel="noopener">Open full-size diagram</a></figcaption></figure>
-<p>OpenTrace connects software, cryptography, and AI inventories to evidence from one exact revision of a public GitHub repository. Choose Scan to analyze a repository when live scanning is available, or Demo to explore a recorded Frigate scan.</p>
+export const ABOUT_DIAGRAM = '/static/assets/opentrace-architecture.png';
+const ABOUT_SOURCE_DIAGRAM = '/static/assets/opentrace-source-analysis.webp';
+export const ABOUT = `<p>OpenTrace compares software, cryptographic, and AI bills of materials with source evidence from one verified repository revision. Use <strong>Scan</strong> to analyze a public GitHub repository when live scanning is available, or <strong>Demo</strong> to explore the recorded Frigate scan.</p>
+<figure class="ot-about-diagram">
+  <a href="${ABOUT_DIAGRAM}" target="_blank" rel="noopener"><img src="${ABOUT_DIAGRAM}" width="1800" height="959" alt="OpenTrace architecture showing inventory generation, static source analysis, dependency advisory lookup through OSV, and how results reach the Workbench and optional Lab Assistant."></a>
+  <figcaption><span>How OpenTrace collects evidence, looks up dependency advisories, and presents results in the Workbench.</span><a href="${ABOUT_DIAGRAM}" target="_blank" rel="noopener">Open full-size architecture diagram</a></figcaption>
+</figure>
+<h3>How OpenTrace checks evidence</h3>
+<figure class="ot-about-diagram">
+  <a href="${ABOUT_SOURCE_DIAGRAM}" target="_blank" rel="noopener"><img src="${ABOUT_SOURCE_DIAGRAM}" width="1293" height="561" alt="Workflow showing how observations and inventory records from the same verified revision support source-to-BOM checks and candidate links across inventories."></a>
+  <figcaption><span>OpenTrace checks source observations against the corresponding inventories and uses shared evidence to identify candidate links across inventories.</span><a href="${ABOUT_SOURCE_DIAGRAM}" target="_blank" rel="noopener">Open full-size source analysis diagram</a></figcaption>
+</figure>
 <ol><li><strong>Pin the repository revision.</strong> OpenTrace resolves the GitHub link to an exact commit and reads its files. The scan does not build or run the repository\u2019s code.</li>
 <li><strong>Generate inventories and collect source evidence.</strong> Syft produces the software inventory (SBOM), and cdxgen produces the cryptography inventory (CBOM). Cisco AI-BOM produces the AI inventory when enabled. OpenTrace also looks for supported dependency declarations, cryptographic calls, and model references in source files.</li>
-<li><strong>Compare source evidence with the inventories.</strong> OpenTrace checks whether selected source observations have corresponding inventory records. Results show what was represented, what had no matching record, and where the evidence was insufficient.</li>
+<li><strong>Check source evidence and investigate links.</strong> OpenTrace checks whether selected source observations have corresponding inventory records. It also identifies candidate links across inventories and shows the evidence behind each link for further investigation.</li>
 <li><strong>Look up dependency advisories.</strong> When enabled, OpenTrace checks eligible lockfile package versions against OSV. The Dependencies tab shows package-version matches. Application reachability and exploitability remain undetermined.</li>
 <li><strong>Review the evidence.</strong> Use the Workbench to explore relationships and trace results to source records. Open Evidence to review scan coverage and preview or download original artifacts.</li></ol>
 <p>A missing inventory record can reflect scanner coverage. Source references describe what was found in the repository. Which code or models actually ran remains unverified.</p>`;
