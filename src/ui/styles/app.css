@@ -102,7 +102,7 @@
 .ot-dialog pre{max-height:50vh;overflow:auto;font:11px var(--mono);background:var(--paper);padding:12px;border:1px solid var(--line);border-radius:4px}
 .ot-hit mark{background:none;color:var(--ink);font-weight:700;text-decoration:underline}
 .ot-hit{font:11px var(--mono);border-bottom:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}
-.ot-about-diagram{margin:0 0 14px}.ot-about-diagram img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.ot-about-diagram figcaption{font-size:12px;margin-top:6px;text-align:right}
+.ot-about-diagram{margin:0 0 14px}.ot-about-diagram img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.ot-about-diagram figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:12px;margin-top:6px}
 .ot-eye{vertical-align:-2px;margin-right:5px}
 .ot-support .ot-support-row{align-items:flex-start}.ot-support .ot-artifact-actions{flex:none;margin:0}
 .ot-inv-status{margin:6px 0;font-size:12px}
