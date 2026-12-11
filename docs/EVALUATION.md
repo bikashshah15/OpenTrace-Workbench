@@ -1,86 +1,66 @@
-# Evaluation results
+# Evaluation
 
-The sole reference result is run `run-20261126T205143Z-990904`. It completed E1–E5, E3-B, and E3-C. This run did **not** capture the
-OpenTrace Workbench Git revision; no later publication commit is assigned to the completed run. E1 is a single-repository Frigate case
-study. The other experiments cover controlled source-level claims, saved scanner outputs, integration behavior, and replay measurements;
-their scope does not establish general accuracy.
+This page documents the evaluations reported in the OpenTrace paper: Python package-name detection on SAP, focused checks of captured DeepBits and BF-CBOM inventories, and a Frigate case study with a cognitive walkthrough. The OpenTrace implementation used for the benchmark comparisons was pinned to [`c771d8d`](https://github.com/bikashshah15/OpenTrace-Workbench/tree/c771d8d8a72ee43f79da9546f21ee57042bd0ac0).
 
-## Reference results
+## SAP Python package-name detection
 
-| Experiment | Denominator and result | Key limitation |
+We used the [SAP benchmark](https://github.com/dw763j/SAP/tree/d1fe9e6fd05f5325de7d4ed89753c0b0793220cd), which provides pinned revisions for 100 Python repositories and 660 curated reference dependency entries.
+
+1. Check out each repository at the revision specified by SAP.
+2. Generate CycloneDX SBOMs with Syft 1.14.1, Trivy 0.43.0, cdxgen 10.10.4, ORT 36.0.0, and Microsoft `sbom-tool` 2.2.1.
+3. On the same revisions, run OpenTrace's extraction of package names from supported requirements files. Take the names before source-to-BOM verification.
+4. Score each method's package names against the same SAP reference using SAP's name-matching rules. For each repository, precision is the fraction of reported records that match a reference package name. Recall is the number of matched records divided by the number of reference entries. A scorable output with no matches receives zero for both metrics.
+5. Average the repository scores over the repositories with a score for every method in each comparison. Keep failures, timeouts, and other unscored outputs separate from zero scores.
+
+The paper reports these mean precision and recall values:
+
+| Shared repositories | OpenTrace | Comparison tools |
 |---|---|---|
-| E1 | Frigate: 97 candidates / 92 distinct assertions; **33/97 candidates unverifiable** (21 software, 6 cryptography, 6 AI model); 0/21 sampled findings reviewed. The saved row-level data, domain summary, and audit strata agree on 33. | Descriptive recorded output, not ground truth; the 21-item audit sample was not completed and cannot estimate accuracy. |
-| E2 | 141 controlled cases (16 original anchors, 125 derived); OpenTrace resolved 125/125, with 95/95 correctly uncertain where applicable. | Related derived cases are not independent; controlled BOMs and in-house baselines. |
-| E3 | Same frozen 141-case selection; reported with E2. | Source-level declaration/correspondence claims only; does not measure deployed completeness or runtime behavior. |
-| E3-B | 141/141 valid documents accepted, 9/9 malformed controls rejected, and 14/14 diff pairs surfaced by `sbom-tools`; 150 CycloneDX CLI validations completed. | Schema validation and document diff are separate tasks; neither establishes source-grounded correctness. |
-| E3-C | 11 eligible source items across DeepBits (7) and BF-CBOM (4); raw BOM represented 0/11; OpenTrace observed 10/11 and generated 10 claims. | Small, source-specific captured sample; one DeepBits item was not discovered, and none of the 10 claims was independently reviewed. |
-| E4 | 2 controlled composite references; unaffected finding retention 104/104 across injected failures. | Synthetic composites; retention measures stability, not whether reference findings are correct. |
-| E5 | 5/5 successful canonical replays exactly matched the saved Frigate reference. Latency summaries use n=5. | Local measurements; replay equality does not establish scanner or model determinism. |
+| 96 | 37.43% / 29.30% | Syft 18.16% / 12.82%, Trivy 13.92% / 10.58%, cdxgen 29.88% / 41.14% |
+| 76 | 29.7% / 23.4% | ORT 21.4% / 30.9% |
+| 97 | 38.5% / 29.9% | Microsoft `sbom-tool` 19.6% / 24.3% |
 
-Counts and denominators are from the saved artifacts in `evaluation_results/run-20261126T205143Z-990904/`; detailed paper tables and
-limitations are recorded there. The E1 unverifiable figure is **33**, not 27: the run's `all_findings.jsonl` contains 97 candidate
-records, of which 33 have state `unverifiable`, and `findings_by_domain.csv` and `audit_strata.csv` independently total 21 + 6 + 6.
-The conflicting Desktop report's executive-summary count of 27 is not supported by this run's saved E1 data.
+These scores measure package-name detection within each comparison group. The experiment files for the new runs, including their scanner configurations and per-repository outputs, are not bundled in this checkout. The linked SAP repository provides the upstream benchmark and scoring implementation.
 
-The publication copy of the run status, paper tables, per-case/per-item support, and provenance is in the
-[curated reference-run artifact](evaluation-results/run-20261126T205143Z-990904/README.md). It preserves the result without assigning
-a Workbench Git revision that the completed run did not record.
+## Captured DeepBits and BF-CBOM inventories
 
-## Scope
+For [DeepBits](https://github.com/DeepBitsTechnology/sbom-benchmark/tree/e6bcf23b2f4e384f9fc398793529583845612b63), we generated SBOMs with Syft 1.51.1 and Trivy 0.43.0 from the pinned Python requirements example under `python/req`. We checked seven declarations across `requirements.txt` and `otherreq.txt` for matches by normalized package name. In a separate check, we compared both SBOMs against all 52 resolved reference entries by exact package name and version.
 
-- **Subject:** [blakeblackshear/frigate](https://github.com/blakeblackshear/frigate) at commit `3bca9b8676846d175f6b9f53f5818cbb9d36ec3e` (3,337 exported files).
-- **Original live acquisition:** 2026-11-23, run by the project team through the Workbench's live scan path (Docker, scanners in a no-network container). The advisory lookup ran at 19:44:41 UTC the same day.
-- **E1 dataset:** the 2026-11-23 Frigate capture ([saved files](../src/core/opentrace_core/app/demo/frigate-3bca9b8/)). E2/E3 use a frozen 141-case set; E3-C uses two provenance-bound scanner captures; E4 uses controlled composite references; E5 replays the saved Frigate evidence. Full input requirements are in [EVALUATION_SETUP.md](../EVALUATION_SETUP.md).
+For [BF-CBOM](https://doi.org/10.5281/zenodo.17140610), we used the Python example and generated CBOMs with cdxgen 12.9.0 and pqcheck. We checked the four annotated direct `hashlib` calls covered by this OpenTrace rule. A matching CBOM record had to report the same algorithm at the annotated source file and line.
 
-## Method
+| Benchmark and generator | Source observations found by OpenTrace | Matching BOM records | OpenTrace outcome |
+|---|---:|---:|---|
+| DeepBits, Syft | 6/7 | 0/7 | 6 unverifiable, 1 declaration outside the collector's file-selection policy |
+| DeepBits, Trivy | 6/7 | 1/7 by name | No verdicts because the inventory parser rejected the `metadata.tools` array in this CycloneDX 1.5 capture |
+| BF-CBOM, cdxgen | 4/4 | 0/4 | 4 unverifiable |
+| BF-CBOM, pqcheck | 4/4 | 4/4 | 4 supported at the source level |
 
-1. OpenTrace resolved the URL to the full commit SHA, fetched the source with git, and checked the tree.
-2. Syft 1.51.1 (SBOM, 0.9 s) and cdxgen 12.9.0 with crypto and evidence options (CBOM, 12.9 s) ran in a separate worker with no network interface. Cisco AI-BOM 1.10.1 ran in a separate worker; its model-provider requests went through a gateway (AI-BOM, about 8 minutes; the run was marked degraded, with 121 degraded results).
-3. Static collectors added source observations: Python `hashlib` call sites, TLS settings, model-file URLs and inference-runtime imports.
-4. Exact lockfile versions (1,876) were looked up in OSV; 27 returned at least one advisory.
-5. A deterministic comparison step compared what the repository declares with what the SBOM, CBOM and AI-BOM recorded, and the Workbench presents the result with its limits.
+Neither DeepBits SBOM had an exact name-and-version match among the 52 resolved reference entries. The Trivy package-name match was computed directly from the SBOM and is separate from the OpenTrace assessment.
 
-The recorded files and the scan record are in [saved files](../src/core/opentrace_core/app/demo/frigate-3bca9b8/). The comparison step is deterministic code. The Cisco AI-BOM tool's own output is model-assisted (it ran with a model provider) and is shown as recorded.
+The repository bundles inputs for the earlier captured-inventory evaluation. The Trivy and pqcheck captures and the runner used for the newer comparison are not bundled here. The steps above describe the reported method.
 
-## Results (as shown in the Workbench replay)
+## Frigate case study and design walkthrough
 
-| BOM | Recorded result |
+### Recorded scan at `3bca9b8`
+
+Start OpenTrace using the [Quick start](../README.md#quick-start), then choose **Demo**. The replay uses the [bundled capture](../src/core/opentrace_core/app/demo/frigate-3bca9b8/) from [Frigate `3bca9b8`](https://github.com/blakeblackshear/frigate/tree/3bca9b8676846d175f6b9f53f5818cbb9d36ec3e). The capture includes the SBOM, CBOM, AI-BOM, source evidence, and scan metadata. See [Reproducing the OpenTrace evidence](REPRODUCIBILITY.md) for the replay checks.
+
+| Finding in the paper | Evidence to inspect |
 |---|---|
-| SBOM | 1,861 component records and 4,569 declared dependency edges. 44 advisory groups matched for SBOM-linked packages, plus 2 lockfile-only packages with matches. |
-| CBOM | cdxgen reported **zero cryptographic assets** (1,988 components, 0 crypto assets). OpenTrace's own source observations record 3 assets: `sha256`, `md5` and an MQTT TLS configuration. |
-| AI-BOM | **Partial coverage** (degraded Cisco AI-BOM run). 51 AI assets are shown: 43 models, 6 runtimes and 2 AI services, together with source-declared model URLs and runtime imports. |
-| BOM connections | **97 review candidates: 59 not represented and 38 coverage unknown** (0 represented), from 92 distinct assertions. Six model-reference checks are shown as "Could not be confirmed". |
+| `types-peewee` was missing from the Syft SBOM | Under **BOM connections → Focused gaps**, search `types-peewee`. Inspect the declaration and the matching SHA-256 digest for the requirements file. |
+| An MD5 call was unverifiable against the cdxgen CBOM | Under **Cryptography**, inspect the MD5 source observation. The CBOM includes the `cryptography` library record but has no matching record for the call. |
+| The AI-BOM left `facedet.onnx` unverifiable | Under **BOM connections → Focused gaps**, search `facedet.onnx`. Inspect the source reference and the AI-BOM search for a matching model name or acquisition URL. |
 
-These counts describe what the tools and collectors recorded. They are not ground truth, and an empty or short list does not show that nothing is missing.
+### Separate scan at `a0394c1`
 
-## Three walkthrough examples
+The candidate record-to-record link reported in the paper came from a separate live scan of [Frigate `a0394c1`](https://github.com/bikashshah15/frigate/tree/a0394c1596c3e6f04329902a73cad760748b3c1c). We generated an SBOM with Syft 1.51.1 and a CBOM with cdxgen 12.9.0. During SBOM generation, we enabled Syft's version guessing by setting `SYFT_PYTHON_GUESS_UNPINNED_REQUIREMENTS=true` in the scanner process. We then inspected **BOM connections → Cross-BOM connections** for `cryptography`.
 
-| BOM | Where to click | What the record shows |
-|---|---|---|
-| SBOM coverage: `types-peewee` | **BOM connections** → **Focused gaps** → search `types-peewee` | "Not represented · missing component": declared with a wildcard pin at `docker/main/requirements-dev.txt:4`, but the SBOM has no component of that name. The inspector calls this an inventory discrepancy (coverage gap), "not a completeness defect or vulnerability". |
-| CBOM coverage: `md5` | **Cryptography** → **List** → `md5` | cdxgen reported zero cryptographic assets. OpenTrace separately recorded two source call sites, `frigate/detectors/detector_config.py:253` and `:256`. Security concern: **Not assessed**. |
-| AI source evidence: `hailo_platform` | **AI models** → **List** → search `hailo` | A runtime recorded at two source imports, `frigate/detectors/plugins/hailo.py:147` and `frigate/util/services.py:1075`, under **Partial AI-BOM · Coverage incomplete**. An import does not show the runtime is installed or active. |
+OpenTrace reported a candidate link between the SBOM and CBOM records based on their shared package identity. The original capture for this separate scan is not bundled here. The recorded `3bca9b8` demo also shows a candidate involving `cryptography`, with a source declaration and a CBOM record as its endpoints.
 
-Step-by-step instructions and evidence links are in the [README](../README.md#frigate-demo-walkthrough-recorded-replay).
+### Human-centered design inspection
 
-## Original live acquisition versus replay verification
+We used an adapted cognitive walkthrough to examine four Frigate cases. For each case, we checked whether an analyst could understand the result, trace it to its evidence, recognize what remained uncertain, and identify what to investigate next. The cases illustrate the Workbench design. The walkthrough did not involve independent participants.
 
-- **Live acquisition** (2026-11-23) ran the scanners, the OSV lookup and, for the AI-BOM, a model-assisted scan through the provider gateway. Syft and cdxgen ran in a network-disabled worker; Cisco AI-BOM ran separately and reached its model provider through the gateway. The scan needed network access, the pinned tools and, for the AI-BOM, an API key. Its raw capture directory is private and **not** in this repository.
-- **Replay verification** is what a reader can run from this repository. It checks the saved files against their recorded SHA-256 hashes, rebuilds the Workbench views from those saved inputs, and runs the replay tests. It makes no scanner, OSV, GitHub or model call. It does **not** show that rerunning the scanners would give the same bytes, and the comparison with the original live session needs the private capture. See [reproducibility](REPRODUCIBILITY.md).
+## Earlier evaluation materials
 
-## Cross-BOM connection evaluation (separate from E1–E5)
-
-The connection layer added for multi-BOM Stages 1 and 2 is evaluated separately and offline on controlled synthetic cases with
-hand-written expected outcomes (`evaluation_data/connections`, `tools/evaluation/connections/evaluate_connections.py`) and on the replay
-(`tests/core/app/test_bom_connections.py`). Its counts are not source-to-BOM results and are not part of the paper's reference run;
-E1–E5 above are unchanged and are rerun to check that no finding moved. See [CROSS_BOM_CONNECTIONS.md](CROSS_BOM_CONNECTIONS.md).
-
-## Limitations
-
-- E1 covers one repository at one commit. E2/E3 cover the frozen cases; E4 uses controlled composites; E3-C covers only the recorded inputs. None supports generalization to arbitrary projects.
-- E1 has no project-wide ground truth, and the manual audit is only a selected sample. No general accuracy, false-positive or false-negative rate is claimed. E2/E3 have controlled labels only for their bounded source-level claims. In particular, the AI-BOM tool's output includes strings that are not models (for example translated UI labels), so its model count is unverified.
-- The CBOM tool found no cryptographic assets; OpenTrace's source observations cover Python `hashlib` calls and fixed TLS forms only, and absence elsewhere is not established.
-- The AI-BOM run was degraded and is incomplete. Source-declared model URLs and runtime imports are not evidence of download, load, installation or execution.
-- An advisory match says a package version falls in an advisory's affected range. It does not show reachability or exploitability. Advisory lookup covers lockfile versions only; it does not show the SBOM lists every package.
-- The replay verifies integrity of saved files, not scanner determinism.
-- Tools and the AI model used for the live AI-BOM run are named in the scan record. Provider behavior and pricing can change; the live AI-BOM run is not repeatable on demand.
+The [November evaluation archive](evaluation-results/run-20261126T205143Z-990904/README.md) contains the earlier results, inputs, and baseline definitions. Its [setup instructions](../EVALUATION_SETUP.md) describe how to rerun that historical evaluation.
