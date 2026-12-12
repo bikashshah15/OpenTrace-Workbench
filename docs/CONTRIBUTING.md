@@ -4,9 +4,9 @@ Thank you for your interest. OpenTrace is a research prototype that helps a revi
 
 ## Getting started
 
-1. Read the [README](../README.md), [architecture](ARCHITECTURE.md) and [reproducibility](REPRODUCIBILITY.md).
+1. Read the [README](https://github.com/bikashshah15/OpenTrace-Workbench/blob/main/README.md), [architecture](https://github.com/bikashshah15/OpenTrace-Workbench/blob/main/docs/ARCHITECTURE.md) and [reproducibility](https://github.com/bikashshah15/OpenTrace-Workbench/blob/main/docs/REPRODUCIBILITY.md).
 2. Run the Workbench with `python3 tools/start.py` (Docker with Compose v2, Python 3.10+). No API key is needed for the default profile.
-3. Run the tests relevant to your change. For a quick check of the bundled Frigate artifacts and selected replay results, follow the [12 replay tests](REPRODUCIBILITY.md#3-primary-check-the-12-replay-tests).
+3. Run the tests relevant to your change. For a quick check of the bundled Frigate artifacts and selected replay results, follow the [12 replay tests](https://github.com/bikashshah15/OpenTrace-Workbench/blob/main/docs/REPRODUCIBILITY.md#3-primary-check-the-12-replay-tests).
 
 ## Pull requests
 
@@ -24,11 +24,11 @@ Thank you for your interest. OpenTrace is a research prototype that helps a revi
 
 ## What not to commit
 
-Credentials or API keys (keep key files outside the checkout), private logs or transcripts, local absolute paths, and third-party material without a compatible license. Add notices for new third-party material to [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+Credentials or API keys (keep key files outside the checkout), private logs or transcripts, local absolute paths, and third-party material without a compatible license. Add notices for new third-party material to [THIRD_PARTY_NOTICES.md](https://github.com/bikashshah15/OpenTrace-Workbench/blob/main/THIRD_PARTY_NOTICES.md).
 
 ## License
 
-By contributing you agree that your contribution is licensed under the [MIT License](../LICENSE) that covers the project. Third-party material keeps its own license.
+By contributing you agree that your contribution is licensed under the [MIT License](https://github.com/bikashshah15/OpenTrace-Workbench/blob/main/LICENSE) that covers the project. Third-party material keeps its own license.
 
 ## Security issues
 
